@@ -1,0 +1,16 @@
+[dependencies]
+charset4cj = {branch = "develop", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"}
+zlib4cj = {branch = "develop_formetadataextrctor",git = "https://gitcode.com/caizhao/zlib4cj.git"}
+
+[package]
+  cjc-version = "0.58.3"
+  compile-option = "-Woff all"
+  description = "nothing here"
+  link-option = ""
+  name = "metadataExtractor4cj"
+  output-type = "dynamic"
+  override-compile-option = ""
+  src-dir = "src"
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}
