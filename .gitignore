@@ -2,11 +2,14 @@
 .vscode/
 .idea/
 .cache/
+.devbrain/
 
 # cangjie
 build/
 target/
 output/
+test_temp/
+ci_test/
 module-resolve.json
 module-lock.json
 cjpm.lock
