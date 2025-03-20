@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package metadata_extractor4cj.metadata
+import std.collection.*
+
+
+public class ErrorDirectory <: Directory {
+    public init() {
+        super()
+    }
+
+    public init(error: String) {
+        super()
+        super.addError(error)
+    }
+
+    public override func getName(): String {
+        return "Error"
+    }
+
+    public override func getTagNameMap(): HashMap<Int32, String> {
+        return HashMap<Int32, String>()
+    }
+
+    public override func getTagName(tagType: Int32): String {
+        return ""
+    }
+
+    public override func hasTagName(tagType: Int32): Bool {
+        return false
+    }
+
+    public func setObject(tagType: Int32, value: Object): Unit {
+        throw UnsupportedException("Cannot add value to %s.")
+    }
+}
