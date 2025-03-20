@@ -1,0 +1,323 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package metadata_extractor4cj.metadata
+import std.time.*
+import std.collection.*
+import metadata_extractor4cj.lang.*
+import metadata_extractor4cj.tools.OtherUtil
+import charset4cj.charset.*
+import charset4cj.charset.encoding.*
+import std.math.*
+import std.convert.*
+
+sealed abstract class ITagDescriptor {
+    public func getDescription(tagType: Int32): String
+}
+
+/**
+ * Base class for all tag descriptor classes.  Implementations are responsible for
+ * providing the human-readable string representation of tag values stored in a directory.  The directory is provided to the tag descriptor via its constructor.
+ *
+ */
+public open class TagDescriptor<T> <: ITagDescriptor {
+    protected let _directory: Directory
+
+    public init(directory: T) {
+        _directory = (directory as Directory).getOrThrow()
+    }
+
+    public open func getDescription(tagType: Int32): String {
+        let obj = _directory.getObject(tagType)
+        if (obj.isNone()) {
+            return ""
+        }
+        var object = obj.getOrThrow()
+        if (object is Array<Tag>) {
+            var arr = (object as Array<Tag>).getOrThrow()
+            let length = arr.size
+            if (length > 16) {
+                return "[${length} values]"
+            }
+        }
+
+        if (object is DateTime) {
+            let dateTime = (object as DateTime).getOrThrow()
+            return OtherUtil.formatDateTimeToChinese(dateTime)
+        }
+        return _directory.getString(tagType)
+    }
+
+    public static func convertBytesToVersionString(components: Array<Int32>, majorDigits: Int32): String {
+        if (components.size == 0) {
+            return ""
+        }
+        let version = StringBuilder()
+        var length = components.size
+        if(length > 4) {
+            length = 4
+        }
+        for (i in 0..length) {
+            if (Int32(i) == majorDigits) {
+                version.append(r'.')
+            }
+            var c = Rune(components[i])
+
+            if (i == 0 && c == r'0') {
+                continue
+            }
+            version.append(c)
+        }
+        return version.toString()
+    }
+
+    public func getVersionBytesDescription(tagType: Int32, majorDigits: Int32): String {
+        let values = _directory.getIntArray(tagType)
+        return if (Some(values).isNone()) { "" } else { convertBytesToVersionString(values, majorDigits) }
+    }
+
+    public func getIndexedDescription(tagType: Int32, descriptions: Array<String>): String {
+        return getIndexedDescription(tagType, 0, descriptions)
+    }
+
+    public func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): String {
+        let index = _directory.getLongObject(tagType)
+        if (Some(index).isNone()) {
+            return ""
+        }
+        let arrayIndex = index - Int64(baseIndex)
+        if (arrayIndex >= 0 && arrayIndex < Int64(Int64(descriptions.size))) {
+            let description = descriptions[Int64(arrayIndex)]
+            if (Some(description).isSome()) {
+                return description
+            }
+        }
+        return "Unknown (" + index.toString() + ")"
+    }
+
+    public func getByteLengthDescription(tagType: Int32): String {
+        let bytes = _directory.getByteArray(tagType)
+        if (Some(bytes).isNone()) {
+            return ""
+        }
+        if (bytes.size == 1) {
+            return "(1 byte)"
+        }
+        return "( ${bytes.size} bytes)"
+    }
+
+    public func getSimpleRational(tagType: Int32): String {
+        let value = _directory.getRational(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return value.toSimpleString(true)
+    }
+
+    public func getDecimalRational(tagType: Int32, decimalPlaces: Int32): String {
+        let value = _directory.getRational(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return ""
+    }
+
+    public func getFormattedInt(tagType: Int32, format: String): String {
+        let value = _directory.getInteger(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return value.format(format)
+    }
+
+    public func getFormattedFloat(tagType: Int32, format: String): String {
+        let value = _directory.getFloatObject(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return value.format(format)
+    }
+
+    public func getFormattedString(tagType: Int32, format: String): String {
+        let value = _directory.getString(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return "${value} degrees"
+    }
+
+    public func getEpochTimeDescription(tagType: Int32): String {
+        let value = _directory.getLongObject(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        return DateTime.ofEpoch(second: value / 10000000000000, nanosecond: 0).toString()
+    }
+
+    public func getBitFlagDescription(tagType: Int32, labels: Array<Object>): String {
+        let value = _directory.getInteger(tagType)
+        if (Some(value).isNone()) {
+            return ""
+        }
+        let parts = ArrayList<String>()
+        var bitIndex = 0
+        while (labels.size > bitIndex) {
+            let labelObj = Some(labels[bitIndex])
+            if (labelObj.isSome()) {
+                let isBitSet = (value & 1) == 1
+                if (labelObj.getOrThrow() is Array<String>) {
+                    let labelPair = (labelObj as Array<String>).getOrThrow()
+                    if (!(labelPair.size == 2)) {
+                        throw Exception("Unexpected label pair")
+                    }
+                    parts.add(labelPair[if (isBitSet) { 1 } else { 0 }])
+                } 
+                if(isBitSet){
+                    parts.add((labelObj.getOrThrow() as String).getOrThrow())
+                }
+            }
+            var value = value >> 1
+            bitIndex++
+        }
+        return StringUtil.join(parts,", ")
+    }
+
+    public func get7BitStringFromBytes(tagType: Int32): String {
+        let bytes = _directory.getByteArray(tagType)
+        if (Some(bytes).isNone()) {
+            return ""
+        }
+        var length = Int64(bytes.size)
+        for (index in 0..Int64(bytes.size)) {
+            let i = Int64(bytes[index]) & 0xFF
+            if (i == 0 || i > 0x7F) {
+                length = index
+                break
+            }
+        }
+        var parts = Array<Byte>(length,repeat:0)
+        bytes.copyTo(parts, 0, 0, length)
+        return String.fromUtf8(parts)
+    }
+    public func getStringFromBytes(tag: Int32, cs: Charset): String {
+        let values = _directory.getByteArray(tag)
+        if (Some(values).isNone()) {
+            return ""
+        }
+        try {
+            
+            return OtherUtil.bytes2StringByChartSet(values,cs).trimAscii()
+        } catch (e: UnsupportedException) {
+            return ""
+        }
+    }
+
+    public func getRationalOrDoubleString(tagType: Int32): String {
+        let rational = _directory.getRational(tagType)
+        if (Some(rational).isSome()) {
+            return rational.toSimpleString(true)
+        }
+        let d = _directory.getDoubleObject(tagType)
+        if (Some(d).isSome()) {
+            return OtherUtil.decimalFormat(d,"0.###")
+        }
+        return ""
+    }
+
+    public static func getFStopDescription(fStop: Float64): String {
+        return "f/" +  OtherUtil.decimalFormat(fStop,"0.0")
+    }
+
+    public static func getFocalLengthDescription(mm: Float64): String {
+        return OtherUtil.decimalFormat(mm,"0.#") + " mm"
+    }
+
+    public func getLensSpecificationDescription(tag: Int32): String {
+        let values = _directory.getRationalArray(tag)
+        if (Some(values).isNone() || Int64(values.size) != 4 || (values[0].isZero() && values[2].isZero())) {
+            return ""
+        }
+        let sb = StringBuilder()
+        if (refEq(values[0], values[1])) {
+            sb.append(values[0].toSimpleString(true))
+            sb.append("mm")
+        } else {
+            sb.append(values[0].toSimpleString(true))
+            sb.append(r'-')
+            sb.append(values[1].toSimpleString(true))
+            sb.append("mm")
+        }
+        if (!values[2].isZero()) {
+            sb.append(r' ')
+            if (refEq(values[2], values[3])) {
+                sb.append(getFStopDescription(values[2].doubleValue()))
+            } else {
+                sb.append("f/")
+                sb.append(OtherUtil.decimalFormat(values[2].doubleValue(),"0.0"))
+                sb.append(r'-')
+                sb.append(OtherUtil.decimalFormat(values[3].doubleValue(),"0.0"))
+            }
+        }
+        return sb.toString()
+    }
+
+    public func getOrientationDescription(tag: Int32): String {
+        return getIndexedDescription(tag, ["1", "Top, left side (Horizontal / normal)", "Top, right side (Mirror horizontal)", "Bottom, right side (Rotate 180)", "Bottom, left side (Mirror vertical)", "Left side, top (Mirror horizontal and rotate 270 CW)", "Right side, top (Rotate 90 CW)", "Right side, bottom (Mirror horizontal and rotate 90 CW)", "Left side, bottom (Rotate 270 CW)"])
+    }
+
+    public func getShutterSpeedDescription(tag: Int32): String {
+        let apexValue = _directory.getFloatObject(tag)
+        if (Some(apexValue).isNone()) {
+            return ""
+        }
+        if (apexValue <= 1.0) {
+            let apexPower = Float64(1.0 / (exp(apexValue * Float32(log(2.0)))))
+            let apexPower10 = round(Float64(apexPower) * 10.0)
+            let fApexPower = Float32(apexPower10) / 10.0
+            return OtherUtil.decimalFormat(Float64(fApexPower),"0.##") + " sec"
+        } else {
+            let apexPower = Int64(exp(apexValue * Float32(log(2.0))))
+            return "1/" + apexPower.toString() + " sec"
+        }
+    }
+
+    public func getEncodedTextDescription(tagType: Int32): String {
+        let commentBytes = _directory.getByteArray(tagType)
+        if (Some(commentBytes).isNone()) {
+            return ""
+        }
+        if (Int64(commentBytes.size) == 0) {
+            return ""
+        }
+        let encodingMap: Map<String, String> = HashMap<String, String>()
+        encodingMap.add("ASCII", "UTF-8")
+        encodingMap.add("UNICODE", "UTF-16LE")
+        encodingMap.add("JIS", "Shift-JIS")
+        try {
+            if (Int64(commentBytes.size) >= 10) {
+                var firstTenBytes = commentBytes[0..10]
+                let firstTenBytesString = String.fromUtf8(firstTenBytes)
+                var encodingNames = encodingMap.keys()
+                
+                for (encodingName in encodingNames) {
+                    let charset = encodingMap.get(encodingName).getOrThrow()
+                    let decoder =  Charsets.forName(charset).getOrThrow().newDecoder()
+                    if (firstTenBytesString.startsWith(encodingName)) {
+                        for (j in Int64(encodingName.size)..10) {
+                            let b = commentBytes[j]
+                            if (b.compare(0) != Ordering.EQ && b.compare(UInt8.parse(' ')) != Ordering.EQ){
+                                var decodeBytes = commentBytes[j..commentBytes.size]
+                                return decoder.decode(decodeBytes).trimAscii()
+                            }
+                        }
+                        var decodeBytes = commentBytes[10..commentBytes.size - 10]
+                        return decoder.decode(decodeBytes).trimAscii()
+                    }
+                }
+            }
+            return Charsets.forName("UTF-8").getOrThrow().newDecoder().decode(commentBytes).trimAscii()
+        } catch (ex: UnsupportedException) {
+            return ""
+        }
+    }
+}
