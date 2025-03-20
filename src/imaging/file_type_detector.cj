@@ -1,0 +1,62 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package metadata_extractor4cj.imaging
+import metadata_extractor4cj.lang.ByteTrie
+import std.io.*
+import metadata_extractor4cj.metadata.*
+
+
+public class FileTypeDetector {
+    private static let _root: ByteTrie<FileType>
+
+    private static let _fixedCheckers: Array<TypeChecker>
+
+    private static let _bytesNeeded: Int64
+
+    static init(){
+        _fixedCheckers = []
+        _root = ByteTrie()
+        _root.setDefaultValue(FileType.Unknown)
+        _root.addPath(FileType.Jpeg, [UInt8(0xff), UInt8(0xd8)])
+        _root.addPath(FileType.Png, [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82])
+        var bytesNeeded = _root.getMaxDepth()
+        for (fixedChecker in _fixedCheckers) {
+            if (fixedChecker.getByteCount() > bytesNeeded) {
+                bytesNeeded = fixedChecker.getByteCount()
+            }
+        }
+        _bytesNeeded = bytesNeeded
+    }
+
+    public init() {
+        throw Exception("Not intended for instantiation")
+    }
+
+    public static func detectFileType(byteBuffer: ByteBuffer): FileType {
+        let bytes = Array<UInt8>(_bytesNeeded, repeat: 0)
+        var offset = 0
+        var count = _bytesNeeded
+        while (count != 0) {
+            let bytesRead = byteBuffer.read(bytes)
+            if (bytesRead == -1) {
+                break
+            }
+            count -= bytesRead
+            offset += bytesRead
+        }
+        byteBuffer.seek(SeekPosition.Begin(0))
+        var fileType = _root.find(bytes, 0, offset)
+        if(!refEq(fileType, FileType.Unknown)){
+            return fileType
+        }
+
+        for(checker in _fixedCheckers){
+            fileType = checker.checkType(bytes)
+            if(!refEq(fileType, FileType.Unknown)){
+                return fileType
+            }
+        }
+        return FileType.Unknown
+    }
+}
