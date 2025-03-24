@@ -7,6 +7,13 @@ import std.collection.*
 
 
 public class HuffmanTablesDirectory <: Directory {
+
+    private static let _class_Name = "HuffmanTablesDirectory"
+
+    public override func getClassName():String {
+        return _class_Name
+    }
+
     public static let TAG_NUMBER_OF_TABLES:Int32 = 1
 
     static let TYPICAL_LUMINANCE_DC_LENGTHS: Array<Byte> = [0x00,  0x01,  0x05,  0x01,  0x01,  0x01,  0x01,  0x01,

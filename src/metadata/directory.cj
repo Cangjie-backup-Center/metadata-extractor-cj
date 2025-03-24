@@ -9,7 +9,6 @@ import std.collection.*
 import std.time.*
 import encoding.hex.*
 import std.convert.*
-import std.reflect.*
 
 
 public abstract class Directory{
@@ -31,7 +30,9 @@ public abstract class Directory{
 
     public open func getName(): String 
 
-    protected func getTagNameMap(): HashMap<Int32, String> 
+    protected func getTagNameMap(): HashMap<Int32, String>
+
+    public func getClassName():String 
 
     public open func isEmpty(): Bool{
         return _errorList.isEmpty() && _definedTagList.isEmpty();
@@ -165,7 +166,7 @@ public abstract class Directory{
         }
         var obj = getObject(tagType)
         if(obj.isNone()){
-            throw MetadataException("Tag ${tagType}  cannot be converted to int.  It is of type  ${TypeInfo.of(obj).name}.")
+            throw MetadataException("Tag ${tagType}  cannot be converted to int.  It is of type  .")
         }
         throw MetadataException("Tag ${getTagName(tagType)}  has not been set -- check using containsTag() first")
     }
@@ -356,7 +357,7 @@ public abstract class Directory{
 
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type ${TypeInfo.of(obj)} .")
+        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
     }    
     
     public open func getDoubleObject(tagType:Int32) : Float64{
@@ -379,7 +380,7 @@ public abstract class Directory{
 
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type ${TypeInfo.of(obj)} .")
+        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
     }
 
     public open func getFloatObject(tagType:Int32) : Float32{
@@ -403,7 +404,7 @@ public abstract class Directory{
 
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a long.  It is of type ${TypeInfo.of(obj)} .")
+        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a long.  It is of type  .")
     }
 
     public open func getLongObject(tagType:Int32) : Int64{
@@ -429,7 +430,7 @@ public abstract class Directory{
 
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a boolean.  It is of type ${TypeInfo.of(obj)} .")
+        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a boolean.  It is of type  .")
     }
 
     public open func getBooleanObject(tagType:Int32):Bool{
@@ -493,10 +494,9 @@ public abstract class Directory{
         if(o is Rational){
             return (o as Rational).getOrThrow().toSimpleString(true)
         }
-        var classInfoName = TypeInfo.of(o).name
-        if (classInfoName.contains("Array")) {
-            var string = StringBuilder()
-                if (classInfoName == "Array<Int32>") {
+        
+        var string = StringBuilder()
+        if (o is Array<Int32>) {
                 var obj = (o as Array<Int32>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -504,7 +504,7 @@ public abstract class Directory{
                     }
                     string.append(Int32(obj[i]))
                 }
-            } else if (classInfoName == "Array<Int16>") {
+        } else if (o is Array<Int16>) {
                 var obj = (o as Array<Int16>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -512,7 +512,7 @@ public abstract class Directory{
                     }
                     string.append(Int16(obj[i]))
                 }
-            } else if (classInfoName == "Array<Int64>") {
+        } else if (o is Array<Int64>) {
                 var obj = (o as Array<Int64>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -520,7 +520,7 @@ public abstract class Directory{
                     }
                     string.append(Int64(obj[i]))
                 }
-            } else if (classInfoName == "Array<Float32>") {
+        } else if (o is Array<Float32>) {
                 var obj = (o as Array<Float32>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -532,7 +532,7 @@ public abstract class Directory{
                     }
                     string.append(s)
                 }
-            } else if (classInfoName == "Array<Float64>") {
+        } else if (o is Array<Float64>) {
                 var obj = (o as Array<Float64>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -544,7 +544,7 @@ public abstract class Directory{
                     }
                     string.append(s)
                 }
-            } else if (classInfoName == "Array<UInt8>") {
+        } else if (o is Array<UInt8>) {
                 var obj = (o as Array<UInt8>).getOrThrow()
                 for (i in 0..obj.size) {
                     if (i != 0) {
@@ -552,10 +552,8 @@ public abstract class Directory{
                     }
                     string.append(UInt8(Int64(obj[i]) & 0xFF))
                 }
-            } else {
-                println("Unexpected array component type: " + classInfoName)
-            }
-            return string.toString()
+        } else {
+            // println("Unexpected array component type: ")
         }
 
         if(o is Float64){
@@ -573,7 +571,7 @@ public abstract class Directory{
         if(o is StringValue){
             return (o as StringValue).getOrThrow().toString()
         }
-        return ""
+        return string.toString()
     }
 
     public open func getString(tagType:Int32,chartset:String):String{

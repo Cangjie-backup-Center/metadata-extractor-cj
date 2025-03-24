@@ -6,6 +6,9 @@ import std.collection.*
 import metadata_extractor4cj.metadata.*
 
 public class JpegDirectory <: Directory {
+
+    private static let _class_Name = "JpegDirectory"
+
     public static let TAG_COMPRESSION_TYPE:Int32 = -3
 
     public static let TAG_DATA_PRECISION:Int32 = 0
@@ -66,5 +69,9 @@ public class JpegDirectory <: Directory {
 
     public func getNumberOfComponents(): Int32 {
         return getInt(JpegDirectory.TAG_NUMBER_OF_COMPONENTS)
+    }
+
+    public override func getClassName():String {
+        return _class_Name
     }
 }

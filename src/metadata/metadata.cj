@@ -3,7 +3,6 @@
  */
 package metadata_extractor4cj.metadata
 import std.collection.*
-import std.reflect.*
 
 
 public class Metadata {
@@ -14,10 +13,10 @@ public class Metadata {
         return _directories
     }
 
-    public func getDirectoriesOfType<T>(Type: ClassTypeInfo): Collection<T> where T <: Directory {
+    public func getDirectoriesOfType<T>(Type: String): Collection<T> where T <: Directory {
         let directories = ArrayList<T>()
         for (dir in _directories) {
-            if (Type == (TypeInfo.of(dir))) {
+            if (Type == dir.getClassName()) {
                 directories.add((dir as T).getOrThrow())
             }
         }
@@ -45,9 +44,9 @@ public class Metadata {
         _directories.add(directory.getOrThrow())
     }
 
-    public func getFirstDirectoryOfType<T>(Type: ClassTypeInfo): ?T where T <: Directory {
+    public func getFirstDirectoryOfType<T>(Type: String): ?T where T <: Directory {
         for (dir in _directories) {
-            if (Type == (TypeInfo.of(dir))) {
+            if (Type == dir.getClassName()) {
                 return dir as T
             }
         }
@@ -60,9 +59,9 @@ public class Metadata {
      * @param type the {@link Directory} type
      * @return <code>true</code> if a {@link Directory} of the specified type exists, otherwise <code>false</code>
      */
-    public func containsDirectoryOfType(Type: ClassTypeInfo): Bool {
+    public func containsDirectoryOfType(Type: String): Bool {
         for (dir in _directories) {
-            if (Type == (TypeInfo.of(dir))) {
+            if (Type == dir.getClassName()) {
                 return true
             }
         }

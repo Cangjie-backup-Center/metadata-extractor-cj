@@ -7,6 +7,13 @@ import std.collection.*
 
 
 public class IccDirectory <: Directory {
+
+    private static let _class_Name = "IccDirectory"
+
+    public override func getClassName():String {
+        return _class_Name
+    }
+
     public static let TAG_PROFILE_BYTE_COUNT : Int32 = 0
 
     public static let TAG_CMM_TYPE : Int32 = 4

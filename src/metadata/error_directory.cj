@@ -6,6 +6,9 @@ import std.collection.*
 
 
 public class ErrorDirectory <: Directory {
+
+    private static let _class_Name = "PngDirectory"
+
     public init() {
         super()
     }
@@ -33,5 +36,9 @@ public class ErrorDirectory <: Directory {
 
     public func setObject(tagType: Int32, value: Object): Unit {
         throw UnsupportedException("Cannot add value to %s.")
+    }
+
+    public override func getClassName():String {
+        return _class_Name
     }
 }

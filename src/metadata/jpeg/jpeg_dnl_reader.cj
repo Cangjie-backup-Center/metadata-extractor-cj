@@ -3,8 +3,7 @@
  */
 package metadata_extractor4cj.metadata.jpeg
 import metadata_extractor4cj.lang.*
-import metadata_extractor4cj.metadata.*
-import std.reflect.*  
+import metadata_extractor4cj.metadata.* 
 
 public class JpegDnlReader <: JpegSegmentMetadataReader {
 
@@ -19,7 +18,7 @@ public class JpegDnlReader <: JpegSegmentMetadataReader {
     }
 
     public func extract(segmentBytes: Array<UInt8>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
-        let dir = metadata.getFirstDirectoryOfType(TypeInfo.of(JpegDirectory()))
+        let dir = metadata.getFirstDirectoryOfType("JpegDirectory")
         if(dir.isNone()){
             let errorDirectory = ErrorDirectory()
             metadata.addDirectory(errorDirectory)

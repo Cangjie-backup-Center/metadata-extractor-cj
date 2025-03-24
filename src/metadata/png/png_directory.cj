@@ -8,6 +8,9 @@ import std.collection.*
 import metadata_extractor4cj.metadata.Directory
 
 public class PngDirectory <: Directory {
+
+    private static let _class_Name = "PngDirectory"
+
     public static let TAG_IMAGE_WIDTH: Int32 = 1
     public static let TAG_IMAGE_HEIGHT: Int32 = 2
     public static let TAG_BITS_PER_SAMPLE: Int32 = 3
@@ -72,4 +75,10 @@ public class PngDirectory <: Directory {
     protected override func getTagNameMap(): HashMap<Int32, String> {
         return _tagNameMap
     }
+
+    public override func getClassName():String {
+        return _class_Name
+    }
+
+
 }

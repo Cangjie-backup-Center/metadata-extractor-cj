@@ -3,7 +3,6 @@
  */
 package metadata_extractor4cj.metadata
 import std.time.*
-import std.reflect.*
 
 
 /**
@@ -115,14 +114,19 @@ public class Age {
         }
     }
 
+    public func getClassTypeName(){
+        return "Age"
+    }
+
     public func equals(o: Object): Bool {
         if (refEq(this, o)) {
             return true
         }
-        if (TypeInfo.of(this) != TypeInfo.of(o)) {
+
+        let age = (o as Age).getOrThrow()
+        if (this.getClassTypeName() != age.getClassTypeName()) {
             return false
         }
-        let age = (o as Age).getOrThrow()
         if (_days != age._days) {
             return false
         }

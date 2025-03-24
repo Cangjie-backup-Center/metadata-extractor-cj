@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.59.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.3%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -78,9 +78,9 @@ cjc  --import-path xxxxx/metadata-extractor-cj/target/release  -L xxxxx/metadata
 
 ```cangjie
 import std.fs.*
-import metadataExtractor4cj.imaging.*
-import metadataExtractor4cj.metadata.*
-import metadataExtractor4cj.lang.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.lang.*
 import std.process.*
 
 main () {
@@ -121,9 +121,9 @@ main () {
 
 ```cangjie
 import std.fs.*
-import metadataExtractor4cj.imaging.*
-import metadataExtractor4cj.metadata.*
-import metadataExtractor4cj.lang.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.lang.*
 import std.process.*
 
 main () {

@@ -10,6 +10,8 @@ import metadata_extractor4cj.metadata.TagDescriptor
 
 public class PngChromaticitiesDirectory <: Directory {
 
+    private static let _class_Name = "PngChromaticitiesDirectory"
+
     public static let TAG_WHITE_POINT_X: Int32 = 1
     public static let TAG_WHITE_POINT_Y: Int32 = 2
     public static let TAG_RED_X: Int32 = 3
@@ -42,5 +44,9 @@ public class PngChromaticitiesDirectory <: Directory {
 
     public override func getTagNameMap(): HashMap<Int32, String> {
         return _tagNameMap
+    }
+
+    public override func getClassName():String {
+        return _class_Name
     }
 }

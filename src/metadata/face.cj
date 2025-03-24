@@ -2,7 +2,6 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package metadata_extractor4cj.metadata
-import std.reflect.*
 
 public class Face {
     private let _x: Int64
@@ -50,14 +49,19 @@ public class Face {
         return _age.getOrThrow()
     }
 
+    public func getClassTypeName(){
+        return "Face"
+    }
+
     public  func equals(o: Object): Bool {
         if (refEq(this, o)) {
             return true
         }
-        if (TypeInfo.of(this) != TypeInfo.of(o)) {
+        let face = (o as Face).getOrThrow()
+        if (this.getClassTypeName() != face.getClassTypeName()) {
             return false
         }
-        let face = (o as Face).getOrThrow()
+        
         if (_height != face._height) {
             return false
         }
