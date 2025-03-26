@@ -3,7 +3,6 @@
  */
 package metadata_extractor4cj.metadata.jpeg
 import std.collection.*
-import std.reflect.*
 
 public class JpegSegmentType{
     public static let APP0 = JpegSegmentType("APP0", 0, UInt8(0xE0), true)

@@ -4,7 +4,6 @@
 package metadata_extractor4cj.metadata.jpeg
 import metadata_extractor4cj.lang.*
 import metadata_extractor4cj.metadata.*
-import std.reflect.* 
 
 public class JpegDhtReader <: JpegSegmentMetadataReader {
 
@@ -24,7 +23,7 @@ public class JpegDhtReader <: JpegSegmentMetadataReader {
      * instance of {@link Metadata}.
      */
     public func extract(reader: SequentialReader, metadata: Metadata): Unit {
-        var dir = metadata.getFirstDirectoryOfType(TypeInfo.of(HuffmanTablesDirectory()))
+        var dir = metadata.getFirstDirectoryOfType("HuffmanTablesDirectory")
         if (dir.isNone()) {
             dir = HuffmanTablesDirectory()
             metadata.addDirectory(dir)

@@ -7,6 +7,13 @@ import metadata_extractor4cj.metadata.Directory
 
 
 public class FileSystemDirectory <: Directory {
+
+    private static let _class_Name = "FileSystemDirectory"
+
+    public override func getClassName():String {
+        return _class_Name
+    }
+
     public static let TAG_FILE_NAME:Int32 = 1
 
     public static let TAG_FILE_SIZE:Int32= 2
@@ -33,4 +40,5 @@ public class FileSystemDirectory <: Directory {
     public func getTagNameMap(): HashMap<Int32, String> {
         return _tagNameMap
     }
+
 }

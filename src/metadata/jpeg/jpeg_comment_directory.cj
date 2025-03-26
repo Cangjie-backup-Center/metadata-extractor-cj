@@ -6,6 +6,9 @@ import metadata_extractor4cj.metadata.*
 import std.collection.*
 
 public class JpegCommentDirectory <: Directory {
+
+    private static let _class_Name = "JpegCommentDirectory"
+
     public static let TAG_COMMENT:Int32 = 0
 
     private static let _tagNameMap = HashMap<Int32, String>()
@@ -25,5 +28,9 @@ public class JpegCommentDirectory <: Directory {
 
     public override func getTagNameMap(): HashMap<Int32, String> {
         return _tagNameMap
+    }
+
+    public override func getClassName():String {
+        return _class_Name
     }
 }

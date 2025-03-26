@@ -49,11 +49,16 @@ public class GeoLocation <: Equatable<GeoLocation> & ToString{
         return decimal
     }
 
+    public func getClassName(){
+        return "GeoLocation"
+    }
+
+
     public operator func ==(that: GeoLocation): Bool {
         if (refEq(this, that)) {
             return true
         }
-        if (!(TypeInfo.of(this) == TypeInfo.of(that))) {
+        if (this.getClassName() == that.getClassName()) {
             return false
         }
         if (that._latitude != this._latitude) {

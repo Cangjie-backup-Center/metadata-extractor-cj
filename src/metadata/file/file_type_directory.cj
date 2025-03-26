@@ -6,6 +6,12 @@ import metadata_extractor4cj.metadata.*
 import std.collection.*
 
 public class FileTypeDirectory <: Directory {
+
+    private static let _class_Name = "FileTypeDirectory"
+
+    public override func getClassName():String {
+        return _class_Name
+    }
     public static let TAG_DETECTED_FILE_TYPE_NAME:Int32 = 1
 
     public static let TAG_DETECTED_FILE_TYPE_LONG_NAME:Int32 = 2

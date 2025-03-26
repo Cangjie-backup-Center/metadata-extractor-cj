@@ -5,7 +5,6 @@ package metadata_extractor4cj.metadata.file
 import std.fs.*
 import std.io.*
 import metadata_extractor4cj.metadata.*
-import std.reflect.*
 
 
 public class FileSystemMetadataReader {
@@ -21,7 +20,7 @@ public class FileSystemMetadataReader {
         if (!file.info.canRead()) {
             throw IOException("File is not readable")
         }
-        var directory = metadata.getFirstDirectoryOfType(TypeInfo.of(FileSystemDirectory()))
+        var directory = metadata.getFirstDirectoryOfType("FileSystemDirectory")
         if (directory.isNone()) {
             directory = FileSystemDirectory()
             metadata.addDirectory(directory.getOrThrow())
