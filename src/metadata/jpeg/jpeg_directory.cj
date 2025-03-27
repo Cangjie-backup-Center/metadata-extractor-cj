@@ -56,7 +56,7 @@ public class JpegDirectory <: Directory {
 
     public func getComponent(componentNumber: Int32): JpegComponent {
         let tagType = JpegDirectory.TAG_COMPONENT_DATA_1 + componentNumber
-        return (getObject(tagType).getOrThrow() as JpegComponent).getOrThrow()
+        return (getObject(tagType) as JpegComponent).getOrThrow()
     }
 
     public func getImageWidth(): Int32 {

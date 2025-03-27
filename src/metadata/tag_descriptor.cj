@@ -28,11 +28,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     public open func getDescription(tagType: Int32): String {
-        let obj = _directory.getObject(tagType)
-        if (obj.isNone()) {
-            return ""
-        }
-        var object = obj.getOrThrow()
+        let object = _directory.getObject(tagType)
         if (object is Array<Tag>) {
             var arr = (object as Array<Tag>).getOrThrow()
             let length = arr.size
@@ -61,26 +57,30 @@ public open class TagDescriptor<T> <: ITagDescriptor {
             if (Int32(i) == majorDigits) {
                 version.append(r'.')
             }
-            var c = Rune(components[i])
-
-            if (i == 0 && c == r'0') {
-                continue
+            var scc = components[i]
+            var c: Rune
+            if (components[i] < 48) {
+                c = Rune(scc+48)
+            } else {
+                c = Rune(scc)
             }
-            version.append(c)
+            if (i != 0 || c != r'0') {
+                version.append(c)
+            }
         }
         return version.toString()
     }
 
-    public func getVersionBytesDescription(tagType: Int32, majorDigits: Int32): String {
+    protected func getVersionBytesDescription(tagType: Int32, majorDigits: Int32): String {
         let values = _directory.getIntArray(tagType)
         return if (Some(values).isNone()) { "" } else { convertBytesToVersionString(values, majorDigits) }
     }
 
-    public func getIndexedDescription(tagType: Int32, descriptions: Array<String>): String {
+    protected func getIndexedDescription(tagType: Int32, descriptions: Array<String>): String {
         return getIndexedDescription(tagType, 0, descriptions)
     }
 
-    public func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): String {
+    protected func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): String {
         let index = _directory.getLongObject(tagType)
         if (Some(index).isNone()) {
             return ""
@@ -95,7 +95,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return "Unknown (" + index.toString() + ")"
     }
 
-    public func getByteLengthDescription(tagType: Int32): String {
+    protected func getByteLengthDescription(tagType: Int32): String {
         let bytes = _directory.getByteArray(tagType)
         if (Some(bytes).isNone()) {
             return ""
@@ -106,7 +106,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return "( ${bytes.size} bytes)"
     }
 
-    public func getSimpleRational(tagType: Int32): String {
+    protected func getSimpleRational(tagType: Int32): String {
         let value = _directory.getRational(tagType)
         if (Some(value).isNone()) {
             return ""
@@ -114,7 +114,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return value.toSimpleString(true)
     }
 
-    public func getDecimalRational(tagType: Int32, decimalPlaces: Int32): String {
+    protected func getDecimalRational(tagType: Int32, decimalPlaces: Int32): String {
         let value = _directory.getRational(tagType)
         if (Some(value).isNone()) {
             return ""
@@ -122,15 +122,12 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return ""
     }
 
-    public func getFormattedInt(tagType: Int32, format: String): String {
+    protected func getFormattedInt(tagType: Int32, format: String): String {
         let value = _directory.getInteger(tagType)
-        if (Some(value).isNone()) {
-            return ""
-        }
         return value.format(format)
     }
 
-    public func getFormattedFloat(tagType: Int32, format: String): String {
+    protected func getFormattedFloat(tagType: Int32, format: String): String {
         let value = _directory.getFloatObject(tagType)
         if (Some(value).isNone()) {
             return ""
@@ -138,7 +135,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return value.format(format)
     }
 
-    public func getFormattedString(tagType: Int32, format: String): String {
+    protected func getFormattedString(tagType: Int32, format: String): String {
         let value = _directory.getString(tagType)
         if (Some(value).isNone()) {
             return ""
@@ -146,7 +143,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return "${value} degrees"
     }
 
-    public func getEpochTimeDescription(tagType: Int32): String {
+    protected func getEpochTimeDescription(tagType: Int32): String {
         let value = _directory.getLongObject(tagType)
         if (Some(value).isNone()) {
             return ""
@@ -154,11 +151,8 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return DateTime.ofEpoch(second: value / 10000000000000, nanosecond: 0).toString()
     }
 
-    public func getBitFlagDescription(tagType: Int32, labels: Array<Object>): String {
+    protected func getBitFlagDescription(tagType: Int32, labels: Array<Object>): String {
         let value = _directory.getInteger(tagType)
-        if (Some(value).isNone()) {
-            return ""
-        }
         let parts = ArrayList<String>()
         var bitIndex = 0
         while (labels.size > bitIndex) {
@@ -182,7 +176,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return StringUtil.join(parts,", ")
     }
 
-    public func get7BitStringFromBytes(tagType: Int32): String {
+    protected func get7BitStringFromBytes(tagType: Int32): String {
         let bytes = _directory.getByteArray(tagType)
         if (Some(bytes).isNone()) {
             return ""
@@ -199,7 +193,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         bytes.copyTo(parts, 0, 0, length)
         return String.fromUtf8(parts)
     }
-    public func getStringFromBytes(tag: Int32, cs: Charset): String {
+    protected func getStringFromBytes(tag: Int32, cs: Charset): String {
         let values = _directory.getByteArray(tag)
         if (Some(values).isNone()) {
             return ""
@@ -212,7 +206,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         }
     }
 
-    public func getRationalOrDoubleString(tagType: Int32): String {
+    protected func getRationalOrDoubleString(tagType: Int32): String {
         let rational = _directory.getRational(tagType)
         if (Some(rational).isSome()) {
             return rational.toSimpleString(true)
@@ -224,15 +218,15 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return ""
     }
 
-    public static func getFStopDescription(fStop: Float64): String {
+    protected static func getFStopDescription(fStop: Float64): String {
         return "f/" +  OtherUtil.decimalFormat(fStop,"0.0")
     }
 
-    public static func getFocalLengthDescription(mm: Float64): String {
+    protected static func getFocalLengthDescription(mm: Float64): String {
         return OtherUtil.decimalFormat(mm,"0.#") + " mm"
     }
 
-    public func getLensSpecificationDescription(tag: Int32): String {
+    protected func getLensSpecificationDescription(tag: Int32): String {
         let values = _directory.getRationalArray(tag)
         if (Some(values).isNone() || Int64(values.size) != 4 || (values[0].isZero() && values[2].isZero())) {
             return ""
@@ -261,11 +255,11 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return sb.toString()
     }
 
-    public func getOrientationDescription(tag: Int32): String {
+    protected func getOrientationDescription(tag: Int32): String {
         return getIndexedDescription(tag, ["1", "Top, left side (Horizontal / normal)", "Top, right side (Mirror horizontal)", "Bottom, right side (Rotate 180)", "Bottom, left side (Mirror vertical)", "Left side, top (Mirror horizontal and rotate 270 CW)", "Right side, top (Rotate 90 CW)", "Right side, bottom (Mirror horizontal and rotate 90 CW)", "Left side, bottom (Rotate 270 CW)"])
     }
 
-    public func getShutterSpeedDescription(tag: Int32): String {
+    protected func getShutterSpeedDescription(tag: Int32): String {
         let apexValue = _directory.getFloatObject(tag)
         if (Some(apexValue).isNone()) {
             return ""
@@ -281,7 +275,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         }
     }
 
-    public func getEncodedTextDescription(tagType: Int32): String {
+    protected func getEncodedTextDescription(tagType: Int32): String {
         let commentBytes = _directory.getByteArray(tagType)
         if (Some(commentBytes).isNone()) {
             return ""

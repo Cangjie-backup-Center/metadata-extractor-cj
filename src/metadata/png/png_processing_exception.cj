@@ -11,4 +11,8 @@ public class PngProcessingException <: Exception {
     public init(message: String) {
         super(message)
     }
+
+    public func toString(): String {
+        return "PngProcessingException: " + message
+    }
 }

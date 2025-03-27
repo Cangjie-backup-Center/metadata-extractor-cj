@@ -9,6 +9,8 @@ import std.collection.*
 import std.time.*
 import encoding.hex.*
 import std.convert.*
+import std.regex.*
+import charset4cj.charset.*
 
 
 public abstract class Directory{
@@ -19,9 +21,9 @@ public abstract class Directory{
 
     protected let  _definedTagList:ArrayList<Tag> = ArrayList<Tag>();
 
-    protected  var _descriptor: ITagDescriptor = unsafe{zeroValue<ITagDescriptor>();}
+    protected  var _descriptor: ?ITagDescriptor = None
 
-    private var _parent:Directory = unsafe{zeroValue<Directory>();}
+    private var _parent: ?Directory = None
 
     private var _errorList:ArrayList<String> = ArrayList<String>();
 
@@ -51,10 +53,7 @@ public abstract class Directory{
     }
 
     public func setDescriptor<T>(descriptor:TagDescriptor<T>): Unit {
-        if (Some(descriptor).isNone()){
-            throw Exception("cannot set a null descriptor");
-            }
-        _descriptor = descriptor;
+        _descriptor = descriptor
     }
 
     public open func addError(message:String): Unit {
@@ -73,7 +72,7 @@ public abstract class Directory{
         return _errorList.size;
     }
 
-    public open func getParent():Directory{
+    public open func getParent():?Directory{
         return _parent;
     }
 
@@ -85,7 +84,7 @@ public abstract class Directory{
         setObject(tagType, value);
     }
 
-    public open func setIntArray(tagType:Int32, ints:Array<Int64>): Unit {
+    public open func setIntArray(tagType:Int32, ints:Array<Int32>): Unit {
         setObjectArray(tagType, ints);
     }
 
@@ -116,7 +115,7 @@ public abstract class Directory{
         setObjectArray(tagType, strings);
     }
 
-    public open func setStringValueArray(tagType:Int32, strings:ArrayList<String>): Unit {
+    public open func setStringValueArray(tagType:Int32, strings:ArrayList<StringValue>): Unit {
         setObjectArray(tagType, strings);
     }
 
@@ -144,7 +143,7 @@ public abstract class Directory{
         setObjectArray(tagType, bytes);
     }
 
-    public func setObject(tagType:Int32,value:Any): Unit{
+    public open func setObject(tagType:Int32,value:Any): Unit{
         if(Some(value).isNone()){
             throw Exception("cannot set null value")
         }
@@ -159,24 +158,11 @@ public abstract class Directory{
     }
 
     public open func getInt(tagType:Int32):Int32 {
-
-        var interger = getInteger(tagType)
-        if(Some(interger).isSome()){
-            return interger
-        }
-        var obj = getObject(tagType)
-        if(obj.isNone()){
-            throw MetadataException("Tag ${tagType}  cannot be converted to int.  It is of type  .")
-        }
-        throw MetadataException("Tag ${getTagName(tagType)}  has not been set -- check using containsTag() first")
+        return getInteger(tagType)
     }
  
     public open func getInteger(tagType:Int32):Int32{
-        var o = getObject(tagType)
-        if(o.isNone()){
-            return 0
-        }
-        var obj = o.getOrThrow()
+        var obj = getObject(tagType)
         if(obj is Int32){
             return (obj as Int32).getOrThrow()
         }
@@ -216,12 +202,9 @@ public abstract class Directory{
         return 0
     }
 
-    public open func getStirngArray(tagType:Int32):Array<String>{
+    public open func getStringArray(tagType:Int32):Array<String>{
         var obj = getObject(tagType)
         var result:Array<String> = Array<String>()
-        if(obj.isNone()){
-            return result
-        }
         if(obj is Array<String>){
             return (obj as Array<String>).getOrThrow()
         }
@@ -263,9 +246,6 @@ public abstract class Directory{
 
     public open func getStringValueArray(tagType:Int32):Array<StringValue>{
         var obj = getObject(tagType)
-        if(obj.isNone()){
-            return []
-        }
         if(obj is Array<StringValue>){
             return (obj as Array<StringValue>).getOrThrow()
         }
@@ -278,9 +258,6 @@ public abstract class Directory{
     public open func getIntArray(tagType:Int32):Array<Int32>{
         var arr = Array<Int32>()
         var obj = getObject(tagType)
-        if(obj.isNone()){
-            return arr
-        }
         if(obj is Array<Int32>){
             return (obj as Array<Int32>).getOrThrow()
         }
@@ -311,11 +288,7 @@ public abstract class Directory{
 
     public open func getByteArray(tagType:Int32):Array<UInt8>{
         var arr = Array<UInt8>()
-        var objs = getObject(tagType)
-        if(objs.isNone()){
-            return arr
-        }
-        var obj = objs.getOrThrow()
+        var obj = getObject(tagType)
         if(obj is StringValue){
             var stringValue = (obj as StringValue).getOrThrow()
             var bytes = stringValue.getBytes()
@@ -345,26 +318,26 @@ public abstract class Directory{
             }
             return arr
         }
-        
+        if(obj is String){
+            var bytes = (obj as String).getOrThrow().toArray()
+            return bytes
+        }
         return arr
     }
 
     public open func getDouble(tagType:Int32) : Float64{
         var obj = getObject(tagType)
-        if(obj.isNone()){
+        if(obj is Float64){
             return (obj as Float64).getOrThrow()
         }else{
 
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
+        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
     }    
     
     public open func getDoubleObject(tagType:Int32) : Float64{
         var obj = getObject(tagType)
-        if(obj.isNone()){
-            return 0.0
-        }
         if(obj is String || obj is StringValue){
             return Float64.parse((obj as String).getOrThrow())
         }
@@ -374,20 +347,16 @@ public abstract class Directory{
 
     public open func getFloat(tagType:Int32) : Float32{
         var obj = getObject(tagType)
-        if(obj.isNone()){
+        if(obj is Float32){
             return (obj as Float32).getOrThrow()
         }else{
-
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
+        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
     }
 
     public open func getFloatObject(tagType:Int32) : Float32{
         var obj = getObject(tagType)
-        if(obj.isNone()){
-            return 0.0
-        }
         if(obj is String || obj is StringValue){
             return Float32.parse((obj as String).getOrThrow())
         }
@@ -396,23 +365,17 @@ public abstract class Directory{
     }
 
     public open func getLong(tagType:Int32) : Int64{
-        
         var obj = getLongObject(tagType)
         if(obj != 0){
             return obj
         }else{
-
             throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
         }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a long.  It is of type  .")
+        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a long.  It is of type  .")
     }
 
     public open func getLongObject(tagType:Int32) : Int64{
-        var o = getObject(tagType)
-        if(o.isNone()){
-            return 0
-        }
-        var obj = o.getOrThrow()
+        var obj = getObject(tagType)
         if(obj is Int32){
             return Int64((obj as Int32).getOrThrow())
         }
@@ -423,29 +386,18 @@ public abstract class Directory{
     }
 
     public open func getBoolean(tagType:Int32):Bool{
-        var obj = getBooleanObject(tagType)
-        if(Some(obj).isSome()){
-            return obj
-        }else{
-
-            throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
-        }
-        throw MetadataException("Tag ${getTagName(tagType)} cannot be converted to a boolean.  It is of type  .")
+        return getBooleanObject(tagType)
     }
 
     public open func getBooleanObject(tagType:Int32):Bool{
-        var obj = getBooleanObject(tagType)
-        if(Some(obj).isNone()){
-            return false
-        }
+        var obj = getObject(tagType)
         if(obj is Bool){
             return (obj as Bool).getOrThrow()
         }
         if(obj is String || obj is StringValue){
             return Bool.parse((obj as String).getOrThrow())
         }
-
-        return false
+        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a boolean.")
     }
 
     public open func getDate(tagType:Int32):DateTime{
@@ -456,15 +408,84 @@ public abstract class Directory{
         return getDate(tagType,"",timezone)
     }
 
-    public open func getDate(tagType:Int32,subsecond:String,timezone:TimeZone):DateTime{
-        return DateTime.of(year:1970,month:1,dayOfMonth:1)
+    /**
+     * Returns the specified tag's value as a java.util.Date.  If the value is unset or cannot be converted, <code>null</code> is returned.
+     * <p>
+     * If the underlying value is a {@link String}, then attempts will be made to parse the string as though it is in
+     * the {@link TimeZone} represented by the {@code timeZone} parameter (if it is non-null).  Note that this parameter
+     * is only considered if the underlying value is a string and it has no time zone information, otherwise it has no effect.
+     * In addition, the {@code subsecond} parameter, which specifies the number of digits after the decimal point in the seconds,
+     * is set to the returned Date. This parameter is only considered if the underlying value is a string and is has
+     * no subsecond information, otherwise it has no effect.
+     *
+     * @param tagType the tag identifier
+     * @param subsecond the subsecond value for the Date
+     * @param timeZone the time zone to use
+     * @return a Date representing the time value
+     */
+    public func getDate(tagType: Int32, subsecond: ?String, timeZone: ?TimeZone): DateTime {
+        let o = getObject(tagType)
+        if (o is DateTime) {
+            return (o as DateTime).getOrThrow()
+        }
+        var date: ?DateTime = None
+        var subsecondFromdateString: String = ""
+        if (o is String|| o is StringValue) {
+            let datePatterns: Array<String> = ["yyyy:MM:dd HH:mm:ss", "yyyy:MM:dd HH:mm", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy-MM-dd\'T\'HH:mm:ss", "yyyy-MM-dd\'T\'HH:mm", "yyyy-MM-dd", "yyyy-MM", "yyyyMMdd", "yyyy"]
+            var dateString: String = (o as String).getOrThrow()
+
+            let subsecondPattern = "(\\.\\d+)"
+            let subsecondMatcher = Regex(subsecondPattern)
+            match (subsecondMatcher.find(dateString)) {
+                case Some(v) =>
+                    let matchArray = v.matchString().split(".")
+                    dateString = dateString.replace(v.matchString(), "")
+                    subsecondFromdateString = matchArray[1]
+                case None => println("no match")
+            }
+
+            let timeZonePattern = "(Z|[+-]\\d{1,2}:\\d{2}|[+-]\\d{1,2}|[+-]\\d{4}|\\s+[A-Z]{3,4})$"
+            let timeZoneMatcher = Regex(timeZonePattern)
+            match (timeZoneMatcher.find(dateString)) {
+                case Some(v) =>
+                    dateString = dateString.replace(v.matchString(),"")
+                case None => println("no match")
+            }
+
+            for (datePattern in datePatterns) {
+                try {
+                    var tmpDate = DateTime.parse(dateString, datePattern)
+                    if(let Some(v) <- timeZone){
+                        date = tmpDate.inTimeZone(v)
+                    }else{
+                        date = tmpDate.inUTC()
+                    }
+                    break
+                } catch (ex: TimeParseException) {
+                    println("TimeParseException")
+                }
+            }
+        }
+
+        if (let Some(v) <- subsecond) {
+            try {
+                var millisecond = Int64(Float64.parse(".${v}") * 1000.0)
+                if(subsecondFromdateString != ""){
+                    millisecond = Int64(Float64.parse(".${subsecondFromdateString}") * 1000.0)
+                }
+                if (millisecond >= 0 && millisecond < 1000) {
+                    var tmpDateTime = date.getOrThrow().addNanoseconds(millisecond * 1000000000000)
+                    return tmpDateTime
+                }
+            } catch (e: TimeParseException) {
+                print("TimeParseException")
+            }
+        }
+        return date.getOrThrow()
     }
 
     public open func getRational(tagType:Int32):Rational{
-        var obj = getRational(tagType)
-        if(Some(obj).isNone()){
-            return Option<Rational>.None.getOrThrow()
-        }
+        var obj = getObject(tagType)
         if(obj is Rational){
             return (obj as Rational).getOrThrow()
         }
@@ -475,9 +496,6 @@ public abstract class Directory{
     public open func getRationalArray(tagType:Int32):Array<Rational>{ 
         var arr = Array<Rational>()
         var obj = getObject(tagType)
-        if(obj.isNone()){
-            return arr
-        }
         if(obj is Array<Rational>){
             return (obj as Array<Rational>).getOrThrow()
         }
@@ -485,12 +503,7 @@ public abstract class Directory{
     }
 
     public open func getString(tagType:Int32):String{
-        var obj = getObject(tagType)
-        if(obj.isNone()){
-            println("getStr:None")
-            return ""
-        }
-        var o = obj.getOrThrow()
+        var o = getObject(tagType)
         if(o is Rational){
             return (o as Rational).getOrThrow().toSimpleString(true)
         }
@@ -576,23 +589,23 @@ public abstract class Directory{
 
     public open func getString(tagType:Int32,chartset:String):String{
         var bytes = getByteArray(tagType)
-        if(Some(bytes).isNone()){
-            return ""
-        }
-
-        return ""
+        return OtherUtil.bytes2StringByChartSet(bytes, Charsets.forName(chartset).getOrThrow())
     }
 
     public open func getStringValue(tagType:Int32):StringValue{
         var obj = getObject(tagType)
-        if(obj.isSome() && obj is StringValue){
+        if(obj is StringValue){
             return (obj as StringValue).getOrThrow()
         }
         return Option<StringValue>.None.getOrThrow()
     }
 
-    public func getObject(tagType:Int32):?Any{
-        return _tagMap.get(tagType)
+    public func getObject(tagType:Int32):Any{
+        var value = _tagMap.get(tagType)
+        if(let Some(v) <- value){
+            return v
+        }
+        throw  MetadataException("tag type not found: ${tagType}")
     }
 
     public open func getTagName(tagType: Int32): String {
@@ -600,24 +613,43 @@ public abstract class Directory{
         if(nameMap.contains(tagType)){
             return nameMap.get(tagType).getOrThrow();
         }
-        return "Unknown tag ${tagType.format("#x")}"
+        let tmps = tagType.format("#x").toArray()
+        let src = Array<Byte>(6,repeat:0)
+        var datss: String
+        if (tmps.size < 6) {
+            src[0] = tmps[0]
+            src[1] = tmps[1]
+            let lengths = 6 - tmps.size
+            for (i in 2..(lengths + 2)) {
+                src[i] = "0".toArray()[0]
+            }
+            for (i in (lengths + 2)..6) {
+                src[i] = tmps[i-lengths]
+            }
+            datss = unsafe {String.fromUtf8Unchecked(src)}
+        } else {
+            datss = tagType.format("#x")
+        } 
+        return "Unknown tag (${datss})"
     }
     
     public open func hasTagName(tagType: Int32): Bool{
-        return _tagMap.contains(tagType);
+        return this.getTagNameMap().contains(tagType);
     }
 
     public func getDescription(tagType:Int32):String{
-        if(Some(_descriptor).isSome()){
-            return _descriptor.getDescription(tagType)
+        if(let Some(v) <- _descriptor){
+            return v.getDescription(tagType)   
         }
-        return ""
+        throw  MetadataException("Descriptor is None")
     }
 
     public open func toString(): String {
-        var tag:String = "tag"
+        var tag: String
         var size = _tagMap.size
-        if( size > 1){
+        if(size == 1){
+            tag = "tag"
+        } else {
             tag = "tags"
         }
         return "${getName()} Directory (${size} ${tag})"

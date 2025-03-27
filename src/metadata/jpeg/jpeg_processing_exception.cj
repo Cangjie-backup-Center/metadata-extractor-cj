@@ -9,4 +9,8 @@ public class JpegProcessingException <: Exception {
     public init(message: String) {
         super(message)
     }
+
+    public func toString(){
+        return "JpegProcessingException: " + message
+    }
 }

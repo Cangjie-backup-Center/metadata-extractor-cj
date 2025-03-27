@@ -30,7 +30,7 @@ public class StreamReader <: SequentialReader {
         let bytes = Array<UInt8>(1) { _ => 0 }
         let value = _stream.read(bytes)
         if (value <= 0) {
-            throw Exception("End of data reached.")
+            throw EOFException("End of data reached.")
         }else{
             this._pos++
             return bytes[0]
@@ -43,7 +43,7 @@ public class StreamReader <: SequentialReader {
             getBytes(bytes, 0, count)
             return bytes
         } catch (e: OutOfMemoryError) {
-            throw Exception("End of data reached.")
+            throw EOFException("End of data reached.")
         }
     }
 
@@ -52,7 +52,7 @@ public class StreamReader <: SequentialReader {
         while (totalBytesRead != count) {
             let bytesRead = _stream.read(buffer.slice(Int64(offset + totalBytesRead),Int64(count - totalBytesRead)))
             if (bytesRead <= 0) {
-                throw Exception("End of data reached.")
+                throw EOFException("End of data reached.")
             }
             totalBytesRead += Int32(bytesRead)
             if (!(totalBytesRead <= count)) {

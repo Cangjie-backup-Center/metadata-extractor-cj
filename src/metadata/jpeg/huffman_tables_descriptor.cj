@@ -18,9 +18,6 @@ public class HuffmanTablesDescriptor <: TagDescriptor<HuffmanTablesDirectory> {
 
     public func getNumberOfTablesDescription(): String {
         let value = _directory.getInteger(HuffmanTablesDirectory.TAG_NUMBER_OF_TABLES)
-        if (Some(value).isNone()) {
-            return ""
-        }
         var humff = " Huffman table"
         if(value > 1){
             humff = " Huffman tables"

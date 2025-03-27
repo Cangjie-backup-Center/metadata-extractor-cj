@@ -12,4 +12,8 @@ public class ImageProcessingException <: Exception {
     public init(message: String) {
         super(message)
     }
+
+    public func toString(): String {
+        return "ImageProcessingException: " + message
+    }
 }

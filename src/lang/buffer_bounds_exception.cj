@@ -26,4 +26,8 @@ public class BufferBoundsException <: Exception {
         }
         return "Attempt to read from beyond end of underlying data source (requested index: ${index}, requested count: ${bytesRequested}, max index: ${bufferLength - 1})"
     }
+
+    public func toString(): String {
+        return "BufferBoundsException: " + message
+    }
 }
