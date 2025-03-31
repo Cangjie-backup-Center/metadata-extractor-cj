@@ -43,9 +43,6 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
 
     public func getColorTypeDescription(): String{
         var value: Int32 = _directory.getInteger(PngDirectory.TAG_COLOR_TYPE)
-        if (value == 0){
-            return ""
-        }
         var colorType = PngColorType.fromNumericValue(value)
         return colorType.getDescription()
     }
@@ -86,10 +83,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
 
     public func getTextualDataDescription(): String{
         var object = _directory.getObject(PngDirectory.TAG_TEXTUAL_DATA)
-        if (object.isNone()) {
-            return ""
-        }
-        var keyValues: ArrayList<KeyValuePair> = (object.getOrThrow() as ArrayList<KeyValuePair>).getOrThrow()
+        var keyValues: ArrayList<KeyValuePair> = (object as ArrayList<KeyValuePair>).getOrThrow()
         var sb: StringBuilder = StringBuilder()
         for (keyValue in keyValues) {
             if (sb.size != 0) {

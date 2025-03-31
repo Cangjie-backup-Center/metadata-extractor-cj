@@ -13,4 +13,19 @@ public class UnsupportedEncodingException <: Exception {
     public init(msg: String) {
         super(msg)
     }
+
+    public func toString(): String {
+        return "UnsupportedEncodingException: " + message
+    }
+}
+public class EOFException <: Exception {
+    public init(){
+        
+    }
+    public init(msg: String) {
+        super(msg)
+    }
+    public func toString(): String {
+        return "EOFException: " + message
+    }
 }

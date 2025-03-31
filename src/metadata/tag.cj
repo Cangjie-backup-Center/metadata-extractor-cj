@@ -25,7 +25,24 @@ public class Tag {
     }
 
     public func getTagTypeHex(): String {
-        return _tagType.format("#x")
+        let tmps = _tagType.format("#x").toArray()
+        let src = Array<Byte>(6,repeat:0)
+        var datss: String
+        if (tmps.size < 6) {
+            src[0] = tmps[0]
+            src[1] = tmps[1]
+            let lengths = 6 - tmps.size
+            for (i in 2..(lengths + 2)) {
+                src[i] = "0".toArray()[0]
+            }
+            for (i in (lengths + 2)..6) {
+                src[i] = tmps[i-lengths]
+            }
+            datss = unsafe {String.fromUtf8Unchecked(src)}
+        } else {
+            datss = _tagType.format("#x")
+        } 
+        return datss
     }
 
     public func getDescription(): String {

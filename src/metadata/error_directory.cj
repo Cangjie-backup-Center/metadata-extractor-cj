@@ -34,8 +34,8 @@ public class ErrorDirectory <: Directory {
         return false
     }
 
-    public func setObject(tagType: Int32, value: Object): Unit {
-        throw UnsupportedException("Cannot add value to %s.")
+    public override func setObject(tagType: Int32, value: Any): Unit {
+        throw UnsupportedException("Cannot add value to ErrorDirectory.")
     }
 
     public override func getClassName():String {

@@ -6,7 +6,7 @@ package metadata_extractor4cj.metadata
 
 public class FileType {
 
-    public static let Unknown = FileType("Unknown",0,"Unknown","Unknown","",["Unknown"])
+    public static let Unknown = FileType("Unknown",0,"Unknown","Unknown","null",Array<String>())
 
     public static let Jpeg = FileType("Jpeg",1, "JPEG", "Joint Photographic Experts Group", "image/jpeg", ["jpg", "jpeg", "jpe"])
     
@@ -23,7 +23,7 @@ public class FileType {
 
 
 
-    public init(_enum_name: String, _enum_ordinal: Int64, name: String, longName: String, mimeType: String, extensions: Array<String>) {
+    init(_enum_name: String, _enum_ordinal: Int64, name: String, longName: String, mimeType: String, extensions: Array<String>) {
         _name = name
         _longName = longName
         _mimeType = mimeType
@@ -47,7 +47,7 @@ public class FileType {
     public func getCommonExtension():String
     {
         if(Some(_extensions).isNone() || _extensions.size == 0){
-            return ""
+            return "null"
         }
         return _extensions[0]
     }

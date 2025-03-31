@@ -236,9 +236,6 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
 
     private func getProfileVersionDescription(): String {
         let value = _directory.getInteger(IccDirectory.TAG_PROFILE_VERSION)
-        if (value == 0) {
-            return ""
-        }
         let m = (Int64(value) & 0xFF000000) >> 24
         let r = (Int64(value) & 0x00F00000) >> 20
         let R = (Int64(value) & 0x000F0000) >> 16

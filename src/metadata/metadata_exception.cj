@@ -10,4 +10,8 @@ public class MetadataException <: Exception {
     public init(msg: String) {
         super(msg)
     }
+
+    public func toString(): String {
+        return "MetadataException: " + message
+    }
 }

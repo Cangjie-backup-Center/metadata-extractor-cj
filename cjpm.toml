@@ -1,5 +1,5 @@
 [dependencies]
-charset4cj = {branch = "develop", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"}
+charset4cj = {branch = "v0.0.1.B005", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"}
 zlib4cj = {branch = "develop_formetadataextrctor",git = "https://gitcode.com/caizhao/zlib4cj.git"}
 
 [package]
