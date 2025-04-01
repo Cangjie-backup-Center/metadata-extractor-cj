@@ -11,7 +11,8 @@ public class FileType {
     public static let Jpeg = FileType("Jpeg",1, "JPEG", "Joint Photographic Experts Group", "image/jpeg", ["jpg", "jpeg", "jpe"])
     
     public static let Png = FileType("Png",4, "PNG", "Portable Network Graphics", "image/png", ["png"])
-
+        
+    public static let Mp3 = FileType("Mp3",17, "MP3", "MPEG Audio Layer III", "audio/mpeg", ["mp3"])
 
     private let _name: String
 
