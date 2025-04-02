@@ -5,6 +5,7 @@ package metadata_extractor4cj.imaging
 import metadata_extractor4cj.lang.ByteTrie
 import std.io.*
 import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.metadata.mp3.*
 
 
 public class FileTypeDetector {
@@ -15,11 +16,12 @@ public class FileTypeDetector {
     private static let _bytesNeeded: Int64
 
     static init(){
-        _fixedCheckers = []
+        _fixedCheckers = [MpegAudioTypeChecker()]
         _root = ByteTrie()
         _root.setDefaultValue(FileType.Unknown)
         _root.addPath(FileType.Jpeg, [UInt8(0xff), UInt8(0xd8)])
         _root.addPath(FileType.Png, [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82])
+        _root.addPath(FileType.Mp3, [255])
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {
             if (fixedChecker.getByteCount() > bytesNeeded) {
