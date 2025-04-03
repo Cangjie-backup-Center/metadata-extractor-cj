@@ -22,6 +22,12 @@ public class FileTypeDetector {
         _root.addPath(FileType.Jpeg, [UInt8(0xff), UInt8(0xd8)])
         _root.addPath(FileType.Png, [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82])
         _root.addPath(FileType.Mp3, [255])
+        _root.addPath(FileType.Bmp, "BM".toArray())
+        _root.addPath(FileType.Bmp, "BA".toArray())
+        _root.addPath(FileType.Bmp, "CI".toArray())
+        _root.addPath(FileType.Bmp, "CP".toArray())
+        _root.addPath(FileType.Bmp, "IC".toArray())
+        _root.addPath(FileType.Bmp, "PT".toArray())
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {
             if (fixedChecker.getByteCount() > bytesNeeded) {

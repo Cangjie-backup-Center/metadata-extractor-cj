@@ -13,6 +13,8 @@ public class FileType {
     public static let Png = FileType("Png",4, "PNG", "Portable Network Graphics", "image/png", ["png"])
         
     public static let Mp3 = FileType("Mp3",17, "MP3", "MPEG Audio Layer III", "audio/mpeg", ["mp3"])
+    
+    public static let Bmp = FileType("Bmp",5, "BMP", "Device Independent Bitmap", "image/bmp", ["bmp"])
 
     private let _name: String
 
