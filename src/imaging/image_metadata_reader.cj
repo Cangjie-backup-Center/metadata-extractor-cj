@@ -7,6 +7,7 @@ import metadata_extractor4cj.metadata.jpeg.*
 import metadata_extractor4cj.metadata.file.*
 import metadata_extractor4cj.metadata.png.*
 import metadata_extractor4cj.metadata.mp3.*
+import metadata_extractor4cj.metadata.bmp.*
 import std.fs.*
 import std.io.*
 import std.collection.*
@@ -57,6 +58,7 @@ public class ImageMetadataReader {
             case "JPEG" => return JpegMetadataReader.readMetadata(byteBuffer)
             case "PNG" => return PngMetadataReader.readMetadata(byteBuffer)
             case "MP3" => return Mp3MetadataReader.readMetadata(byteBuffer)
+            case "BMP" => return BmpMetadataReader.readMetadata(byteBuffer)
             case _ => return Metadata()
         }
     }

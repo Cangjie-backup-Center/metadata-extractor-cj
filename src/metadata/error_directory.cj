@@ -7,7 +7,7 @@ import std.collection.*
 
 public class ErrorDirectory <: Directory {
 
-    private static let _class_Name = "PngDirectory"
+    private static let _class_Name = "ErrorDirectory"
 
     public init() {
         super()
