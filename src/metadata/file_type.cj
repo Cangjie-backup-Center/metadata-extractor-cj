@@ -16,6 +16,8 @@ public class FileType {
     
     public static let Bmp = FileType("Bmp",5, "BMP", "Device Independent Bitmap", "image/bmp", ["bmp"])
 
+    public static let Gif = FileType("Gif",6, "GIF", "Graphics Interchange Format", "image/gif", ["gif"])
+
     private let _name: String
 
     private let _longName: String
