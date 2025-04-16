@@ -4,7 +4,8 @@
 package metadata_extractor4cj.metadata
 
 import metadata_extractor4cj.lang.*
-import metadata_extractor4cj.tools.OtherUtil
+import metadata_extractor4cj.tools.OtherUtil 
+import metadata_extractor4cj.tools.DisposalMethod
 import std.collection.*
 import std.time.*
 import encoding.hex.*
@@ -577,6 +578,12 @@ public abstract class Directory{
         }
         if(o is Int64){
             return (o as Int64).getOrThrow().toString()
+        }
+        if(o is Bool){
+            return (o as Bool).getOrThrow().toString()
+        }
+        if(o is DisposalMethod){
+            return (o as DisposalMethod).getOrThrow().toString()
         }
         if(o is String){
             return (o as String).getOrThrow()

@@ -28,6 +28,8 @@ public class FileTypeDetector {
         _root.addPath(FileType.Bmp, "CP".toArray())
         _root.addPath(FileType.Bmp, "IC".toArray())
         _root.addPath(FileType.Bmp, "PT".toArray())
+        _root.addPath(FileType.Gif, "GIF87a".toArray())
+        _root.addPath(FileType.Gif, "GIF89a".toArray())
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {
             if (fixedChecker.getByteCount() > bytesNeeded) {

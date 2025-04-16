@@ -7,6 +7,7 @@ import std.collection.*
 import std.time.*
 import charset4cj.charset.*
 import charset4cj.charset.encoding.*
+import metadata_extractor4cj.metadata.exception.MetadataException
 
 public class OtherUtil{
 
@@ -96,5 +97,57 @@ public class OtherUtil{
     public static func bytes2StringByChartSet(bytes:Array<UInt8>,charset: Charset):String{
         var decoder = charset.newDecoder()
         return decoder.decode(bytes)
+    }
+}
+public class DisposalMethod {
+
+    public static let NOT_SPECIFIED = DisposalMethod("NOT_SPECIFIED", 0)
+
+    public static let DO_NOT_DISPOSE = DisposalMethod("DO_NOT_DISPOSE", 1)
+
+    public static let RESTORE_TO_BACKGROUND_COLOR = DisposalMethod("RESTORE_TO_BACKGROUND_COLOR", 2)
+
+    public static let RESTORE_TO_PREVIOUS = DisposalMethod("RESTORE_TO_PREVIOUS", 3)
+
+    public static let TO_BE_DEFINED = DisposalMethod("TO_BE_DEFINED", 4)
+
+    public static let INVALID = DisposalMethod("INVALID", 5)
+
+    private var _enum_name: String
+
+    private var _enum_ordinal: Int32
+
+    private init(_enum_name: String, _enum_ordinal: Int32) {
+        this._enum_name = _enum_name
+        this._enum_ordinal = _enum_ordinal
+    }
+
+    public static func typeOf(value: Int32): DisposalMethod {
+        match (value) {
+            case 0 => return NOT_SPECIFIED
+            case 1 => return DO_NOT_DISPOSE
+            case 2 => return RESTORE_TO_BACKGROUND_COLOR
+            case 3 => return RESTORE_TO_PREVIOUS
+            case 4 | 5 | 6 | 7 => return TO_BE_DEFINED
+            case _ => return INVALID
+        }
+    }
+
+    public func toString(): String {
+        if (refEq(this,DO_NOT_DISPOSE)) {
+            return "Don\'t Dispose"
+        } else if (refEq(this,INVALID)) {
+            return "Invalid value"
+        } else if (refEq(this,NOT_SPECIFIED)) {
+            return "Not Specified"
+        } else if (refEq(this,RESTORE_TO_BACKGROUND_COLOR)) {
+            return "Restore to Background Color"
+        } else if (refEq(this,RESTORE_TO_PREVIOUS)) {
+            return "Restore to Previous"
+        } else if (refEq(this,TO_BE_DEFINED)) {
+            return "To Be Defined"
+        } else {
+            throw MetadataException("Unimplemented DisposalMethod type ")
+        }
     }
 }
