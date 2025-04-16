@@ -31,7 +31,7 @@ public class JpegSegmentType{
 
     public static let APPC = JpegSegmentType("APPC", 12, UInt8(0xEC), true)
 
-    public static let APPD = JpegSegmentType("APPE", 13, UInt8(0xED), true)
+    public static let APPD = JpegSegmentType("APPD", 13, UInt8(0xED), true)
 
     public static let APPE = JpegSegmentType("APPE", 13, UInt8(0xEE), true)
 
