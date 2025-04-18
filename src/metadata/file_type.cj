@@ -26,6 +26,14 @@ public class FileType {
 
     public static let Gif = FileType("Gif",9, "GIF", "Graphics Interchange Format", "image/gif", ["gif"])
 
+    public static let Riff = FileType("Riff",10, "RIFF", "Resource Interchange File Format", "", [""])
+
+    public static let Wav = FileType("Wav",11, "WAV", "Waveform Audio File Format", "audio/vnd.wave", ["wav", "wave"])
+
+    public static let Avi = FileType("Avi",12, "AVI", "Audio Video Interleaved", "video/vnd.avi", ["avi"])
+
+    public static let WebP = FileType("WebP",13, "WebP", "WebP", "image/webp", ["webp"])
+
     private let _name: String
 
     private let _longName: String

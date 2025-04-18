@@ -7,6 +7,7 @@ import std.io.*
 import metadata_extractor4cj.metadata.*
 import metadata_extractor4cj.metadata.mp3.*
 import metadata_extractor4cj.metadata.mp4.*
+import metadata_extractor4cj.metadata.riff.*
 
 public class FileTypeDetector {
     private static let _root: ByteTrie<FileType>
@@ -16,7 +17,7 @@ public class FileTypeDetector {
     private static let _bytesNeeded: Int64
 
     static init(){
-        _fixedCheckers = [MpegAudioTypeChecker(),QuickTimeTypeChecker()]
+        _fixedCheckers = [RiffTypeChecker(),MpegAudioTypeChecker(),QuickTimeTypeChecker()]
         _root = ByteTrie()
         _root.setDefaultValue(FileType.Unknown)
         _root.addPath(FileType.Jpeg, [UInt8(0xff), UInt8(0xd8)])
