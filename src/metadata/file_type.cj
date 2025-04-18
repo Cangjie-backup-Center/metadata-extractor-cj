@@ -10,13 +10,21 @@ public class FileType {
 
     public static let Jpeg = FileType("Jpeg",1, "JPEG", "Joint Photographic Experts Group", "image/jpeg", ["jpg", "jpeg", "jpe"])
     
-    public static let Png = FileType("Png",4, "PNG", "Portable Network Graphics", "image/png", ["png"])
+    public static let Png = FileType("Png",2, "PNG", "Portable Network Graphics", "image/png", ["png"])
         
-    public static let Mp3 = FileType("Mp3",17, "MP3", "MPEG Audio Layer III", "audio/mpeg", ["mp3"])
+    public static let Mp3 = FileType("Mp3",3, "MP3", "MPEG Audio Layer III", "audio/mpeg", ["mp3"])
     
-    public static let Bmp = FileType("Bmp",5, "BMP", "Device Independent Bitmap", "image/bmp", ["bmp"])
+    public static let Bmp = FileType("Bmp",4, "BMP", "Device Independent Bitmap", "image/bmp", ["bmp"])
+    
+    public static let Mp4 = FileType("Mp4",5, "MP4", "MPEG-4 Part 14", "video/mp4", ["mp4", "m4a", "m4p", "m4b", "m4r", "m4v"])
 
-    public static let Gif = FileType("Gif",6, "GIF", "Graphics Interchange Format", "image/gif", ["gif"])
+    public static let QuickTime = FileType("QuickTime", 6, "MOV", "QuickTime Movie", "video/quicktime", ["mov", "qt"])
+
+    public static let Heif = FileType("Heif", 7, "HEIF", "High Efficiency Image File Format", "image/heif", ["heif", "heic"])
+
+    public static let Crx = FileType("Crx", 8, "CRX", "Canon Camera Raw", "null", ["cr3", "crm"])
+
+    public static let Gif = FileType("Gif",9, "GIF", "Graphics Interchange Format", "image/gif", ["gif"])
 
     private let _name: String
 

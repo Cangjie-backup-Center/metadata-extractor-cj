@@ -85,7 +85,7 @@ public class OtherUtil{
             case "12" => strMonth = "十二月"
             case _ => strMonth = "错误"
         }
-        var otherTimeInfo = dateTime.format("dd HH:mm:ss Z YYYY").toString()
+        var otherTimeInfo = dateTime.format("dd HH:mm:ss +08:00 yyyy").toString()
         str.append(strDayOfWeek)
         str.append(" ")
         str.append(strMonth)
@@ -94,9 +94,58 @@ public class OtherUtil{
         return str.toString()
     }
 
+    public static func formatDateTimeToEn(dateTimeInput:DateTime):String{
+        var str = StringBuilder() 
+        var dateTime =dateTimeInput.inTimeZone(TimeZone.Local)
+
+        var dayOfWeek = dateTime.dayOfWeek.toString()
+        var strDayOfWeek = ""
+        match (dayOfWeek) {
+            case "Monday" => strDayOfWeek = "Mon"
+            case "Tuesday" => strDayOfWeek = "Tue"
+            case "Wednesday" => strDayOfWeek = "Wed"
+            case "Thursday" => strDayOfWeek = "Thu"
+            case "Friday" => strDayOfWeek = "Fri"
+            case "Saturday" =>  strDayOfWeek = "Sat"
+            case "Sunday" => strDayOfWeek = "Sun"
+            case _ => strDayOfWeek = "Error"
+        }
+        var month = dateTime.monthValue.toString()
+        var strMonth = ""
+        match (month) {
+            case "1" => strMonth = "Jan"
+            case "2" => strMonth = "Feb"
+            case "3" => strMonth = "Mar"
+            case "4" => strMonth = "Apr"
+            case "5" => strMonth = "May"
+            case "6" => strMonth = "Jun"
+            case "7" => strMonth = "Jul"
+            case "8" => strMonth = "Aug"
+            case "9" => strMonth = "Sep"
+            case "10" => strMonth = "Oct"
+            case "11" => strMonth = "Nov"
+            case "12" => strMonth = "Dec"
+            case _ => strMonth = "Error"
+        }
+        var otherTimeInfo = dateTime.format("dd HH:mm:ss z yyyy").toString()
+        str.append(strDayOfWeek)
+        str.append(" ")
+        str.append(strMonth)
+        str.append(" ")
+        str.append(otherTimeInfo)
+        return str.toString().replace("UTC+08:00", "CST")
+    }
+
     public static func bytes2StringByChartSet(bytes:Array<UInt8>,charset: Charset):String{
         var decoder = charset.newDecoder()
         return decoder.decode(bytes)
+    }
+    
+    public static func timeTo24Hour(time:Int64):String{
+        if(time < 10){
+            return "0${time}"
+        }
+        return "${time}"
     }
 }
 public class DisposalMethod {

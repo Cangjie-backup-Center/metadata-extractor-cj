@@ -573,6 +573,9 @@ public abstract class Directory{
         if(o is Float64){
             return OtherUtil.decimalFormat((o as Float64).getOrThrow(),_floatFormatPattern)
         }
+        if(o is Float32){
+            return OtherUtil.decimalFormat(Float64((o as Float32).getOrThrow()),_floatFormatPattern)
+        }
         if(o is Int32){
             return (o as Int32).getOrThrow().toString()
         }
@@ -590,6 +593,9 @@ public abstract class Directory{
         }
         if(o is StringValue){
             return (o as StringValue).getOrThrow().toString()
+        }
+        if(o is DateTime){
+            return OtherUtil.formatDateTimeToEn((o as DateTime).getOrThrow())
         }
         return string.toString()
     }
