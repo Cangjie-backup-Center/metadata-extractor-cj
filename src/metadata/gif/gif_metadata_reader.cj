@@ -6,7 +6,8 @@ package metadata_extractor4cj.metadata.gif
 public class GifMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        var metadata = readMetadata(file)
+        let input: InputStream = file
+		var metadata = readMetadata(input)
         FileSystemMetadataReader().read(file, metadata)
         return metadata
     }

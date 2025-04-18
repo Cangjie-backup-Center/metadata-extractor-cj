@@ -13,7 +13,7 @@ public class MpegAudioTypeChecker<: TypeChecker {
     }
 
     public override func checkType(bytes: Array<Byte>): FileType {
-        if (Int64(bytes[0]) == -1 && (bytes[1] & 224) == 224) {
+        if (Int64(bytes[0]) == 255 && (bytes[1] & 224) == 224) {
             let version = bytes[1] >> 3 & 3
             if (version == 1) {
                 return FileType.Unknown
