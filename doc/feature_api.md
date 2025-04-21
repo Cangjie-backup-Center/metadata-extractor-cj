@@ -10,11 +10,20 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 场景：
 1. 支持JPEG元数据提取功能
 2. 支持PNG元数据提取功能
+3. 支持Mp4元数据提取功能
+4. 支持BMP元数据提取功能
+5. 支持AVI元数据提取功能
+6. 支持MP3元数据提取功能
+7. 支持GIF元数据提取功能
+
 约束：
 1. 全部类型不支持xmp元数据
 2. JPEG类型不支持exif和jiff元数据
-3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）  
-性能： NA    
+3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
+4. Mp4类型不支持uuidbox(缺少Exif和Photoshop解析器)
+
+性能： NA 
+  
 可靠性： NA 
 
 
@@ -676,8 +685,7 @@ public abstract class Directory{
     public open func getTags():ArrayList<Tag>
 }
 ```
-
-#### 1.1.2 示例
+#### 1.2.2 示例
 
 ```cangjie
 import std.fs.*
@@ -722,4 +730,1407 @@ main () {
 [File] File Modified Date - 星期三 三月 19 10:48:34 GMT+8 2025
 ```
 
+### 1.3 支持Mp4元数据提取功能
+
+#### 1.3.1 主要接口
+
+```cangjie
+/*
+ * 类名 - Mp4MetadataReader 
+ * 功能 - Mp4元数据读取入口
+ */
+public class Mp4MetadataReader {
+    /**
+     * 从Mp4文件读取元数据
+     * 参数 mp4文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从Mp4输入流元数据读取
+     * 参数 mp4输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: InputStream): Metadata 
+}
+/*
+ * 类名 - Mp4BoxHandler
+ * 功能 - Mp4Box处理器基类
+ */
+public class Mp4BoxHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata
+     */
+    public init(metadata: Metadata) 
+     /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"ftyp"，"mvhd"，"hdlr"，"mdhd"，"tkhd"，"udta"，"uuid"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"trak"，"meta"，"moov"，"mdia"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool 
+       /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler
+}
+/*
+ * 类名 - Mp4HintHandler
+ * 功能 - Mp4Hint处理器
+ */
+public class Mp4HintHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+    public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"hmhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler      
+}
+/*
+ * 类名 - Mp4SoundHandler
+ * 功能 - Mp4Sound处理器
+ */
+public class Mp4SoundHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"smhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler     
+}
+/*
+ * 类名 - Mp4TextHandler
+ * 功能 - Mp4Text处理器
+ */
+public class Mp4TextHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"text"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+}
+/*
+ * 类名 - Mp4UuidBoxHandler
+ * 功能 -Mp4UuidBox处理器
+ */
+public class Mp4UuidBoxHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"uuid"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+
+}
+/*
+ * 类名 - Mp4VideoHandler
+ * 功能 - Mp4Video处理器
+ */
+public class Mp4VideoHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"vmhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+}
+/*
+ * 类名 - Mp4Context 
+ * 功能 - Mp4Context 默认值
+ */
+public class Mp4Context {
+     /**
+     * 创建时间
+     */
+    public var creationTime: ?Int64 = 0
+     /**
+     * 修改时间
+     */
+    public var modificationTime: ?Int64 = 0
+     /**
+     * 时刻
+     */
+    public var timeScale: ?Int64 = 0
+     /**
+     * 时长
+     */
+    public var duration:?Int64 = 0
+     /**
+     * 语言
+     */
+    public var language: ?String = ""
+}
+/*
+ * 类名 - Mp4Descriptor
+ * 功能 - Mp4描述基类
+ */
+public class Mp4Descriptor{
+      /**
+     * 构造方法
+     * 参数 Mp4Directory
+     */
+    public init(directory: Mp4Directory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+      /**
+     * 获取对应tag的元数据内容
+     * 参数 tagType
+     * 返回值 String
+     */
+    public override func getDescription(tagType: Int32): String
+}
+/*
+ * 类名 - Mp4HintDescriptor 
+ * 功能 - Mp4HintDescriptor 
+ */
+public class Mp4HintDescriptor <: TagDescriptor<Mp4HintDirectory> {
+      /**
+     * 构造方法
+     * 参数 Mp4HintDirectory
+     */
+    public init(directory: Mp4HintDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4MetaDescriptor
+ * 功能 - Mp4MetaDescriptor
+ */
+public class Mp4MetaDescriptor<: TagDescriptor<Mp4MetaDirectory> {
+      /**
+     * 构造方法
+     * 参数 Mp4MetaDirectory
+     */
+    public init(directory: Mp4MetaDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4SoundDescriptor
+ * 功能 - Mp4SoundDescriptor
+ */
+public class Mp4SoundDescriptor<: TagDescriptor<Mp4SoundDirectory> {
+      /**
+     * 构造方法
+     * 参数 Mp4SoundDirectory
+     */
+    public init(directory: Mp4SoundDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4TextDescriptor
+ * 功能 - Mp4TextDescriptor
+ */
+public class Mp4TextDescriptor<: TagDescriptor<Mp4TextDirectory> {
+    /**
+     * 构造方法
+     * 参数 Mp4TextDirectory
+     */
+    public init(directory: Mp4TextDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4UuidBoxDescriptor
+ * 功能 - Mp4UuidBoxDescriptor
+ */
+public class Mp4UuidBoxDescriptor<: TagDescriptor<Mp4UuidBoxDirectory> {
+    /**
+     * 构造方法
+     * 参数 Mp4UuidBoxDirectory
+     */
+    public init(directory: Mp4UuidBoxDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4VideoDescriptor
+ * 功能 - Mp4VideoDescriptor
+ */
+public class Mp4VideoDescriptor<: TagDescriptor<Mp4VideoDirectory> {
+      /**
+     * 构造方法
+     * 参数 Mp4VideoDirectory
+     */
+    public init(directory: Mp4VideoDirectory)
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4Directory
+ * 功能 - Mp4目录基类
+ */
+public open class Mp4Directory <: Directory{
+}
+/*
+ * 类名 - Mp4MediaDirectory
+ * 功能 - Mp4Media目录基类
+ */
+public abstract class Mp4MediaDirectory <: Mp4Directory{
+}
+/*
+ * 类名 - Mp4HintDirectory 
+ * 功能 - Mp4HintDirectory 
+ */
+public class Mp4HintDirectory <: Mp4MediaDirectory{
+    /**
+     * 构造方法
+     */
+    public init()
+}
+/*
+ * 类名 - Mp4HintDirectory 
+ * 功能 - Mp4HintDirectory 
+ */
+public class Mp4HintDirectory <: Mp4MediaDirectory{
+      /**
+     * 构造方法
+     */
+    public init()
+}
+/*
+ * 类名 - Mp4MetaDirectory
+ * 功能 - Mp4MetaDirectory
+ */
+public class Mp4MetaDirectory<: Mp4MediaDirectory{
+      /**
+     * 构造方法
+     */
+    public init()
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4SoundDirectory
+ * 功能 - Mp4SoundDirectory
+ */
+public class Mp4SoundDirectory<: Mp4MediaDirectory{
+      /**
+     * 构造方法
+     */
+    public init()
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4TextDirectory
+ * 功能 - Mp4TextDirectory
+ */
+public class Mp4TextDirectory<: Mp4MediaDirectory{
+      /**
+     * 构造方法
+     */
+    public init()
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4UuidBoxDirectory
+ * 功能 - Mp4UuidBoxDirectory
+ */
+public class Mp4UuidBoxDirectory<: Mp4MediaDirectory{
+    /**
+     * 构造方法
+     */
+    public init()
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - Mp4VideoDirectory
+ * 功能 - Mp4VideoDirectory
+ */
+public class Mp4VideoDirectory<: Mp4MediaDirectory{
+    /**
+     * 构造方法
+     */
+    public init()
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+
+```
+#### 1.3.2 示例
+
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.metadata.mp4.*
+import metadata_extractor4cj.lang.*
+import std.collection.*
+
+main () {
+    var fpath:String = "./video_merge_test_02.mp4"
+    var f = File(fpath,Read);
+    var medatadata = Mp4MetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[MP4] Major Brand - MP4  Base Media v1 [IS0 14496-12:2003]
+[MP4] Minor Version - 512
+[MP4] Compatible Brands - [MP4  Base Media v1 [IS0 14496-12:2003], MP4  Base Media v2 [ISO 14496-12:2005], MP4 Base w/ AVC ext [ISO 14496-12:2005], MP4 v1 [ISO 14496-1:ch13]]
+[MP4] Creation Time - Fri Jan 01 08:00:00 CST 1904
+[MP4] Modification Time - Tue Sep 27 09:46:59 CST 2022
+[MP4] Duration - 13800
+[MP4] Media Time Scale - 1000
+[MP4] Duration in Seconds - 00:00:14
+[MP4] Transformation Matrix - 65536 0 0 0 65536 0 0 0 1073741824
+[MP4] Preferred Rate - 1
+[MP4] Preferred Volume - 1
+[MP4] Next Track ID - 3
+[MP4] Rotation - 0
+[MP4 Video] Creation Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Video] Modification Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Video] ISO 639-2 Language Code - und
+[MP4 Video] Opcolor - 0 0 0
+[MP4 Video] Graphics Mode - Copy
+[MP4 Video] Compression Type - H.264
+[MP4 Video] Width - 576 pixels
+[MP4 Video] Height - 1280 pixels
+[MP4 Video] Depth - 24-bit color
+[MP4 Video] Horizontal Resolution - 72
+[MP4 Video] Vertical Resolution - 72
+[MP4 Video] Frame Rate - 30.001
+[MP4 Sound] Creation Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Sound] Modification Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Sound] ISO 639-2 Language Code - und
+[MP4 Sound] Balance - 0
+[MP4 Sound] Format - MPEG-4, Advanced Audio Coding (AAC)
+[MP4 Sound] Number of Channels - 2
+[MP4 Sound] Sample Size - 16
+[MP4 Sound] Sample Rate - 44100
+[File Type] Detected File Type Name - MP4
+[File Type] Detected File Type Long Name - MPEG-4 Part 14
+[File Type] Detected MIME Type - video/mp4
+[File Type] Expected File Name Extension - mp4
+[File] File Name - video_merge_test_02.mp4
+[File] File Size - 1501496 bytes
+[File] File Modified Date - 星期四 四月 17 16:46:29 +08:00 2025
+```
+
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.metadata.mp4.*
+import metadata_extractor4cj.lang.*
+import std.collection.*
+
+main () {
+    var fpath:String = "./00.mp4"
+    var f = File(fpath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var mp4Directories:Collection<Mp4Directory> = medatadata.getDirectoriesOfType("Mp4Directory")
+    if(let Some(v) <- (mp4Directories as ArrayList<Mp4Directory>)){
+        var tag_major_brand:String = v[0].getString(1)
+        println(tag_major_brand)
+        var md:Mp4Descriptor = Mp4Descriptor(v[0])
+        println(md.getDescription(1))
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+M4V
+Apple iTunes Video (.M4V) Video
+```
+
+
+### 1.4 支持BMP元数据提取功能
+
+#### 1.4.1 主要接口
+
+```cangjie
+/*
+ * 类名 - BmpMetadataReader
+ * 功能 - 支持Bmp的文件格式中读取元数据
+ */
+public class BmpMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - BmpHeaderDescriptor
+ * 功能 - Bmp的文件格式‌的元数据
+ */
+public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
+    
+    /**
+     * BmpHeaderDescriptor 构造器
+     * 参数 directory - BmpHeaderDirectory对象
+     */
+    public init(directory: BmpHeaderDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): String
+
+    /**
+     * 获取BitmapType对应的Descriptor对象
+     * 
+     * 返回值 String - 获取BitmapType对应的Descriptor对象 
+     */
+    public func getBitmapTypeDescription(): String 
+
+    /**
+     * 获取CompressionType对应的Descriptor对象
+     * 
+     * 返回值 String - 获取CompressionType对应的Descriptor对象 
+     */
+    public func getCompressionDescription(): String 
+
+    /**
+     * 获取Rendering对应的Descriptor对象
+     * 
+     * 返回值 String - 获取Rendering对应的Descriptor对象 
+     */
+    public func getRenderingDescription(): String
+
+    /**
+     * 获取ColorEncoding对应的Descriptor对象
+     * 
+     * 返回值 String - 获取ColorEncoding对应的Descriptor对象 
+     */
+    public func getColorEncodingDescription(): String
+
+    /**
+     * 获取ColorSpaceType对应的Descriptor对象
+     * 
+     * 返回值 String - 获取ColorSpaceType对应的Descriptor对象 
+     */
+    public func getColorSpaceTypeDescription(): String
+
+    /**
+     * 获取RenderingIntent对应的Descriptor对象
+     * 
+     * 返回值 String - 获取RenderingIntent对应的Descriptor对象 
+     */
+    public func getRenderingIntentDescription(): String
+
+    /**
+     * 获取数据转换成十六进制格式
+     * 
+     * 参数 value - Int32类型
+     * 参数 digits - Int64类型，表示0x后面数据的长度
+     * 返回值 String - 十六进制格式字符串
+     */
+    public static func formatHex(value: Int32, digits: Int64): String
+
+    /**
+     * 获取数据转换成十六进制格式
+     * 
+     * 参数 value - Int64类型
+     * 参数 digits - Int64类型，表示0x后面数据的长度
+     * 返回值 String - 十六进制格式字符串
+     */
+    public static func formatHex(value: Int64, digits: Int64): String
+
+    /**
+     * 获取数据运算后保留3位小数
+     * 
+     * 参数 value - Int32类型
+     * 返回值 String - 数据运算后保留3位小数
+     */
+    public static func formatFixed1616(value: Int32): String 
+
+    /**
+     * 获取数据运算后保留3位小数
+     * 
+     * 参数 value - Int64类型
+     * 返回值 String - 数据运算后保留3位小数
+     */
+    public static func formatFixed1616(value: Int64): String 
+}
+/*
+ * 类名 - BmpHeaderDirectory
+ * 功能 - Bmp格式目录
+ */
+public class BmpHeaderDirectory <: Directory {
+    
+    /**
+     * BmpHeaderDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取BmpHeaderDirectory名称
+     * 
+     * 返回值 String - BmpHeaderDirectory名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获取BitmapType对象
+     * 
+     * 返回值 ?BitmapType - BitmapType对象
+     */
+    public func getBitmapType(): ?BitmapType
+
+    /**
+     * 获取Compression对象
+     * 
+     * 返回值 ?Compression - Compression对象
+     */
+    public func getCompression(): ?Compression
+
+    /**
+     * 获取RenderingHalftoningAlgorithm对象
+     * 
+     * 返回值 ?RenderingHalftoningAlgorithm - RenderingHalftoningAlgorithm对象
+     */
+    public func getRendering(): ?RenderingHalftoningAlgorithm
+
+    /**
+     * 获取ColorEncoding对象
+     * 
+     * 返回值 ?ColorEncoding - ColorEncoding对象
+     */
+    public func getColorEncoding(): ?ColorEncoding
+
+    /**
+     * 获取ColorSpaceType对象
+     * 
+     * 返回值 ?ColorSpaceType - ColorSpaceType对象
+     */
+    public func getColorSpaceType(): ?ColorSpaceType
+
+    /**
+     * 获取RenderingIntent对象
+     * 
+     * 返回值 ?RenderingIntent - RenderingIntent对象
+     */
+    public func getRenderingIntent(): ?RenderingIntent
+    
+}
+public class BitmapType {
+
+    /** "BM" - Windows or OS/2 bitmap */
+    public static let BITMAP: BitmapType
+    /** "BA" - OS/2 Bitmap array (multiple bitmaps) */
+    public static let OS2_BITMAP_ARRAY: BitmapType
+    /** "IC" - OS/2 Icon */
+    public static let OS2_ICON: BitmapType
+    /** "CI" - OS/2 Color icon */
+    public static let OS2_COLOR_ICON: BitmapType
+    /** "CP" - OS/2 Color pointer */
+    public static let OS2_COLOR_POINTER: BitmapType
+    /** "PT" - OS/2 Pointer */
+    public static let OS2_POINTER: BitmapType
+
+    /**
+     * BitmapType类型的字符串内容
+     *
+     * 返回值 String - BitmapType类型的字符串内容
+     */
+    public func toString(): String
+}
+public class Compression {
+
+    /** 0 = None */
+    public static let BI_RGB: Compression
+    /** 1 = RLE 8-bit/pixel */
+    public static let BI_RLE8: Compression
+    /** 2 = RLE 4-bit/pixel */
+    public static let BI_RLE4: Compression
+    /** 3 = Bit fields (not OS22XBITMAPHEADER (size 64)) */
+    public static let BI_BITFIELDS: Compression
+    /** 3 = Huffman 1D (if OS22XBITMAPHEADER (size 64)) */
+    public static let BI_HUFFMAN_1D: Compression
+    /** 4 = JPEG (not OS22XBITMAPHEADER (size 64)) */
+    public static let BI_JPEG: Compression
+    /** 4 = RLE 24-bit/pixel (if OS22XBITMAPHEADER (size 64)) */
+    public static let BI_RLE24: Compression
+    /** 5 = PNG */
+    public static let BI_PNG: Compression
+    /** 6 = RGBA bit fields */
+    public static let BI_ALPHABITFIELDS: Compression
+    /** 11 = CMYK */
+    public static let BI_CMYK: Compression
+    /** 12 = CMYK RLE-8 */
+    public static let BI_CMYKRLE8: Compression
+    /** 13 = CMYK RLE-4 */
+    public static let BI_CMYKRLE4: Compression
+
+    /**
+     * Compression 类型的字符串内容
+     *
+     * 返回值 String - Compression 类型的字符串内容
+     */
+    public func toString(): String
+}
+public class RenderingHalftoningAlgorithm {
+
+    /** 无半色调算法 */
+    public static let NONE: RenderingHalftoningAlgorithm
+    /** 误差扩散半色调 */
+    public static let ERROR_DIFFUSION: RenderingHalftoningAlgorithm
+    /** 非编码文档采集的处理算法 */
+    public static let PANDA: RenderingHalftoningAlgorithm
+    /** 超圆形半色调 */
+    public static let SUPER_CIRCLE: RenderingHalftoningAlgorithm
+
+    /**
+     * RenderingHalftoningAlgorithm 类型的字符串内容
+     *
+     * 返回值 String - RenderingHalftoningAlgorithm 类型的字符串内容
+     */
+    public func toString(): String
+}
+public class ColorEncoding {
+
+    /** 默认颜色黑色 */
+    public static let RGB: ColorEncoding
+
+    /**
+     * ColorEncoding 类型的字符串内容
+     *
+     * 返回值 String - ColorEncoding 类型的字符串内容
+     */
+    public func toString(): String
+}
+public class ColorSpaceType{
+
+    /** 0 = 校准 RGB */
+    public static let LCS_CALIBRATED_RGB: ColorSpaceType
+    /** "sRGB" = sRGB 颜色空间 */
+    public static let LCS_sRGB: ColorSpaceType
+    /** "Win " = 系统默认颜色空间 sRGB */
+    public static let LCS_WINDOWS_COLOR_SPACE: ColorSpaceType
+    /** "LINK" = 链接配置文件 */
+    public static let PROFILE_LINKED: ColorSpaceType
+    /** "MBED" = 嵌入式配置文件 */
+    public static let PROFILE_EMBEDDED: ColorSpaceType
+
+    /**
+     * ColorSpaceType 类型的字符串内容
+     *
+     * 返回值 String - ColorSpaceType 类型的字符串内容
+     */
+    public func toString(): String
+}
+public class RenderingIntent {
+
+    /**图形，饱和度*/
+    public static let LCS_GM_BUSINESS: RenderingIntent
+    /**证明，相对比色法*/
+    public static let LCS_GM_GRAPHICS: RenderingIntent
+    /**图片，感性*/
+    public static let LCS_GM_IMAGES: RenderingIntent
+    /**匹配，绝对色度*/
+    public static let LCS_GM_ABS_COLORIMETRIC: RenderingIntent
+
+    /**
+     * RenderingIntent 类型的字符串内容
+     *
+     * 返回值 String - RenderingIntent 类型的字符串内容
+     */
+    public func toString(): String
+}
+```
+#### 1.4.2 示例
+
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./16color-10x10.bmp"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println(tag.toString())
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[BMP Header] Bitmap type - Standard
+[BMP Header] Header Size - 40
+[BMP Header] Image Width - 10
+[BMP Header] Image Height - 10
+[BMP Header] Planes - 1
+[BMP Header] Bits Per Pixel - 4
+[BMP Header] Compression - None
+[BMP Header] X Pixels per Meter - 0
+[BMP Header] Y Pixels per Meter - 0
+[BMP Header] Palette Colour Count - 0
+[BMP Header] Important Colour Count - 0
+[File Type] Detected File Type Name - BMP
+[File Type] Detected File Type Long Name - Device Independent Bitmap
+[File Type] Detected MIME Type - image/bmp
+[File Type] Expected File Name Extension - bmp
+[File] File Name - 16color-10x10.bmp
+[File] File Size - 198 bytes
+[File] File Modified Date - 星期一 四月 21 10:47:32 +08:00 2025
+```
+
+### 1.5 支持AVI元数据提取功能
+
+#### 1.5.1 主要接口
+
+```cangjie
+/*
+ * 类名 - AviMetadataReader
+ * 功能 - 支持Avi的文件格式中读取元数据
+ */
+public class AviMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - AviDirectory
+ * 功能 - Avi格式目录
+ */
+public class AviDirectory <: Directory {
+    
+    /**
+     * AviDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取AviDirectory名称
+     * 
+     * 返回值 String - AviDirectory名称
+     */
+    public override func getName(): String 
+}
+/*
+ * 类名 - AviDescriptor
+ * 功能 - Avi的文件格式‌的元数据
+ */
+public class AviDescriptor <: TagDescriptor<AviDirectory> {
+
+    /**
+     * AviDescriptor 构造器
+     * 参数 directory - AviDirectory对象
+     */
+    public init(directory: AviDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): String
+
+    /**
+     * 获取TagType对应的数据大小字符串
+     * 参数 tagType - Int32类型
+     * 返回值 String - 获取TagType对应的数据大小字符串
+     */
+    public func getSizeDescription(tagType: Int32): String
+}
+```
+#### 1.5.2 示例
+
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./熊出没avi.avi"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[AVI] Width - 1280 pixels
+[AVI] Height - 720 pixels
+[AVI] Stream Count - 2
+[AVI] Frames Per Second - 30
+[AVI] Duration - 00:00:43
+[AVI] Video Codec - FMP4
+[AVI] Samples Per Second - 38.281
+[File Type] Detected File Type Name - AVI
+[File Type] Detected File Type Long Name - Audio Video Interleaved
+[File Type] Detected MIME Type - video/vnd.avi
+[File Type] Expected File Name Extension - avi
+[File] File Name - 熊出没avi.avi
+[File] File Size - 5069338 bytes
+[File] File Modified Date - 星期一 四月 21 10:49:28 +08:00 2025
+```
+
+### 1.6 支持MP3元数据提取功能
+
+#### 1.6.1 主要接口
+
+```cangjie
+/*
+ * 类名 - Mp3MetadataReader
+ * 功能 - 支持MP3的文件格式中读取元数据
+ */
+public class Mp3MetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - Mp3Directory
+ * 功能 - Mp3格式目录
+ */
+public class Mp3Directory <: Directory {
+    
+    /**
+     * Mp3Directory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取Mp3Directory名称
+     * 
+     * 返回值 String - Mp3Directory名称
+     */
+    public override func getName(): String 
+}
+/*
+ * 类名 - Mp3Descriptor
+ * 功能 - Mp3的文件格式‌的元数据
+ */
+public class Mp3Descriptor <: TagDescriptor<Mp3Directory> {
+
+    /**
+     * Mp3Descriptor 构造器
+     * 参数 directory - Mp3Directory对象
+     */
+    public init(directory: Mp3Directory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): String
+}
+```
+#### 1.6.2 示例
+
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./he_32khz.mp3"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[MP3] ID - MPEG-1INFO -
+[MP3] Layer - Layer III
+[MP3] Bitrate - 32
+[MP3] Frequency - 32000
+[MP3] Mode - Mono
+[MP3] Copyright - False
+[MP3] Emphasis Method - none
+[MP3] Frame Size - 144 bytes
+[File Type] Detected File Type Name - MP3
+[File Type] Detected File Type Long Name - MPEG Audio Layer III
+[File Type] Detected MIME Type - audio/mpeg
+[File Type] Expected File Name Extension - mp3
+[File] File Name - he_32khz.mp3
+[File] File Size - 95760 bytes
+[File] File Modified Date - 星期一 四月 21 10:50:59 +08:00 2025
+```
+
+### 1.7 支持GIF元数据提取功能
+
+#### 1.7.1 主要接口
+
+```cangjie
+/*
+ * 类名 - GifMetadataReader
+ * 功能 - 支持Gif的文件格式中读取元数据
+ */
+public class GifMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - GifAnimationDirectory
+ * 功能 - Gif格式目录
+ */
+public class GifAnimationDirectory <: Directory {
+    
+    /**
+     * GifAnimationDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取GifAnimationDirectory名称
+     * 
+     * 返回值 String - GifAnimationDirectory名称
+     */
+    public override func getName(): String 
+}
+/*
+ * 类名 - GifAnimationDescriptor
+ * 功能 - Gif的文件格式‌的元数据
+ */
+public class GifAnimationDescriptor <: TagDescriptor<GifAnimationDirectory> {
+
+    /**
+     * GifAnimationDescriptor 构造器
+     * 参数 directory - GifAnimationDirectory对象
+     */
+    public init(directory: GifAnimationDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): String
+}
+/*
+ * 类名 - GifCommentDescriptor
+ * 功能 - Gif的文件格式‌的元数据
+ */
+public class GifCommentDescriptor <: TagDescriptor<GifCommentDirectory> {
+
+    /**
+     * GifCommentDescriptor 构造器
+     * 参数 directory - GifCommentDirectory对象
+     */
+    public init(directory: GifCommentDirectory)
+
+}
+/*
+ * 类名 - GifCommentDirectory
+ * 功能 - Gif格式目录
+ */
+public class GifCommentDirectory <: Directory {
+    
+    /**
+     * GifCommentDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取GifCommentDirectory名称
+     * 
+     * 返回值 String - GifCommentDirectory名称
+     */
+    public override func getName(): String 
+}
+/*
+ * 类名 - GifControlDescriptor
+ * 功能 - Gif的文件格式‌的元数据
+ */
+public class GifControlDescriptor <: TagDescriptor<GifControlDirectory> {
+
+    /**
+     * GifControlDescriptor 构造器
+     * 参数 directory - GifControlDirectory对象
+     */
+    public init(directory: GifControlDirectory)
+
+}
+/*
+ * 类名 - GifControlDirectory
+ * 功能 - Gif格式目录
+ */
+public class GifControlDirectory <: Directory {
+    
+    /**
+     * GifControlDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取GifControlDirectory名称
+     * 
+     * 返回值 String - GifControlDirectory名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获取DisposalMethod对象
+     * 
+     * 返回值 DisposalMethod - DisposalMethod对象
+     */
+    public func getDisposalMethod(): DisposalMethod
+
+    /**
+     * 获取是否是透明
+     * 
+     * 返回值 Bool - true 表示透明彩色，反之则是不透明
+     */
+    public func isTransparent(): Bool 
+}
+/*
+ * 类名 - DisposalMethod
+ * 功能 - Gif的文件处理方法
+ */
+public class DisposalMethod {
+
+    /**
+     * 获取TagType对应的DisposalMethod对象
+     * 参数 value - Int32类型
+     * 返回值 String - 获取TagType对应的DisposalMethod对象 
+     */
+    public static func typeOf(value: Int32): DisposalMethod
+
+    /**
+     * 获取DisposalMethod对应的字符串
+     * 
+     * 返回值 String - 获取DisposalMethod对应的字符串
+     */
+    public func toString(): String 
+}
+/*
+ * 类名 - GifHeaderDescriptor
+ * 功能 - Gif的文件格式‌的元数据
+ */
+public class GifHeaderDescriptor <: TagDescriptor<GifHeaderDirectory> {
+
+    /**
+     * GifHeaderDescriptor 构造器
+     * 参数 directory - GifHeaderDirectory对象
+     */
+    public init(directory: GifHeaderDirectory)
+
+}
+/*
+ * 类名 - GifHeaderDirectory
+ * 功能 - Gif格式目录
+ */
+public class GifHeaderDirectory <: Directory {
+    
+    /**
+     * GifHeaderDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取GifHeaderDirectory名称
+     * 
+     * 返回值 String - GifHeaderDirectory名称
+     */
+    public override func getName(): String 
+}
+/*
+ * 类名 - GifImageDescriptor
+ * 功能 - Gif的文件格式‌的元数据
+ */
+public class GifImageDescriptor <: TagDescriptor<GifImageDirectory> {
+
+    /**
+     * GifImageDescriptor 构造器
+     * 参数 directory - GifImageDirectory对象
+     */
+    public init(directory: GifImageDirectory)
+
+}
+/*
+ * 类名 - GifImageDirectory
+ * 功能 - Gif格式目录
+ */
+public class GifImageDirectory <: Directory {
+    
+    /**
+     * GifImageDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取GifImageDirectory名称
+     * 
+     * 返回值 String - GifImageDirectory名称
+     */
+    public override func getName(): String 
+}
+```
+
+#### 1.7.2 示例
+
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./mspaint-10x10.gif"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println(tag.toString())
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[GIF Header] GIF Format Version - 89a
+[GIF Header] Image Width - 10
+[GIF Header] Image Height - 10
+[GIF Header] Color Table Size - 256
+[GIF Header] Is Color Table Sorted - false
+[GIF Header] Bits per Pixel - 8
+[GIF Header] Has Global Color Table - true
+[GIF Header] Background Color Index - 0
+[GIF Control] Disposal Method - Not Specified
+[GIF Control] User Input Flag - false
+[GIF Control] Transparent Color Flag - true
+[GIF Control] Delay - 0
+[GIF Control] Transparent Color Index - 252
+[GIF Image] Left - 0
+[GIF Image] Top - 0
+[GIF Image] Width - 10
+[GIF Image] Height - 10
+[GIF Image] Has Local Colour Table - false
+[GIF Image] Is Interlaced - false
+[File Type] Detected File Type Name - GIF
+[File Type] Detected File Type Long Name - Graphics Interchange Format
+[File Type] Detected MIME Type - image/gif
+[File Type] Expected File Name Extension - gif
+[File] File Name - mspaint-10x10.gif
+[File] File Size - 821 bytes
+[File] File Modified Date - 星期一 四月 21 10:52:44 +08:00 2025
+```
 
