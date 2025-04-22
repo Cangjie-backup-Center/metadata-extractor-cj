@@ -1422,6 +1422,12 @@ public class BmpHeaderDirectory <: Directory {
     public override func getName(): String 
 
     /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+
+    /**
      * 获取BitmapType对象
      * 
      * 返回值 ?BitmapType - BitmapType对象
@@ -1678,6 +1684,12 @@ public class AviDirectory <: Directory {
      * 返回值 String - AviDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 /*
  * 类名 - AviDescriptor
@@ -1791,6 +1803,12 @@ public class Mp3Directory <: Directory {
      * 返回值 String - Mp3Directory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 /*
  * 类名 - Mp3Descriptor
@@ -1898,6 +1916,12 @@ public class GifAnimationDirectory <: Directory {
      * 返回值 String - GifAnimationDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 /*
  * 类名 - GifAnimationDescriptor
@@ -1949,6 +1973,12 @@ public class GifCommentDirectory <: Directory {
      * 返回值 String - GifCommentDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 /*
  * 类名 - GifControlDescriptor
@@ -1981,6 +2011,12 @@ public class GifControlDirectory <: Directory {
      * 返回值 String - GifControlDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 
     /**
      * 获取DisposalMethod对象
@@ -2047,6 +2083,12 @@ public class GifHeaderDirectory <: Directory {
      * 返回值 String - GifHeaderDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 /*
  * 类名 - GifImageDescriptor
@@ -2079,6 +2121,12 @@ public class GifImageDirectory <: Directory {
      * 返回值 String - GifImageDirectory名称
      */
     public override func getName(): String 
+
+    /**
+     * 构造方法
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
 }
 ```
 

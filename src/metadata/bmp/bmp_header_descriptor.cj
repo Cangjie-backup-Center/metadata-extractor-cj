@@ -4,6 +4,7 @@
 package metadata_extractor4cj.metadata.bmp
 
 import metadata_extractor4cj.tools.*
+import std.math.*
 
 public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
     public init(directory: BmpHeaderDirectory) {
@@ -86,18 +87,18 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
 
     public static func formatHex(value: Int64, digits: Int64): String {
         if (digits <= 0) {
-            throw IllegalArgumentException("digits must be greater than 0.")
+            throw IllegalArgumentException("Flags = '-^0'")
         }
-        let tmps = value.format("#x")
+        let tmps = value.format("#X")
         if (tmps.size-2 >= digits) {
-            return tmps
+            return tmps.replace("0X", "0x")
         } else {
             let tmpslength = digits + 2
             let tmpsdatas = tmps.toArray()
             var src = Array<Byte>(tmpslength ,repeat:0)
             let lengths = tmpslength - tmps.size
             src[0] = tmpsdatas[0]
-            src[1] = tmpsdatas[1]
+            src[1] = b'x'
             for (i in 2..(lengths + 2)) {
                 src[i] = b'0'
             }
@@ -115,8 +116,30 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
 
     public static func formatFixed1616(value: Int64): String {
         let d = Float64(value) / Float64(0x10000)
-        let formats = OtherUtil.decimalFormat(d,"0.###")
+        let formats = decimalFormat3(d)
         return formats
     }
 
+}
+
+public func decimalFormat3(num: Float64): String {
+    let str = "${num}"
+    let list = str.split(".")
+    let a = list[0]
+    let b = list[1][0..3]
+    if(b == "999") {
+        return "${Int64(round(num))}"
+    } else {
+        let datas = (a + "." + b)
+        if (b == "000") {
+            return datas.removeSuffix(".000")
+        }
+        if (b[1..3] == "00") {
+            return datas.removeSuffix("00")
+        }
+        if (b[2..3] == "0") {
+            return datas.removeSuffix("0")
+        }
+        return datas
+    }
 }

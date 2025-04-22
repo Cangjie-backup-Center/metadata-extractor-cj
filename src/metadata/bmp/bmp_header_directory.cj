@@ -171,9 +171,9 @@ public class BitmapType {
         match (this.value) {
             case 0x4D42 => return "Standard"
             case 0x4142 => return "Bitmap Array"
-            case 0x4349 => return "Color Icon"
-            case 0x4943 => return "Color Pointer"
-            case 0x5043 => return "Monochrome Icon"
+            case 0x4349 => return "Monochrome Icon"
+            case 0x4943 => return "Color Icon"
+            case 0x5043 => return "Color Pointer"
             case 0x5450 => return "Monochrome Pointer"
             case _ => throw MetadataException("Unimplemented bitmap type ")
         }
