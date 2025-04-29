@@ -11,7 +11,6 @@ import metadata_extractor4cj.metadata.file.FileSystemMetadataReader
 public class Mp4MetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        println("Mp4MetadataReader readMetadata file")
         var metadata = Metadata()
         try {
             Mp4Reader.extract(file, Mp4BoxHandler(metadata))

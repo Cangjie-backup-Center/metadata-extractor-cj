@@ -45,7 +45,7 @@ public class Mp4VideoHandler <: Mp4MediaHandler<Mp4VideoDirectory> {
         directory.setInt(Mp4VideoDirectory.TAG_WIDTH, width)
         directory.setInt(Mp4VideoDirectory.TAG_HEIGHT, height)
         let compressorNameRemoveSpace = compressorname.replace(r'\0'.toString(), "")
-        if (!compressorNameRemoveSpace.isEmpty()) {
+        if (!compressorNameRemoveSpace.isAsciiBlank()) {
             directory.setString(Mp4VideoDirectory.TAG_COMPRESSOR_NAME, compressorNameRemoveSpace)
         }
         directory.setInt(Mp4VideoDirectory.TAG_DEPTH, depth)
