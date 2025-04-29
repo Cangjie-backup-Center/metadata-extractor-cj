@@ -199,7 +199,7 @@ public abstract class SequentialReader {
     }
 
     public func getString(bytesRequested: Int32): String {
-        return String.fromUtf8(getBytes(bytesRequested))
+        return unsafe { String.fromUtf8Unchecked(getBytes(bytesRequested)) }
     }
 
     public func getString(bytesRequested: Int32, charset: String): String {
