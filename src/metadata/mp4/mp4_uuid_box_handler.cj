@@ -31,15 +31,15 @@ public class Mp4UuidBoxHandler <: Mp4Handler<Mp4UuidBoxDirectory> {
         return Mp4UuidBoxDirectory()
     }
 
-    public override func shouldAcceptBox(Type: String): Bool {
-        return Type == Mp4BoxTypes.BOX_USER_DEFINED
+    public override func shouldAcceptBox(typeId: String): Bool {
+        return typeId == Mp4BoxTypes.BOX_USER_DEFINED
     }
 
-    public override func shouldAcceptContainer(Type: String): Bool {
+    public override func shouldAcceptContainer(typeId: String): Bool {
         return false
     }
 
-    public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler {
+    public override func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler {
         if (let Some(v) <- payload && v.size >= 16) {
             let uuidType = _uuidLookup.find(v)
             match (uuidType) {

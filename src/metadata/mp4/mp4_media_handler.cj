@@ -20,23 +20,23 @@ public abstract class Mp4MediaHandler<T> <: Mp4Handler<T> where T <: Mp4MediaDir
         }
     }
 
-    public override func shouldAcceptBox(Type: String): Bool {
-        return Type == getMediaInformation() || Type == Mp4BoxTypes.BOX_SAMPLE_DESCRIPTION || Type == Mp4BoxTypes.BOX_TIME_TO_SAMPLE
+    public override func shouldAcceptBox(typeId: String): Bool {
+        return typeId == getMediaInformation() || typeId == Mp4BoxTypes.BOX_SAMPLE_DESCRIPTION || typeId == Mp4BoxTypes.BOX_TIME_TO_SAMPLE
     }
 
     public override func shouldAcceptContainer(Type: String): Bool {
         return Type == Mp4ContainerTypes.BOX_SAMPLE_TABLE || Type == Mp4ContainerTypes.BOX_MEDIA_INFORMATION
     }
 
-    public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler {
-        if (let Some(v) <- payload) {
+    public override func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler {
+        if (let Some(v) <- payload && let Some(w) <- context) {
             let reader: SequentialReader = SequentialByteArrayReader(v)
-            if (Type == getMediaInformation()) {
+            if (typeId == getMediaInformation()) {
                 processMediaInformation(reader)
-            } else if (Type == Mp4BoxTypes.BOX_SAMPLE_DESCRIPTION) {
+            } else if (typeId == Mp4BoxTypes.BOX_SAMPLE_DESCRIPTION) {
                 processSampleDescription(reader)
-            } else if (Type == Mp4BoxTypes.BOX_TIME_TO_SAMPLE) {
-                processTimeToSample(reader, context)
+            } else if (typeId == Mp4BoxTypes.BOX_TIME_TO_SAMPLE) {
+                processTimeToSample(reader, w)
             }
         }
         return this

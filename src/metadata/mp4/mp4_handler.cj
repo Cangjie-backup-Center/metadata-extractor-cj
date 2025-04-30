@@ -4,14 +4,14 @@ import metadata_extractor4cj.metadata.*
 
 public interface IMp4Handler{
 
-    func shouldAcceptBox(Type: String): Bool
+    func shouldAcceptBox(typeId: String): Bool
 
-    func shouldAcceptContainer(Type: String): Bool
+    func shouldAcceptContainer(typeId: String): Bool
 
-    func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler
+    func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler
 
-    func processContainer(Type: String, boxSize: ?Int64, context: Mp4Context): IMp4Handler {
-        return processBox(Type, None, boxSize, context)
+    func processContainer(typeId: String, boxSize: Int64, context: Mp4Context): IMp4Handler {
+        return processBox(typeId, None, boxSize, context)
     }
 
     func addError(message: String): Unit
