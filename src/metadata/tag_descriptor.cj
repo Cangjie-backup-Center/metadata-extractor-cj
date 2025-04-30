@@ -28,20 +28,24 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     public open func getDescription(tagType: Int32): String {
-        let object = _directory.getObject(tagType)
-        if (object is Array<Tag>) {
-            var arr = (object as Array<Tag>).getOrThrow()
-            let length = arr.size
-            if (length > 16) {
-                return "[${length} values]"
+        try {
+            let object = _directory.getObject(tagType)
+            if (object is Array<Tag>) {
+                var arr = (object as Array<Tag>).getOrThrow()
+                let length = arr.size
+                if (length > 16) {
+                    return "[${length} values]"
+                }
             }
-        }
 
-        if (object is DateTime) {
-            let dateTime = (object as DateTime).getOrThrow()
-            return OtherUtil.formatDateTimeToChinese(dateTime)
+            if (object is DateTime) {
+                let dateTime = (object as DateTime).getOrThrow()
+                return OtherUtil.formatDateTimeToChinese(dateTime)
+            }
+            return _directory.getString(tagType)
+        } catch (e: Exception) {
+            return "None"
         }
-        return _directory.getString(tagType)
     }
 
     public static func convertBytesToVersionString(components: Array<Int32>, majorDigits: Int32): String {

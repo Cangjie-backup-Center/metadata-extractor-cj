@@ -33,7 +33,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
             if(let Some(v) <- bitmapType) {
                 return v.toString()
             } else {
-                return ""
+                return "None"
             }
         } catch (e: Exception) {
             return "None"
@@ -55,7 +55,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
             if(let Some(v) <- renderingHalftoningAlgorithm) {
                 return v.toString()
             } else {
-                return ""
+                return "None"
             }
         } catch (e: Exception) {
             return "None"
@@ -68,7 +68,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
             if(let Some(v) <- colorEncoding) {
                 return v.toString()
             } else {
-                return ""
+                return "None"
             }
         } catch (e: Exception) {
             return "None"
@@ -81,7 +81,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
             if (let Some(v) <- colorSpaceType) {
                 v.toString()
             } else {
-                ""
+                "None"
             }
         } catch (e: Exception) {
             return "None"
@@ -94,7 +94,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
             if (let Some(v) <- renderingIntent) {
                 v.toString()
             } else {
-                ""
+                "None"
             }
         } catch (e: Exception) {
             return "None"
@@ -107,9 +107,13 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
 
     public static func formatHex(value: Int64, digits: Int64): String {
         if (digits <= 0) {
-            throw IllegalArgumentException("Flags = '-^0'")
+            throw IllegalArgumentException("digits <= 0")
         }
-        let tmps = value.format("#X")
+        let tmps = if (value.format("#X")[0..1] == "-") {
+            value.format("#X").replace("-", "")
+        } else {
+            value.format("#X")
+        }
         if (tmps.size-2 >= digits) {
             return tmps.replace("0X", "0x")
         } else {
