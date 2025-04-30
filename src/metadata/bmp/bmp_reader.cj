@@ -60,7 +60,7 @@ public open class BmpReader {
                     reader.skip(4 + 2 + 2 + 4)
                     readBitmapHeader(reader, directory.getOrThrow(), metadata)
                 case _ =>
-                    metadata.addDirectory(ErrorDirectory("Invalid BMP magic number " + magicNumber.format("x")))
+                    metadata.addDirectory(ErrorDirectory("Invalid BMP magic number 0x" + magicNumber.format("x")))
                     return
             }
         } catch (e: IOException) {

@@ -28,11 +28,15 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
     }
 
     public func getBitmapTypeDescription(): String {
-        let bitmapType = (_directory as BmpHeaderDirectory).getOrThrow().getBitmapType()
-        if(let Some(v) <- bitmapType) {
-            return v.toString()
-        } else {
-            return ""
+        try {
+            let bitmapType = (_directory as BmpHeaderDirectory).getOrThrow().getBitmapType()
+            if(let Some(v) <- bitmapType) {
+                return v.toString()
+            } else {
+                return ""
+            }
+        } catch (e: Exception) {
+            return "None"
         }
     }
 
@@ -46,38 +50,54 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
     }
 
     public func getRenderingDescription(): String {
-        let renderingHalftoningAlgorithm = (_directory as BmpHeaderDirectory).getOrThrow().getRendering()
-        if(let Some(v) <- renderingHalftoningAlgorithm) {
-            return v.toString()
-        } else {
-            return ""
+        try {
+            let renderingHalftoningAlgorithm = (_directory as BmpHeaderDirectory).getOrThrow().getRendering()
+            if(let Some(v) <- renderingHalftoningAlgorithm) {
+                return v.toString()
+            } else {
+                return ""
+            }
+        } catch (e: Exception) {
+            return "None"
         }
     }
 
     public func getColorEncodingDescription(): String {
-        let colorEncoding = (_directory as BmpHeaderDirectory).getOrThrow().getColorEncoding()
-        if(let Some(v) <- colorEncoding) {
-            return v.toString()
-        } else {
-            return ""
+        try {
+            let colorEncoding = (_directory as BmpHeaderDirectory).getOrThrow().getColorEncoding()
+            if(let Some(v) <- colorEncoding) {
+                return v.toString()
+            } else {
+                return ""
+            }
+        } catch (e: Exception) {
+            return "None"
         }
     }
 
     public func getColorSpaceTypeDescription(): String {
-        let colorSpaceType = (_directory as BmpHeaderDirectory).getOrThrow().getColorSpaceType()
-        if (let Some(v) <- colorSpaceType) {
-            v.toString()
-        } else {
-            ""
+        try {
+            let colorSpaceType = (_directory as BmpHeaderDirectory).getOrThrow().getColorSpaceType()
+            if (let Some(v) <- colorSpaceType) {
+                v.toString()
+            } else {
+                ""
+            }
+        } catch (e: Exception) {
+            return "None"
         }
     }
 
     public func getRenderingIntentDescription(): String {
-        let renderingIntent = (_directory as BmpHeaderDirectory).getOrThrow().getRenderingIntent()
-        if (let Some(v) <- renderingIntent) {
-            v.toString()
-        } else {
-            ""
+        try {
+            let renderingIntent = (_directory as BmpHeaderDirectory).getOrThrow().getRenderingIntent()
+            if (let Some(v) <- renderingIntent) {
+                v.toString()
+            } else {
+                ""
+            }
+        } catch (e: Exception) {
+            return "None"
         }
     }
 
