@@ -24,72 +24,72 @@ public class Mp4BoxHandler <: Mp4Handler<Mp4Directory> {
         return directory
     }
 
-    public override func shouldAcceptBox(Type: String): Bool {
-        return  Type == Mp4BoxTypes.BOX_FILE_TYPE || 
-                Type == Mp4BoxTypes.BOX_MOVIE_HEADER || 
-                Type == Mp4BoxTypes.BOX_HANDLER || 
-                Type == Mp4BoxTypes.BOX_MEDIA_HEADER || 
-                Type == Mp4BoxTypes.BOX_TRACK_HEADER || 
-                Type == Mp4BoxTypes.BOX_USER_DATA || 
-                Type == Mp4BoxTypes.BOX_USER_DEFINED
+    public override func shouldAcceptBox(typeId: String): Bool {
+        return  typeId == Mp4BoxTypes.BOX_FILE_TYPE || 
+                typeId == Mp4BoxTypes.BOX_MOVIE_HEADER || 
+                typeId == Mp4BoxTypes.BOX_HANDLER || 
+                typeId == Mp4BoxTypes.BOX_MEDIA_HEADER || 
+                typeId == Mp4BoxTypes.BOX_TRACK_HEADER || 
+                typeId == Mp4BoxTypes.BOX_USER_DATA || 
+                typeId == Mp4BoxTypes.BOX_USER_DEFINED
     }
 
-    public override func shouldAcceptContainer(Type: String): Bool {
-        return  Type == Mp4ContainerTypes.BOX_TRACK || 
-                Type == Mp4ContainerTypes.BOX_METADATA || 
-                Type == Mp4ContainerTypes.BOX_MOVIE || 
-                Type == Mp4ContainerTypes.BOX_MEDIA
+    public override func shouldAcceptContainer(typeId: String): Bool {
+        return  typeId == Mp4ContainerTypes.BOX_TRACK || 
+                typeId == Mp4ContainerTypes.BOX_METADATA || 
+                typeId == Mp4ContainerTypes.BOX_MOVIE || 
+                typeId == Mp4ContainerTypes.BOX_MEDIA
     }
 
-    public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler {
-        if (let Some(v) <- payload) {
+    public override func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler {
+        if (let Some(v) <- payload && let Some(w) <- context) {
             let reader: SequentialReader = SequentialByteArrayReader(v)
-            if (Type == Mp4BoxTypes.BOX_MOVIE_HEADER) {
+            if (typeId == Mp4BoxTypes.BOX_MOVIE_HEADER) {
                 processMovieHeader(reader)
-            } else if (Type == Mp4BoxTypes.BOX_FILE_TYPE && let Some(v) <- boxSize) {
-                processFileType(reader, v)
+            } else if (typeId == Mp4BoxTypes.BOX_FILE_TYPE) {
+                processFileType(reader, boxSize)
             } else { 
-                if (Type == Mp4BoxTypes.BOX_HANDLER && let Some(v) <- boxSize) {
+                if (typeId == Mp4BoxTypes.BOX_HANDLER) {
                         reader.skip(4)
                         reader.skip(4)
                         let handlerType = reader.getString(4)
                         reader.skip(12)
-                        let name = reader.getNullTerminatedString(Int32(v) - 32, Charsets.forName("utf-8").getOrThrow(),false)
+                        let name = reader.getNullTerminatedString(Int32(boxSize) - 32, Charsets.forName("utf-8").getOrThrow(),false)
                         let HANDLER_SOUND_MEDIA = "soun"
                         let HANDLER_VIDEO_MEDIA = "vide"
                         let HANDLER_HINT_MEDIA = "hint"
                         let HANDLER_TEXT_MEDIA = "text"
                         let HANDLER_META_MEDIA = "meta"
                         if (handlerType == HANDLER_SOUND_MEDIA) {
-                            return Mp4SoundHandler(metadata, context)
+                            return Mp4SoundHandler(metadata, w)
                         }
                         if (handlerType == HANDLER_VIDEO_MEDIA) {
-                            return Mp4VideoHandler(metadata, context)
+                            return Mp4VideoHandler(metadata, w)
                         }
                         if (handlerType == HANDLER_HINT_MEDIA) {
-                            return Mp4HintHandler(metadata, context)
+                            return Mp4HintHandler(metadata, w)
                         }
                         if (handlerType == HANDLER_TEXT_MEDIA) {
-                            return Mp4TextHandler(metadata, context)
+                            return Mp4TextHandler(metadata, w)
                         }
                         if (handlerType == HANDLER_META_MEDIA) {
-                            return Mp4MetaHandler(metadata, context)
+                            return Mp4MetaHandler(metadata, w)
                         }
                         return this
                 } 
-                if (Type == Mp4BoxTypes.BOX_MEDIA_HEADER) {
-                    processMediaHeader(reader, context)
-                }else if (Type == Mp4BoxTypes.BOX_TRACK_HEADER) {
+                if (typeId == Mp4BoxTypes.BOX_MEDIA_HEADER) {
+                    processMediaHeader(reader, w)
+                }else if (typeId == Mp4BoxTypes.BOX_TRACK_HEADER) {
                     processTrackHeader(reader)
-                }else if (Type == Mp4BoxTypes.BOX_USER_DEFINED) {
+                }else if (typeId == Mp4BoxTypes.BOX_USER_DEFINED) {
                     let userBoxHandler = Mp4UuidBoxHandler(metadata)
-                    userBoxHandler.processBox(Type, payload, boxSize, context)
-                }else if (Type == Mp4BoxTypes.BOX_USER_DATA) {
+                    userBoxHandler.processBox(typeId, payload, boxSize, w)
+                }else if (typeId == Mp4BoxTypes.BOX_USER_DATA) {
                     processUserData(reader, Int32(v.size))
                 }
             } 
         }
-        if (Type == Mp4ContainerTypes.BOX_COMPRESSED_MOVIE) {
+        if (typeId == Mp4ContainerTypes.BOX_COMPRESSED_MOVIE) {
             directory.addError("Compressed MP4 movies not supported")
         }
         return this
