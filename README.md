@@ -21,6 +21,16 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 
 - 🚀 支持PNG元数据提取功能
 
+- 🚀 支持Mp4元数据提取功能
+
+- 🚀 支持BMP元数据提取功能
+
+- 🚀 支持AVI元数据提取功能
+
+- 🚀 支持MP3元数据提取功能
+
+- 🚀 支持GIF元数据提取功能
+
 
 ## 软件架构
 
@@ -160,6 +170,246 @@ main () {
 [File] File Name - mspaint-8x10.png
 [File] File Size - 124 bytes
 [File] File Modified Date - 星期三 三月 19 10:48:34 GMT+8 2025
+```
+#### Mp4元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.metadata.mp4.*
+import metadata_extractor4cj.lang.*
+import std.collection.*
+
+main () {
+    var fpath:String = "./video_merge_test_02.mp4"
+    var f = File(fpath,Read);
+    var medatadata = Mp4MetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[MP4] Major Brand - MP4  Base Media v1 [IS0 14496-12:2003]
+[MP4] Minor Version - 512
+[MP4] Compatible Brands - [MP4  Base Media v1 [IS0 14496-12:2003], MP4  Base Media v2 [ISO 14496-12:2005], MP4 Base w/ AVC ext [ISO 14496-12:2005], MP4 v1 [ISO 14496-1:ch13]]
+[MP4] Creation Time - Fri Jan 01 08:00:00 CST 1904
+[MP4] Modification Time - Tue Sep 27 09:46:59 CST 2022
+[MP4] Duration - 13800
+[MP4] Media Time Scale - 1000
+[MP4] Duration in Seconds - 00:00:14
+[MP4] Transformation Matrix - 65536 0 0 0 65536 0 0 0 1073741824
+[MP4] Preferred Rate - 1
+[MP4] Preferred Volume - 1
+[MP4] Next Track ID - 3
+[MP4] Rotation - 0
+[MP4 Video] Creation Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Video] Modification Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Video] ISO 639-2 Language Code - und
+[MP4 Video] Opcolor - 0 0 0
+[MP4 Video] Graphics Mode - Copy
+[MP4 Video] Compression Type - H.264
+[MP4 Video] Width - 576 pixels
+[MP4 Video] Height - 1280 pixels
+[MP4 Video] Depth - 24-bit color
+[MP4 Video] Horizontal Resolution - 72
+[MP4 Video] Vertical Resolution - 72
+[MP4 Video] Frame Rate - 30.001
+[MP4 Sound] Creation Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Sound] Modification Time - 星期五 一月 01 08:00:00 +08:00 1904
+[MP4 Sound] ISO 639-2 Language Code - und
+[MP4 Sound] Balance - 0
+[MP4 Sound] Format - MPEG-4, Advanced Audio Coding (AAC)
+[MP4 Sound] Number of Channels - 2
+[MP4 Sound] Sample Size - 16
+[MP4 Sound] Sample Rate - 44100
+[File Type] Detected File Type Name - MP4
+[File Type] Detected File Type Long Name - MPEG-4 Part 14
+[File Type] Detected MIME Type - video/mp4
+[File Type] Expected File Name Extension - mp4
+[File] File Name - video_merge_test_02.mp4
+[File] File Size - 1501496 bytes
+[File] File Modified Date - 星期四 四月 17 16:46:29 +08:00 2025
+```
+
+#### BMP元数据提取功能
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./16color-10x10.bmp"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println(tag.toString())
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[BMP Header] Bitmap type - Standard
+[BMP Header] Header Size - 40
+[BMP Header] Image Width - 10
+[BMP Header] Image Height - 10
+[BMP Header] Planes - 1
+[BMP Header] Bits Per Pixel - 4
+[BMP Header] Compression - None
+[BMP Header] X Pixels per Meter - 0
+[BMP Header] Y Pixels per Meter - 0
+[BMP Header] Palette Colour Count - 0
+[BMP Header] Important Colour Count - 0
+[File Type] Detected File Type Name - BMP
+[File Type] Detected File Type Long Name - Device Independent Bitmap
+[File Type] Detected MIME Type - image/bmp
+[File Type] Expected File Name Extension - bmp
+[File] File Name - 16color-10x10.bmp
+[File] File Size - 198 bytes
+[File] File Modified Date - 星期一 四月 21 10:47:32 +08:00 2025
+```
+
+#### AVI元数据提取功能
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./熊出没avi.avi"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[AVI] Width - 1280 pixels
+[AVI] Height - 720 pixels
+[AVI] Stream Count - 2
+[AVI] Frames Per Second - 30
+[AVI] Duration - 00:00:43
+[AVI] Video Codec - FMP4
+[AVI] Samples Per Second - 38.281
+[File Type] Detected File Type Name - AVI
+[File Type] Detected File Type Long Name - Audio Video Interleaved
+[File Type] Detected MIME Type - video/vnd.avi
+[File Type] Expected File Name Extension - avi
+[File] File Name - 熊出没avi.avi
+[File] File Size - 5069338 bytes
+[File] File Modified Date - 星期一 四月 21 10:49:28 +08:00 2025
+```
+
+#### MP3元数据提取功能
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./he_32khz.mp3"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[MP3] ID - MPEG-1INFO -
+[MP3] Layer - Layer III
+[MP3] Bitrate - 32
+[MP3] Frequency - 32000
+[MP3] Mode - Mono
+[MP3] Copyright - False
+[MP3] Emphasis Method - none
+[MP3] Frame Size - 144 bytes
+[File Type] Detected File Type Name - MP3
+[File Type] Detected File Type Long Name - MPEG Audio Layer III
+[File Type] Detected MIME Type - audio/mpeg
+[File Type] Expected File Name Extension - mp3
+[File] File Name - he_32khz.mp3
+[File] File Size - 95760 bytes
+[File] File Modified Date - 星期一 四月 21 10:50:59 +08:00 2025
+```
+
+#### GIF元数据提取功能
+```cangjie
+import std.fs.*
+import metadataExtractor4cj.imaging.*
+import metadataExtractor4cj.metadata.*
+import metadataExtractor4cj.lang.*
+import std.process.*
+
+main () {
+    var dirPath:String = "./mspaint-10x10.gif"
+    var f = File(dirPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println(tag.toString())
+        } 
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[GIF Header] GIF Format Version - 89a
+[GIF Header] Image Width - 10
+[GIF Header] Image Height - 10
+[GIF Header] Color Table Size - 256
+[GIF Header] Is Color Table Sorted - false
+[GIF Header] Bits per Pixel - 8
+[GIF Header] Has Global Color Table - true
+[GIF Header] Background Color Index - 0
+[GIF Control] Disposal Method - Not Specified
+[GIF Control] User Input Flag - false
+[GIF Control] Transparent Color Flag - true
+[GIF Control] Delay - 0
+[GIF Control] Transparent Color Index - 252
+[GIF Image] Left - 0
+[GIF Image] Top - 0
+[GIF Image] Width - 10
+[GIF Image] Height - 10
+[GIF Image] Has Local Colour Table - false
+[GIF Image] Is Interlaced - false
+[File Type] Detected File Type Name - GIF
+[File Type] Detected File Type Long Name - Graphics Interchange Format
+[File Type] Detected MIME Type - image/gif
+[File Type] Expected File Name Extension - gif
+[File] File Name - mspaint-10x10.gif
+[File] File Size - 821 bytes
+[File] File Modified Date - 星期一 四月 21 10:52:44 +08:00 2025
 ```
 
 ## 开源协议

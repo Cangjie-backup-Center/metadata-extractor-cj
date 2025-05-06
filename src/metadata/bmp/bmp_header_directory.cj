@@ -88,32 +88,56 @@ public class BmpHeaderDirectory <: Directory {
     }
 
     public func getBitmapType(): ?BitmapType {
-        let value = getInteger(TAG_BITMAP_TYPE)
-        return BitmapType.typeOf(value)
+        try {
+            let value = getInteger(TAG_BITMAP_TYPE)
+            return BitmapType.typeOf(value)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     public func getCompression(): ?Compression {
-        return Compression.typeOf(this)
+        try {
+            return Compression.typeOf(this)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     public func getRendering(): ?RenderingHalftoningAlgorithm {
-        let value = getInteger(TAG_RENDERING)
-        return RenderingHalftoningAlgorithm.typeOf(value)
+        try {
+            let value = getInteger(TAG_RENDERING)
+            return RenderingHalftoningAlgorithm.typeOf(value)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     public func getColorEncoding(): ?ColorEncoding {
-        let value = getInteger(TAG_COLOR_ENCODING)
-        return ColorEncoding.typeOf(value)
+        try {
+            let value = getInteger(TAG_COLOR_ENCODING)
+            return ColorEncoding.typeOf(value)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     public func getColorSpaceType(): ?ColorSpaceType {
-        let value = getLongObject(TAG_COLOR_SPACE_TYPE)
-        return ColorSpaceType.typeOf(value)
+        try {
+            let value = getLongObject(TAG_COLOR_SPACE_TYPE)
+            return ColorSpaceType.typeOf(value)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     public func getRenderingIntent(): ?RenderingIntent {
-        let value = getInteger(TAG_INTENT)
-        return RenderingIntent.typeOf(value)
+        try {
+            let value = getInteger(TAG_INTENT)
+            return RenderingIntent.typeOf(value)
+        } catch (e: Exception) {
+            return None
+        }
     }
 
     protected override func getTagNameMap(): HashMap<Int32, String> {
@@ -331,7 +355,7 @@ public class ColorEncoding {
 
     public func toString(): String {
         if (refEq(this,ColorEncoding.RGB)) {
-            return "ColorEncoding RGB"
+            return "RGB"
         } else {
             throw MetadataException("Unimplemented color encoding type ")
         }    

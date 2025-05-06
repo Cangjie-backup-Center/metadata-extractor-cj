@@ -11,7 +11,7 @@ public class RiffReader {
         let fileFourCC: String = reader.getString(4)
 
         if (fileFourCC != ("RIFF")) {
-            throw RiffProcessingException("Invalid RIFF header: " + fileFourCC)
+            throw RiffProcessingException("Invalid RIFF header")
         }
         let fileSize: Int32 = reader.getInt32()
         var sizeLeft = fileSize
