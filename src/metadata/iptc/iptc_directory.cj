@@ -264,7 +264,7 @@ public class IptcDirectory <: Directory {
     }
 
     public func getKeywords(): Array<String> {
-        return getStringArray(TAG_KEYWORDS)
+        return getStringArray(TAG_KEYWORDS).getOrThrow()
     }
 
     public func getDateSent(): DateTime {
@@ -288,8 +288,8 @@ public class IptcDirectory <: Directory {
     }
 
     private func getDate(dateTagType: Int32, timeTagType: Int32): DateTime {
-        let date:String = getString(dateTagType)
-        let time:String = getString(timeTagType)
+        let date:String = getString(dateTagType).getOrThrow()
+        let time:String = getString(timeTagType).getOrThrow()
         let pattern = "yyyyMMddHHmmssZ"
         return DateTime.parse(date+time, pattern)
     }

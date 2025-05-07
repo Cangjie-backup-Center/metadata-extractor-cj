@@ -45,7 +45,7 @@ public class Tag {
         return datss
     }
 
-    public func getDescription(): String {
+    public func getDescription(): ?String {
         return _directory.getDescription(_tagType)
     }
 
@@ -82,11 +82,16 @@ public class Tag {
     }
 
     public func toString(): String {
-        var description = getDescription()
-        if(Some(description).isNone()) {
-             description = (_directory.getString(getTagType())) + " (unable to formulate description)"
+        var description = ""
+        try{
+            if(let Some(des) <- getDescription()) {
+                description = des
+            }else if(let Some(d) <- _directory.getString(getTagType())) {
+                description = "${d} (unable to formulate description)"
+            }
+        }catch(e:Exception){
+            println(e)
         }
         return "[" + (_directory.getName()) + "] " + (getTagName()) + " - " + (description)
-
     }
 }

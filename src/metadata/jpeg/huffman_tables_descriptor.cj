@@ -9,20 +9,21 @@ public class HuffmanTablesDescriptor <: TagDescriptor<HuffmanTablesDirectory> {
         super(directory)
     }
 
-    public func getDescription(tagType: Int32): String {
+    public func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case 1 => return getNumberOfTablesDescription()
             case _ => return super.getDescription(tagType)
         }
     }
 
-    public func getNumberOfTablesDescription(): String {
-        let value = _directory.getInteger(HuffmanTablesDirectory.TAG_NUMBER_OF_TABLES)
-        var humff = " Huffman table"
-        if(value > 1){
-            humff = " Huffman tables"
-        }
-
-        return value.toString() + humff
+    public func getNumberOfTablesDescription(): ?String {
+        if(let Some(value) <- _directory.getInteger(HuffmanTablesDirectory.TAG_NUMBER_OF_TABLES)){
+            var humff = " Huffman table"
+            if(value > 1){
+                humff = " Huffman tables"
+            }
+            return value.toString() + humff
+            }
+        return None
     }
 }

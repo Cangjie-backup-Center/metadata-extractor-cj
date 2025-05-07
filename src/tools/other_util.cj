@@ -196,7 +196,7 @@ public class DisposalMethod {
         } else if (refEq(this,TO_BE_DEFINED)) {
             return "To Be Defined"
         } else {
-            throw MetadataException("Unimplemented DisposalMethod type ")
+            return "Unimplemented DisposalMethod type"
         }
     }
 }

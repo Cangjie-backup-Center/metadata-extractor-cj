@@ -8,7 +8,6 @@ import metadata_extractor4cj.tools.OtherUtil
 import metadata_extractor4cj.tools.DisposalMethod
 import std.collection.*
 import std.time.*
-import encoding.hex.*
 import std.convert.*
 import std.regex.*
 import charset4cj.charset.*
@@ -116,7 +115,7 @@ public abstract class Directory{
         setObjectArray(tagType, strings);
     }
 
-    public open func setStringValueArray(tagType:Int32, strings:ArrayList<StringValue>): Unit {
+    public open func setStringValueArray(tagType:Int32, strings:Array<StringValue>): Unit {
         setObjectArray(tagType, strings);
     }
 
@@ -158,254 +157,319 @@ public abstract class Directory{
         setObject(tagType,array)
     }
 
-    public open func getInt(tagType:Int32):Int32 {
-        return getInteger(tagType)
+    public open func getInt(tagType:Int32):?Int32 {
+        var obj = getInteger(tagType)
+        if(let Some(v) <- obj ){
+            let op = v as Int32
+            if(op.isSome()){
+                return op
+            }
+            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Int32.  It is of type  .")
+        }
+        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
  
-    public open func getInteger(tagType:Int32):Int32{
+    public open func getInteger(tagType:Int32):?Int32{
         var obj = getObject(tagType)
-        if(obj is Int32){
-            return (obj as Int32).getOrThrow()
+        if(obj is Unit){
+            return None
         }
-        if(obj is String || obj is StringValue){
-            var objStr = (obj as String).getOrThrow()
-            try{
-                return Int32.parse(objStr)
-            }catch(e:Exception){
-                throw MetadataException("${objStr} cannot be converted to int")
-            }
+        if(let Some(value) <- (obj as Int32)){
+            return value
         }
-        if(obj is Array<Rational>){
-            var rationals = (obj as Array<Rational>).getOrThrow()
+        if(let Some(objStr) <- (obj as String)){
+            return Int32.parse(objStr)
+        }
+        if(let Some(objStr) <- (obj as StringValue)){
+            return Int32.parse(objStr.toString())
+        }
+        if(let Some(rationals) <- (obj as Array<Rational>)){
             if(rationals.size == 1){
                 return rationals[0].intValue()
             }
-
         }
-        if(obj is Array<Byte>){
-            var bytes = (obj as Array<Byte>).getOrThrow()
+        if(let Some(bytes) <- (obj as Array<Byte>)){
             if(bytes.size == 1){
                 return Int32(bytes[0])
             }
         }
-        if(obj is Array<Int32>){
-            var ints = (obj as Array<Int32>).getOrThrow()
+        if(let Some(ints) <- (obj as Array<Int32>)){
             if(ints.size == 1){
                 return ints[0]
             }
         }
-        if(obj is Array<Int32>){
-            var ints = (obj as Array<Int32>).getOrThrow()
+        if(let Some(ints) <- (obj as Array<Int64>)){
             if(ints.size == 1){
                 return Int32(ints[0])
             }
         }
-        return 0
+        return None
     }
 
-    public open func getStringArray(tagType:Int32):Array<String>{
+    public open func getStringArray(tagType:Int32):?Array<String>{
         var obj = getObject(tagType)
-        var result:Array<String> = Array<String>()
-        if(obj is Array<String>){
-            return (obj as Array<String>).getOrThrow()
+        if(obj is Unit){
+            return None
         }
-        if(obj is StringValue){
-            var stringValue = (obj as StringValue).getOrThrow()
+        var result:Array<String> = Array<String>()
+        if(let Some(ints) <- (obj as  Array<String>)){
+            return ints
+        }
+        if(let Some(stringValue) <- (obj as StringValue)){
             return [stringValue.toString()]
         }
-        if(obj is Array<StringValue>){
-            var stringValues = (obj as Array<StringValue>).getOrThrow()
+        if(let Some(stringValues) <- (obj as Array<StringValue>)){
             for(i in 0..stringValues.size){
                 result[i] = stringValues[i].toString()
             }
             return result
         }
-        if(obj is Array<Int64>){
-            var ints = (obj as Array<Int64>).getOrThrow()
+        if(let Some(ints) <- (obj as Array<Int64>)){
             for(i in 0..ints.size){
                 result[i] = ints[i].toString()
             }
             return result
 
         }        
-        if(obj is Array<Byte>){
-            var bytes = (obj as Array<Byte>).getOrThrow()
+        if(let Some(bytes) <- (obj as Array<Byte>)){
             for(i in 0..bytes.size){
                 result[i] = bytes[i].toString()
             }
             return result
         }
-        if(obj is Array<Rational>){
-            var rationals = (obj as Array<Rational>).getOrThrow()
+        if(let Some(rationals) <- (obj as Array<Rational>)){
             for(i in 0..rationals.size){
                 result[i] = rationals[i].toString()
             }
             return result
         }
-        return result
+        return None
     }
 
-    public open func getStringValueArray(tagType:Int32):Array<StringValue>{
+    public open func getStringValueArray(tagType:Int32):?Array<StringValue>{
         var obj = getObject(tagType)
-        if(obj is Array<StringValue>){
-            return (obj as Array<StringValue>).getOrThrow()
+        if(obj is Unit){
+            return None
         }
-        if(obj is StringValue){
-            return [(obj as StringValue).getOrThrow()]
+        if(let Some(ints) <- (obj as  Array<StringValue>)){
+            return ints
         }
-        return []
+        if(let Some(str) <- (obj as  StringValue)){
+            return [str]
+        }
+        return None
     }
 
-    public open func getIntArray(tagType:Int32):Array<Int32>{
+    public open func getIntArray(tagType:Int32):?Array<Int32>{
         var arr = Array<Int32>()
         var obj = getObject(tagType)
-        if(obj is Array<Int32>){
-            return (obj as Array<Int32>).getOrThrow()
+        if(obj is Unit){
+            return None
         }
-        if(obj is Array<Rational>){
-            var rationals = (obj as Array<Rational>).getOrThrow()
+        if(let Some(ints) <- (obj as  Array<Int32>)){
+            return ints
+        }
+        if(let Some(rationals) <- (obj as  Array<Rational>)){
             for(i in 0..rationals.size){
                 arr[i] = rationals[i].intValue()
             }
             return arr
         }
-        if(obj is Array<Int32>){
-            var ints = (obj as Array<Int32>).getOrThrow()
-            for(i in 0..ints.size){
-                arr[i] = Int32(ints[i])
-            }
-            return arr
-        }
-        if(obj is Array<Byte>){
-            var str = (obj as Array<Byte>).getOrThrow()
+        if(let Some(str) <- (obj as  Array<Byte>)){
             for(i in 0..str.size){
                 arr[i] = Int32(str[i])
             }
             return arr
         }
-
-        return arr
+        return None
     }
 
-    public open func getByteArray(tagType:Int32):Array<UInt8>{
+    public open func getByteArray(tagType:Int32):?Array<UInt8>{
         var arr = Array<UInt8>()
         var obj = getObject(tagType)
-        if(obj is StringValue){
-            var stringValue = (obj as StringValue).getOrThrow()
+        if(obj is Unit){
+            return None
+        }
+        if(let Some(stringValue) <- (obj as StringValue)){
             var bytes = stringValue.getBytes()
             return bytes
         }
-        if(obj is Array<Rational>){
-            var rationals = (obj as Array<Rational>).getOrThrow()
+        if(let Some(rationals) <- (obj as  Array<Rational>)){
             for(i in 0..rationals.size){
                 arr[i] = UInt8(rationals[i].intValue())
             }
             return arr
         }
-        if(obj is Array<UInt8>){
-            return (obj as Array<UInt8>).getOrThrow()   
+        if(let Some(ints) <- (obj as  Array<UInt8>)){
+            return ints   
         }
-        if(obj is Array<Int32>){
-            var ints = (obj as Array<Int32>).getOrThrow()
+        if(let Some(ints) <- (obj as  Array<Int32>)){
             for(i in 0..ints.size){
                 arr[i] = UInt8(ints[i])
             }
             return arr
         }
-        if(obj is Array<Int64>){
-            var ints = (obj as Array<Int32>).getOrThrow()
+        if(let Some(ints) <- (obj as  Array<Int64>)){
             for(i in 0..ints.size){
                 arr[i] = UInt8(ints[i])
             }
             return arr
         }
-        if(obj is String){
-            var bytes = (obj as String).getOrThrow().toArray()
+        if(let Some(str) <- (obj as  String)){
+            var bytes = str.toArray()
             return bytes
         }
-        return arr
+        return None
     }
 
-    public open func getDouble(tagType:Int32) : Float64{
+    public open func getDouble(tagType:Int32) : ?Float64{
         var obj = getObject(tagType)
-        if(obj is Float64){
-            return (obj as Float64).getOrThrow()
-        }else{
-
-            throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
+        if(!(obj is Unit)){
+            let op = obj as Float64
+            if(op.isSome()){
+                return op
+            }
+            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
         }
-        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
+        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }    
     
-    public open func getDoubleObject(tagType:Int32) : Float64{
+    public open func getDoubleObject(tagType:Int32) : ?Float64{
         var obj = getObject(tagType)
-        if(obj is String || obj is StringValue){
-            return Float64.parse((obj as String).getOrThrow())
+        if(obj is Unit){
+            return None
         }
-
-        return 0.0
+        if(let Some(value) <- (obj as String)){
+            return Float64.parse(value)
+        }        
+        if(let Some(value) <- (obj as StringValue)){
+            return Float64.parse(value.toString())
+        }
+        if(let Some(value) <- (obj as Int32)){
+            return Float64((obj as Int32).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Int64)){
+            return Float64((obj as Int64).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Float32)){
+            return Float64((obj as Float32).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Float64)){
+            return obj as Float64
+        }
+        return None
     }
 
-    public open func getFloat(tagType:Int32) : Float32{
+    public open func getFloat(tagType:Int32) : ?Float32{
         var obj = getObject(tagType)
-        if(obj is Float32){
-            return (obj as Float32).getOrThrow()
-        }else{
-            throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
+        if(!(obj is Unit)){
+            let op = obj as Float32
+            if(op.isSome()){
+                return op
+            }
+            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
         }
-        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
+        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
-    public open func getFloatObject(tagType:Int32) : Float32{
+    public open func getFloatObject(tagType:Int32) : ?Float32{
         var obj = getObject(tagType)
-        if(obj is String || obj is StringValue){
-            return Float32.parse((obj as String).getOrThrow())
+        if(obj is Unit){
+            return None
         }
-
-        return 0.0
+        if(let Some(value) <- (obj as String)){
+            return Float32.parse(value)
+        }        
+        if(let Some(value) <- (obj as StringValue)){
+            return Float32.parse(value.toString())
+        }
+        if(let Some(value) <- (obj as Int32)){
+            return Float32((obj as Int32).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Int64)){
+            return Float32((obj as Int64).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Float64)){
+            return Float32((obj as Float64).getOrThrow())
+        }
+        if(let Some(value) <- (obj as Float32)){
+            return obj as Float32
+        }
+        return None
     }
 
-    public open func getLong(tagType:Int32) : Int64{
+    public open func getLong(tagType:Int32) : ?Int64{
         var obj = getLongObject(tagType)
-        if(obj != 0){
-            return obj
-        }else{
-            throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
+        if(let Some(v) <- obj ){
+            let op = v as Int64
+            if(op.isSome()){
+                return op
+            }
+            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Int64.  It is of type  .")
         }
-        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a long.  It is of type  .")
+        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
-    public open func getLongObject(tagType:Int32) : Int64{
+    public open func getLongObject(tagType:Int32) : ?Int64{
         var obj = getObject(tagType)
-        if(obj is Int32){
-            return Int64((obj as Int32).getOrThrow())
+        if(obj is Unit){
+            return None
         }
-        if(obj is Int64){
-            return (obj as Int64).getOrThrow()
+        if(let Some(value) <- (obj as Int32)){
+            return Int64(value)
         }
-        return 0
+        if(let Some(value) <- (obj as Int64)){
+            return value
+        }
+        return None
     }
 
-    public open func getBoolean(tagType:Int32):Bool{
-        return getBooleanObject(tagType)
+    public open func getBoolean(tagType:Int32):?Bool{
+        var obj = getBooleanObject(tagType)
+        if(let Some(v) <- obj ){
+            let op = v as Bool
+            if(op.isSome()){
+                return op
+            }
+            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a boolean.")
+        }
+        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
-    public open func getBooleanObject(tagType:Int32):Bool{
+    public open func getBooleanObject(tagType:Int32):?Bool{
         var obj = getObject(tagType)
-        if(obj is Bool){
-            return (obj as Bool).getOrThrow()
+        if(obj is Unit){
+            return None
         }
-        if(obj is String || obj is StringValue){
-            return Bool.parse((obj as String).getOrThrow())
+        if(let Some(value) <- (obj as Bool)){
+            return value
         }
-        throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a boolean.")
+        if(let Some(value) <- (obj as String)){
+            return Bool.parse(value)
+        }        
+        if(let Some(value) <- (obj as StringValue)){
+            return Bool.parse(value.toString())
+        }
+        if(let Some(value) <- (obj as Int32)){
+            return (value != 0)
+        }
+        if(let Some(value) <- (obj as Int64)){
+            return (value != 0)
+        }
+        if(let Some(value) <- (obj as Float64)){
+            return (value != 0.00)
+        }
+        if(let Some(value) <- (obj as Float32)){
+            return (value != 0.0)
+        }
+        return None
     }
 
-    public open func getDate(tagType:Int32):DateTime{
+    public open func getDate(tagType:Int32):?DateTime{
         return getDate(tagType,"",TimeZone.UTC)
     }
 
-    public open func getDate(tagType:Int32,timezone:TimeZone):DateTime{
+    public open func getDate(tagType:Int32,timezone:TimeZone):?DateTime{
         return getDate(tagType,"",timezone)
     }
 
@@ -424,49 +488,56 @@ public abstract class Directory{
      * @param timeZone the time zone to use
      * @return a Date representing the time value
      */
-    public func getDate(tagType: Int32, subsecond: ?String, timeZone: ?TimeZone): DateTime {
-        let o = getObject(tagType)
-        if (o is DateTime) {
-            return (o as DateTime).getOrThrow()
+    public func getDate(tagType: Int32, subsecond: ?String, timeZone: ?TimeZone): ?DateTime {
+        let obj = getObject(tagType)
+        if(obj is Unit){
+            return None
+        }
+        if (let Some(value) <- (obj as DateTime)) {
+            return value
         }
         var date: ?DateTime = None
         var subsecondFromdateString: String = ""
-        if (o is String|| o is StringValue) {
-            let datePatterns: Array<String> = ["yyyy:MM:dd HH:mm:ss", "yyyy:MM:dd HH:mm", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy-MM-dd\'T\'HH:mm:ss", "yyyy-MM-dd\'T\'HH:mm", "yyyy-MM-dd", "yyyy-MM", "yyyyMMdd", "yyyy"]
-            var dateString: String = (o as String).getOrThrow()
+        var dateString: String = ""
+        if(let Some(value) <- (obj as String)){
+            dateString = value
+        }
+        if(let Some(value) <- (obj as StringValue)){
+            dateString = value.toString()
+        }
+        let datePatterns: Array<String> = ["yyyy:MM:dd HH:mm:ss", "yyyy:MM:dd HH:mm", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy-MM-dd\'T\'HH:mm:ss", "yyyy-MM-dd\'T\'HH:mm", "yyyy-MM-dd", "yyyy-MM", "yyyyMMdd", "yyyy"]
+        let subsecondPattern = "(\\.\\d+)"
+        let subsecondMatcher = Regex(subsecondPattern)
+        match (subsecondMatcher.find(dateString)) {
+            case Some(v) =>
+                let matchArray = v.matchString().split(".")
+                dateString = dateString.replace(v.matchString(), "")
+                subsecondFromdateString = matchArray[1]
+            case None => println("no match")
+        }
 
-            let subsecondPattern = "(\\.\\d+)"
-            let subsecondMatcher = Regex(subsecondPattern)
-            match (subsecondMatcher.find(dateString)) {
-                case Some(v) =>
-                    let matchArray = v.matchString().split(".")
-                    dateString = dateString.replace(v.matchString(), "")
-                    subsecondFromdateString = matchArray[1]
-                case None => println("no match")
-            }
+        let timeZonePattern = "(Z|[+-]\\d{1,2}:\\d{2}|[+-]\\d{1,2}|[+-]\\d{4}|\\s+[A-Z]{3,4})$"
+        let timeZoneMatcher = Regex(timeZonePattern)
+        match (timeZoneMatcher.find(dateString)) {
+            case Some(v) =>
+                dateString = dateString.replace(v.matchString(),"")
+            case None => println("no match")
+        }
 
-            let timeZonePattern = "(Z|[+-]\\d{1,2}:\\d{2}|[+-]\\d{1,2}|[+-]\\d{4}|\\s+[A-Z]{3,4})$"
-            let timeZoneMatcher = Regex(timeZonePattern)
-            match (timeZoneMatcher.find(dateString)) {
-                case Some(v) =>
-                    dateString = dateString.replace(v.matchString(),"")
-                case None => println("no match")
-            }
-
-            for (datePattern in datePatterns) {
-                try {
-                    var tmpDate = DateTime.parse(dateString, datePattern)
-                    if(let Some(v) <- timeZone){
-                        date = tmpDate.inTimeZone(v)
-                    }else{
-                        date = tmpDate.inUTC()
-                    }
-                    break
-                } catch (ex: TimeParseException) {
-                    println("TimeParseException")
+        for (datePattern in datePatterns) {
+            try {
+                var tmpDate = DateTime.parse(dateString, datePattern)
+                if(let Some(v) <- timeZone){
+                    date = tmpDate.inTimeZone(v)
+                }else{
+                    date = tmpDate.inUTC()
                 }
+                break
+            } catch (ex: TimeParseException) {
+                println("TimeParseException")
             }
         }
+        
 
         if (let Some(v) <- subsecond) {
             try {
@@ -482,60 +553,49 @@ public abstract class Directory{
                 print("TimeParseException")
             }
         }
-        return date.getOrThrow()
+        return date
     }
 
-    public open func getRational(tagType:Int32):Rational{
-        var obj = getObject(tagType)
-        if(obj is Rational){
-            return (obj as Rational).getOrThrow()
-        }
-
-        return Option<Rational>.None.getOrThrow()
+    public open func getRational(tagType:Int32):?Rational{
+        return (getObject(tagType) as Rational)
     }
 
-    public open func getRationalArray(tagType:Int32):Array<Rational>{ 
-        var arr = Array<Rational>()
-        var obj = getObject(tagType)
-        if(obj is Array<Rational>){
-            return (obj as Array<Rational>).getOrThrow()
-        }
-        return arr
+    public open func getRationalArray(tagType:Int32):?Array<Rational>{ 
+        return (getObject(tagType) as Array<Rational>)
     }
 
-    public open func getString(tagType:Int32):String{
+    public open func getString(tagType:Int32):?String{
         var o = getObject(tagType)
+        if(o is Unit){
+            return None
+        }
         if(o is Rational){
             return (o as Rational).getOrThrow().toSimpleString(true)
         }
         
         var string = StringBuilder()
-        if (o is Array<Int32>) {
-                var obj = (o as Array<Int32>).getOrThrow()
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(Int32(obj[i]))
+        if (let Some(obj) <- (o as Array<Int32>)) {
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
-        } else if (o is Array<Int16>) {
-                var obj = (o as Array<Int16>).getOrThrow()
+                string.append(Int32(obj[i]))
+            }
+        } else if (let Some(obj) <- (o as Array<Int16>)) {
                 for (i in 0..obj.size) {
                     if (i != 0) {
                         string.append(r' ')
                     }
                     string.append(Int16(obj[i]))
                 }
-        } else if (o is Array<Int64>) {
-                var obj = (o as Array<Int64>).getOrThrow()
+        } else if (let Some(obj) <- (o as Array<Int64>)) {
                 for (i in 0..obj.size) {
                     if (i != 0) {
                         string.append(r' ')
                     }
                     string.append(Int64(obj[i]))
                 }
-        } else if (o is Array<Float32>) {
-                var obj = (o as Array<Float32>).getOrThrow()
+        } else if (let Some(obj) <- (o as Array<Float32>)) {
                 for (i in 0..obj.size) {
                     if (i != 0) {
                         string.append(r' ')
@@ -546,8 +606,7 @@ public abstract class Directory{
                     }
                     string.append(s)
                 }
-        } else if (o is Array<Float64>) {
-                var obj = (o as Array<Float64>).getOrThrow()
+        } else if (let Some(obj) <- (o as Array<Float64>)) {
                 for (i in 0..obj.size) {
                     if (i != 0) {
                         string.append(r' ')
@@ -558,8 +617,7 @@ public abstract class Directory{
                     }
                     string.append(s)
                 }
-        } else if (o is Array<UInt8>) {
-                var obj = (o as Array<UInt8>).getOrThrow()
+        } else if (let Some(obj) <- (o as Array<UInt8>)) {
                 for (i in 0..obj.size) {
                     if (i != 0) {
                         string.append(r' ')
@@ -570,47 +628,46 @@ public abstract class Directory{
             // println("Unexpected array component type: ")
         }
 
-        if(o is Float64){
-            return OtherUtil.decimalFormat((o as Float64).getOrThrow(),_floatFormatPattern)
+        if(let Some(obj) <- (o as Float64)){
+            return OtherUtil.decimalFormat(obj,_floatFormatPattern)
         }
-        if(o is Float32){
-            return OtherUtil.decimalFormat(Float64((o as Float32).getOrThrow()),_floatFormatPattern)
+        if(let Some(obj) <- (o as Float32)){
+            return OtherUtil.decimalFormat(Float64(obj),_floatFormatPattern)
         }
-        if(o is Int32){
-            return (o as Int32).getOrThrow().toString()
+        if(let Some(obj) <- (o as Int32)){
+            return obj.toString()
         }
-        if(o is Int64){
-            return (o as Int64).getOrThrow().toString()
+        if(let Some(obj) <- (o as Int64)){
+            return obj.toString()
         }
-        if(o is Bool){
-            return (o as Bool).getOrThrow().toString()
+        if(let Some(obj) <- (o as Bool)){
+            return obj.toString()
         }
-        if(o is DisposalMethod){
-            return (o as DisposalMethod).getOrThrow().toString()
+        if(let Some(obj) <- (o as DisposalMethod)){
+            return obj.toString()
         }
-        if(o is String){
-            return (o as String).getOrThrow()
+        if(let Some(obj) <- (o as String)){
+            return obj
         }
-        if(o is StringValue){
-            return (o as StringValue).getOrThrow().toString()
+        if(let Some(obj) <- (o as StringValue)){
+            return obj.toString()
         }
-        if(o is DateTime){
-            return OtherUtil.formatDateTimeToEn((o as DateTime).getOrThrow())
+        if(let Some(obj) <- (o as DateTime)){
+            return OtherUtil.formatDateTimeToEn(obj)
         }
         return string.toString()
     }
 
-    public open func getString(tagType:Int32,chartset:String):String{
-        var bytes = getByteArray(tagType)
-        return OtherUtil.bytes2StringByChartSet(bytes, Charsets.forName(chartset).getOrThrow())
+    public open func getString(tagType:Int32,chartset:String):?String{
+        if(let Some(bytes) <- getByteArray(tagType)){
+            return OtherUtil.bytes2StringByChartSet(bytes, Charsets.forName(chartset).getOrThrow())
+        }
+        return None
+
     }
 
-    public open func getStringValue(tagType:Int32):StringValue{
-        var obj = getObject(tagType)
-        if(obj is StringValue){
-            return (obj as StringValue).getOrThrow()
-        }
-        return Option<StringValue>.None.getOrThrow()
+    public open func getStringValue(tagType:Int32):?StringValue{
+        return (getObject(tagType) as StringValue)
     }
 
     public func getObject(tagType:Int32):Any{
@@ -618,7 +675,7 @@ public abstract class Directory{
         if(let Some(v) <- value){
             return v
         }
-        throw  MetadataException("tag type not found: ${tagType}")
+        return ()
     }
 
     public open func getTagName(tagType: Int32): String {
@@ -650,11 +707,11 @@ public abstract class Directory{
         return this.getTagNameMap().contains(tagType);
     }
 
-    public func getDescription(tagType:Int32):String{
+    public func getDescription(tagType:Int32):?String{
         if(let Some(v) <- _descriptor){
             return v.getDescription(tagType)   
         }
-        throw  MetadataException("Descriptor is None")
+        return None
     }
 
     public open func toString(): String {

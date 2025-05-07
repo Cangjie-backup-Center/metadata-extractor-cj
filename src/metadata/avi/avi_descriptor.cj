@@ -9,7 +9,7 @@ public class AviDescriptor <: TagDescriptor<AviDirectory> {
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case 6 => 
                 return getSizeDescription(tagType)
@@ -20,7 +20,10 @@ public class AviDescriptor <: TagDescriptor<AviDirectory> {
         }
     }
 
-    public func getSizeDescription(tagType: Int32): String {
-        return _directory.getString(tagType) + " pixels"
+    public func getSizeDescription(tagType: Int32): ?String {
+        if(let Some(v) <- _directory.getString(tagType)){
+            return v + " pixels"
+        }
+        return None  
     }
 }

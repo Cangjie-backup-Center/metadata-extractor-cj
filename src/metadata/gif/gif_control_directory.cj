@@ -37,13 +37,15 @@ public class GifControlDirectory <: Directory {
         return "GIF Control"
     }
 
-    public func getDisposalMethod(): DisposalMethod {
-        return (getObject(TAG_DISPOSAL_METHOD) as DisposalMethod).getOrThrow()
+    public func getDisposalMethod(): ?DisposalMethod {
+        return getObject(TAG_DISPOSAL_METHOD) as DisposalMethod
     }
 
     public func isTransparent(): Bool {
-        let transparent = getBooleanObject(TAG_TRANSPARENT_COLOR_FLAG)
-        return transparent
+        if(let Some(transparent) <- getBooleanObject(TAG_TRANSPARENT_COLOR_FLAG)){
+            return transparent
+        }
+        return  false
     }
 
     protected override func getTagNameMap(): HashMap<Int32, String> {

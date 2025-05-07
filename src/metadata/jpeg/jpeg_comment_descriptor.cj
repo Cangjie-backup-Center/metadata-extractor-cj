@@ -10,7 +10,7 @@ public class JpegCommentDescriptor <: TagDescriptor<JpegCommentDirectory> {
         super(directory)
     }
 
-    public func getJpegCommentDescription(): String {
+    public func getJpegCommentDescription(): ?String {
         return _directory.getString(JpegCommentDirectory.TAG_COMMENT)
     }
 }

@@ -109,7 +109,7 @@ public class HuffmanTablesDirectory <: Directory {
     }
 
     public func getNumberOfTables(): Int32 {
-        return getInt(HuffmanTablesDirectory.TAG_NUMBER_OF_TABLES)
+        return getInt(HuffmanTablesDirectory.TAG_NUMBER_OF_TABLES).getOrThrow()
     }
 
     public func getTables(): ArrayList<HuffmanTable> {

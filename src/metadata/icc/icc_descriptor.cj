@@ -15,7 +15,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case 8 => return getProfileVersionDescription()
             case 12 => return getProfileClassDescription()
@@ -45,9 +45,8 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
 
     private static let ICC_TAG_TYPE_CURV:Int32 = 0x63757276
 
-    private func getTagDataString(tagType: Int32): String {
-        try {
-            let bytes = _directory.getByteArray(tagType)
+    private func getTagDataString(tagType: Int32): ?String {
+        if(let Some(bytes) <- _directory.getByteArray(tagType)) {
             if (bytes.isEmpty()) {
                 return _directory.getString(tagType)
             }
@@ -156,9 +155,9 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
                     return res.toString()
                 case _ => return "${IccReader.getStringFromInt32(iccTagType)} (${iccTagType}): ${bytes.size} bytes"
             }
-        } catch (e: Exception) {
-            return ""
         }
+        return None
+       
     }
 
     public static func formatDoubleAsString(value: Float64, precision: Int64, zeroes: Bool): String {
@@ -186,60 +185,60 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
         return "${str} ${intPart.toString()} . ${res}"
     }
 
-    private func getRenderingIntentDescription(): String {
+    private func getRenderingIntentDescription(): ?String {
         return getIndexedDescription(IccDirectory.TAG_RENDERING_INTENT, ["Perceptual", "Media-Relative Colorimetric", "Saturation", "ICC-Absolute Colorimetric"])
     }
 
-    private func getPlatformDescription(): String {
-        let str = _directory.getString(IccDirectory.TAG_PLATFORM)
-        if (Some(str).isNone()) {
-            return ""
+    private func getPlatformDescription(): ?String {
+        if(let Some(str) <- _directory.getString(IccDirectory.TAG_PLATFORM)){
+            let i: Int64
+            try {
+                i = getInt32FromString(str)
+            } catch (e: Exception) {
+                return str
+            }
+            match (i) {
+                case 0x4150504C => return "Apple Computer, Inc."
+                case 0x4D534654 => return "Microsoft Corporation"
+                case 0x53474920 => return "Silicon Graphics, Inc."
+                case 0x53554E57 => return "Sun Microsystems, Inc."
+                case 0x54474E54 => return "Taligent, Inc."
+                case _ => return "Unknown (${str})"
+            }
         }
-        let i: Int64
-        try {
-            i = getInt32FromString(str)
-        } catch (e: Exception) {
-            return str
-        }
-        match (i) {
-            case 0x4150504C => return "Apple Computer, Inc."
-            case 0x4D534654 => return "Microsoft Corporation"
-            case 0x53474920 => return "Silicon Graphics, Inc."
-            case 0x53554E57 => return "Sun Microsystems, Inc."
-            case 0x54474E54 => return "Taligent, Inc."
-            case _ => return "Unknown (${str})"
-        }
+        return None
     }
 
-    private func getProfileClassDescription(): String {
-        let str = _directory.getString(IccDirectory.TAG_PROFILE_CLASS)
-        if (Some(str).isNone()) {
-            return ""
+    private func getProfileClassDescription(): ?String {
+        if(let Some(str) <- _directory.getString(IccDirectory.TAG_PROFILE_CLASS)){
+            let i: Int64
+            try {
+                i = getInt32FromString(str)
+            } catch (e: Exception) {
+                return str
+            }
+            match (i) {
+                case 0x73636E72 => return "Input Device"
+                case 0x6D6E7472 => return "Display Device"
+                case 0x70727472 => return "Output Device"
+                case 0x6C696E6B => return "DeviceLink"
+                case 0x73706163 => return "ColorSpace Conversion"
+                case 0x61627374 => return "Abstract"
+                case 0x6E6D636C => return "Named Color"
+                case _ => return "Unknown (${str})"
+            }
         }
-        let i: Int64
-        try {
-            i = getInt32FromString(str)
-        } catch (e: Exception) {
-            return str
-        }
-        match (i) {
-            case 0x73636E72 => return "Input Device"
-            case 0x6D6E7472 => return "Display Device"
-            case 0x70727472 => return "Output Device"
-            case 0x6C696E6B => return "DeviceLink"
-            case 0x73706163 => return "ColorSpace Conversion"
-            case 0x61627374 => return "Abstract"
-            case 0x6E6D636C => return "Named Color"
-            case _ => return "Unknown (${str})"
-        }
+        return None
     }
 
-    private func getProfileVersionDescription(): String {
-        let value = _directory.getInteger(IccDirectory.TAG_PROFILE_VERSION)
-        let m = (Int64(value) & 0xFF000000) >> 24
-        let r = (Int64(value) & 0x00F00000) >> 20
-        let R = (Int64(value) & 0x000F0000) >> 16
-        return "${m}.${r}.${R}"
+    private func getProfileVersionDescription(): ?String {
+        if(let Some(value) <- _directory.getInteger(IccDirectory.TAG_PROFILE_VERSION)){
+            let m = (Int64(value) & 0xFF000000) >> 24
+            let r = (Int64(value) & 0x00F00000) >> 20
+            let R = (Int64(value) & 0x000F0000) >> 16
+            return "${m}.${r}.${R}"
+        }
+        return None
     }
 
     private static func getInt32FromString(string: String): Int64 {

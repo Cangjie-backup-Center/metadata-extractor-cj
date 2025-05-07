@@ -10,7 +10,7 @@ public class Mp3Descriptor <: TagDescriptor<Mp3Directory>{
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         return super.getDescription(tagType)
     }
 

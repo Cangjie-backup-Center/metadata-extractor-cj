@@ -88,56 +88,43 @@ public class BmpHeaderDirectory <: Directory {
     }
 
     public func getBitmapType(): ?BitmapType {
-        try {
-            let value = getInteger(TAG_BITMAP_TYPE)
+        if(let Some(value) <- getInteger(TAG_BITMAP_TYPE)){
             return BitmapType.typeOf(value)
-        } catch (e: Exception) {
-            return None
         }
+        return None     
     }
 
     public func getCompression(): ?Compression {
-        try {
-            return Compression.typeOf(this)
-        } catch (e: Exception) {
-            return None
-        }
+        return Compression.typeOf(this)
+
     }
 
     public func getRendering(): ?RenderingHalftoningAlgorithm {
-        try {
-            let value = getInteger(TAG_RENDERING)
+        if(let Some(value) <- getInteger(TAG_RENDERING)){
             return RenderingHalftoningAlgorithm.typeOf(value)
-        } catch (e: Exception) {
-            return None
         }
+        return None   
     }
 
     public func getColorEncoding(): ?ColorEncoding {
-        try {
-            let value = getInteger(TAG_COLOR_ENCODING)
+        if(let Some(value) <- getInteger(TAG_COLOR_ENCODING)){
             return ColorEncoding.typeOf(value)
-        } catch (e: Exception) {
-            return None
         }
+        return None 
     }
 
     public func getColorSpaceType(): ?ColorSpaceType {
-        try {
-            let value = getLongObject(TAG_COLOR_SPACE_TYPE)
+        if(let Some(value) <- getLongObject(TAG_COLOR_SPACE_TYPE)){
             return ColorSpaceType.typeOf(value)
-        } catch (e: Exception) {
-            return None
         }
+        return None 
     }
 
     public func getRenderingIntent(): ?RenderingIntent {
-        try {
-            let value = getInteger(TAG_INTENT)
+        if(let Some(value) <- getInteger(TAG_INTENT)){
             return RenderingIntent.typeOf(value)
-        } catch (e: Exception) {
-            return None
         }
+        return None
     }
 
     protected override func getTagNameMap(): HashMap<Int32, String> {
@@ -186,9 +173,9 @@ public class BitmapType {
             case 0x4943 => return BitmapType.OS2_COLOR_ICON
             case 0x5043 => return BitmapType.OS2_COLOR_POINTER
             case 0x5450 => return BitmapType.OS2_POINTER
-            case _ => throw MetadataException("Unimplemented bitmap type ")
+            //默认
+            case _ => return BitmapType(-1)
         }
-        return None
     }
 
     public func toString(): String {
@@ -199,7 +186,7 @@ public class BitmapType {
             case 0x4943 => return "Color Icon"
             case 0x5043 => return "Color Pointer"
             case 0x5450 => return "Monochrome Pointer"
-            case _ => throw MetadataException("Unimplemented bitmap type ")
+            case _ => return "Unimplemented bitmap type "
         }
     }
 }
@@ -240,12 +227,13 @@ public class Compression {
     }
 
     public static func typeOf(directory: BmpHeaderDirectory): ?Compression {
-        let value = directory.getInteger(BmpHeaderDirectory.TAG_COMPRESSION)
-        let headerSize = directory.getInteger(BmpHeaderDirectory.TAG_HEADER_SIZE)
+        if(let Some(value) <- directory.getInteger(BmpHeaderDirectory.TAG_COMPRESSION) && let Some(headerSize) <- directory.getInteger(BmpHeaderDirectory.TAG_HEADER_SIZE)){
         if (headerSize == 0) {
-            return None
+            return Compression(-1)
         }
         return typeOf(value, headerSize)
+        }
+        return None
     }
 
     public static func typeOf(_values: Int32, headerSize: Int32): ?Compression {
@@ -261,7 +249,7 @@ public class Compression {
             case 11 => return Compression.BI_CMYK
             case 12 => return Compression.BI_CMYKRLE8
             case 13 => return Compression.BI_CMYKRLE4
-            case _ => return None
+            case _ => return Compression(-1)
         }
     }
 
@@ -291,7 +279,7 @@ public class Compression {
         } else if (refEq(this, Compression.BI_CMYKRLE4)) {
             return "CMYK RLE-4"
         } else {
-            throw MetadataException("Unimplemented compression type ")
+            return "Unimplemented compression type "
         }
     }
 }
@@ -321,7 +309,7 @@ public class RenderingHalftoningAlgorithm {
             case 1 => return RenderingHalftoningAlgorithm.ERROR_DIFFUSION
             case 2 => return RenderingHalftoningAlgorithm.PANDA
             case 3 => return RenderingHalftoningAlgorithm.SUPER_CIRCLE
-            case _ => return None
+            case _ => return RenderingHalftoningAlgorithm(-1)
         }
     }
 
@@ -331,7 +319,7 @@ public class RenderingHalftoningAlgorithm {
             case 1 => return "Error Diffusion Halftoning"
             case 2 => return "Processing Algorithm for Noncoded Document Acquisition"
             case 3 => return "Super-circle Halftoning"
-            case _ => throw MetadataException("Unimplemented rendering halftoning algorithm type ")
+            case _ => return "Unimplemented rendering halftoning algorithm type "
         }
     }
 }
@@ -350,14 +338,14 @@ public class ColorEncoding {
     }
 
     public static func typeOf(_values: Int32): ?ColorEncoding {
-        return if (_values == 0) { ColorEncoding.RGB } else { None }
+        return if (_values == 0) { ColorEncoding.RGB } else { ColorEncoding(-1) }
     }
 
     public func toString(): String {
         if (refEq(this,ColorEncoding.RGB)) {
             return "RGB"
         } else {
-            throw MetadataException("Unimplemented color encoding type ")
+            return "Unimplemented color encoding type "
         }    
     }
 }
@@ -390,7 +378,7 @@ public class ColorSpaceType{
             case 0x57696E20 => return ColorSpaceType.LCS_WINDOWS_COLOR_SPACE
             case 0x4C494E4B => return ColorSpaceType.PROFILE_LINKED
             case 0x4D424544 => return ColorSpaceType.PROFILE_EMBEDDED
-            case _ => return None
+            case _ => return ColorSpaceType(-1)
         }
     }
 
@@ -406,7 +394,7 @@ public class ColorSpaceType{
         } else if (refEq(this, ColorSpaceType.PROFILE_EMBEDDED)) {
             return "Embedded Profile"
         } else {
-            throw MetadataException("Unimplemented color space type ");
+            return "Unimplemented color space type "
         }    
     }
 }
@@ -436,7 +424,7 @@ public class RenderingIntent {
             case 2 => return RenderingIntent.LCS_GM_GRAPHICS
             case 4 => return RenderingIntent.LCS_GM_IMAGES
             case 8 => return RenderingIntent.LCS_GM_ABS_COLORIMETRIC
-            case _ => return None
+            case _ => return RenderingIntent(-1)
         }
     }
 
@@ -450,7 +438,7 @@ public class RenderingIntent {
         } else if (refEq(this, RenderingIntent.LCS_GM_ABS_COLORIMETRIC)) {
             return "Match, Absolute Colorimetric"
         } else {
-            throw MetadataException("Unimplemented rendering intent ")
+            return "Unimplemented rendering intent "
         }  
     }
 }
