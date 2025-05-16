@@ -6,7 +6,6 @@ import metadata_extractor4cj.lang.*
 import std.collection.*
 import std.fs.*
 import std.io.*
-import encoding.hex.*
 import std.convert.*
 
 
