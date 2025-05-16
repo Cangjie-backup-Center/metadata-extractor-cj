@@ -29,9 +29,9 @@ public class GifReader {
         try {
             var globalColorTableSize: ?Int64 = None
             try {
-                let hasGlobalColorTable = header.getBoolean(GifHeaderDirectory.TAG_HAS_GLOBAL_COLOR_TABLE)
+                let hasGlobalColorTable = header.getBoolean(GifHeaderDirectory.TAG_HAS_GLOBAL_COLOR_TABLE).getOrThrow()
                 if (hasGlobalColorTable) {
-                    globalColorTableSize = Int64(header.getInteger(GifHeaderDirectory.TAG_COLOR_TABLE_SIZE))
+                    globalColorTableSize = Int64(header.getInteger(GifHeaderDirectory.TAG_COLOR_TABLE_SIZE).getOrThrow())
                 }
             } catch (e: MetadataException) {
                 metadata.addDirectory(ErrorDirectory("GIF did not had hasGlobalColorTable bit."))

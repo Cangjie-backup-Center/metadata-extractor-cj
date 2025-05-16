@@ -11,94 +11,71 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case -2 => return getBitmapTypeDescription()
             case 5 => return getCompressionDescription()
             case 10 => return getRenderingDescription()
             case 11 => return getColorEncodingDescription()
             case 12 | 13 | 14 | 15 => 
-                return formatHex(_directory.getLongObject(tagType), 8)
+                return formatHex(_directory.getLongObject(tagType).getOrThrow(), 8)
             case 16 => return getColorSpaceTypeDescription()
             case 17 | 18 | 19 => 
-                return formatFixed1616(_directory.getLongObject(tagType))
+                return formatFixed1616(_directory.getLongObject(tagType).getOrThrow())
             case 20 => return getRenderingIntentDescription()
             case _ => return super.getDescription(tagType)
         }
     }
 
-    public func getBitmapTypeDescription(): String {
-        try {
-            let bitmapType = (_directory as BmpHeaderDirectory).getOrThrow().getBitmapType()
-            if(let Some(v) <- bitmapType) {
-                return v.toString()
-            } else {
-                return "None"
-            }
-        } catch (e: Exception) {
-            return "None"
+    public func getBitmapTypeDescription(): ?String {
+        let bitmapType = (_directory as BmpHeaderDirectory).getOrThrow().getBitmapType()
+        if(let Some(v) <- bitmapType) {
+            return v.toString()
         }
+        return None
     }
 
-    public func getCompressionDescription(): String {
+    public func getCompressionDescription(): ?String {
         let compression = (_directory as BmpHeaderDirectory).getOrThrow().getCompression()
         if (let Some(v) <- compression) {
             return v.toString()
         }
-        let value = _directory.getInteger(BmpHeaderDirectory.TAG_COMPRESSION)
-        return if (value == 0) { "" } else { "Illegal value 0x" + value.format("x") }
+        if(let Some(value) <-  _directory.getInteger(BmpHeaderDirectory.TAG_COMPRESSION)){
+            return "Illegal value 0x" + value.format("x")
+        }
+        return None
     }
 
-    public func getRenderingDescription(): String {
-        try {
-            let renderingHalftoningAlgorithm = (_directory as BmpHeaderDirectory).getOrThrow().getRendering()
-            if(let Some(v) <- renderingHalftoningAlgorithm) {
-                return v.toString()
-            } else {
-                return "None"
-            }
-        } catch (e: Exception) {
-            return "None"
+    public func getRenderingDescription(): ?String {
+        let renderingHalftoningAlgorithm = (_directory as BmpHeaderDirectory).getOrThrow().getRendering()
+        if(let Some(v) <- renderingHalftoningAlgorithm) {
+            return v.toString()
         }
+        return None 
     }
 
-    public func getColorEncodingDescription(): String {
-        try {
-            let colorEncoding = (_directory as BmpHeaderDirectory).getOrThrow().getColorEncoding()
-            if(let Some(v) <- colorEncoding) {
-                return v.toString()
-            } else {
-                return "None"
-            }
-        } catch (e: Exception) {
-            return "None"
+    public func getColorEncodingDescription(): ?String {
+        let colorEncoding = (_directory as BmpHeaderDirectory).getOrThrow().getColorEncoding()
+        if(let Some(v) <- colorEncoding) {
+            return v.toString()
         }
+        return None
     }
 
-    public func getColorSpaceTypeDescription(): String {
-        try {
-            let colorSpaceType = (_directory as BmpHeaderDirectory).getOrThrow().getColorSpaceType()
-            if (let Some(v) <- colorSpaceType) {
-                v.toString()
-            } else {
-                "None"
-            }
-        } catch (e: Exception) {
-            return "None"
+    public func getColorSpaceTypeDescription(): ?String {
+        let colorSpaceType = (_directory as BmpHeaderDirectory).getOrThrow().getColorSpaceType()
+        if (let Some(v) <- colorSpaceType) {
+            return  v.toString()
         }
+        return None
     }
 
-    public func getRenderingIntentDescription(): String {
-        try {
-            let renderingIntent = (_directory as BmpHeaderDirectory).getOrThrow().getRenderingIntent()
-            if (let Some(v) <- renderingIntent) {
-                v.toString()
-            } else {
-                "None"
-            }
-        } catch (e: Exception) {
-            return "None"
+    public func getRenderingIntentDescription(): ?String {
+        let renderingIntent = (_directory as BmpHeaderDirectory).getOrThrow().getRenderingIntent()
+        if (let Some(v) <- renderingIntent) {
+            return  v.toString()
         }
+        return None 
     }
 
     public static func formatHex(value: Int32, digits: Int64): String {

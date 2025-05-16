@@ -60,15 +60,15 @@ public class JpegDirectory <: Directory {
     }
 
     public func getImageWidth(): Int32 {
-        return getInt(JpegDirectory.TAG_IMAGE_WIDTH)
+        return getInt(JpegDirectory.TAG_IMAGE_WIDTH).getOrThrow()
     }
 
     public func getImageHeight(): Int32 {
-        return getInt(JpegDirectory.TAG_IMAGE_HEIGHT)
+        return getInt(JpegDirectory.TAG_IMAGE_HEIGHT).getOrThrow()
     }
 
     public func getNumberOfComponents(): Int32 {
-        return getInt(JpegDirectory.TAG_NUMBER_OF_COMPONENTS)
+        return getInt(JpegDirectory.TAG_NUMBER_OF_COMPONENTS).getOrThrow()
     }
 
     public override func getClassName():String {

@@ -16,7 +16,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case 4 =>
                 return getColorTypeDescription()
@@ -37,33 +37,35 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
             case 18 =>
                 return getUnitSpecifierDescription()
             case _ =>
-                return super.getDescription(Int32(tagType))
+                return super.getDescription(tagType)
         }
     }
 
-    public func getColorTypeDescription(): String{
-        var value: Int32 = _directory.getInteger(PngDirectory.TAG_COLOR_TYPE)
-        var colorType = PngColorType.fromNumericValue(value)
-        return colorType.getDescription()
+    public func getColorTypeDescription(): ?String{
+        if(let Some(value) <- _directory.getInteger(PngDirectory.TAG_COLOR_TYPE)){
+            var colorType = PngColorType.fromNumericValue(value)
+            return colorType.getDescription()
+        }
+        return None
     }
 
-    public func getCompressionTypeDescription(): String{
+    public func getCompressionTypeDescription(): ?String{
         return getIndexedDescription(PngDirectory.TAG_COMPRESSION_TYPE, "Deflate")
     }
 
-    public func getFilterMethodDescription(): String{
+    public func getFilterMethodDescription(): ?String{
         return getIndexedDescription(PngDirectory.TAG_FILTER_METHOD, "Adaptive")
     }
 
-    public func getInterlaceMethodDescription(): String{
+    public func getInterlaceMethodDescription(): ?String{
         return getIndexedDescription(PngDirectory.TAG_INTERLACE_METHOD, "No Interlace", "Adam7 Interlace")
     }
 
-    public func getPaletteHasTransparencyDescription(): String{
+    public func getPaletteHasTransparencyDescription(): ?String{
         return getIndexedDescription(PngDirectory.TAG_PALETTE_HAS_TRANSPARENCY, "", "Yes")
     }
 
-    public func getIsSrgbColorSpaceDescription(): String{
+    public func getIsSrgbColorSpaceDescription(): ?String{
         return getIndexedDescription(
             PngDirectory.TAG_SRGB_RENDERING_INTENT,
             "Perceptual",
@@ -73,7 +75,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
         )
     }
 
-    public func getUnitSpecifierDescription(): String{
+    public func getUnitSpecifierDescription(): ?String{
         return getIndexedDescription(
             PngDirectory.TAG_UNIT_SPECIFIER,
             "Unspecified",
@@ -81,26 +83,23 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
         )
     }
 
-    public func getTextualDataDescription(): String{
-        var object = _directory.getObject(PngDirectory.TAG_TEXTUAL_DATA)
-        var keyValues: ArrayList<KeyValuePair> = (object as ArrayList<KeyValuePair>).getOrThrow()
-        var sb: StringBuilder = StringBuilder()
-        for (keyValue in keyValues) {
-            if (sb.size != 0) {
-                sb.append('\n')
+    public func getTextualDataDescription(): ?String{
+        if(let Some(keyValues) <- (_directory.getObject(PngDirectory.TAG_TEXTUAL_DATA) as ArrayList<KeyValuePair>)){
+            var sb: StringBuilder = StringBuilder()
+            for (keyValue in keyValues) {
+                if (sb.size != 0) {
+                    sb.append('\n')
+                }
+                sb.append("${keyValue.getKey()}: ${keyValue.getValue().toString()}")
             }
-            sb.append("${keyValue.getKey()}: ${keyValue.getValue().toString()}")
-        }
-        return sb.toString()
+            return sb.toString()
+            }
+        return None
     }
 
-    public func getBackgroundColorDescription(): String{
-        var bytes: Array<Byte> = _directory.getByteArray(PngDirectory.TAG_BACKGROUND_COLOR)
-        if (bytes.isEmpty()) {
-            return ""
-        }
-        var reader: SequentialReader = SequentialByteArrayReader(bytes)
-        try {
+    public func getBackgroundColorDescription(): ?String{
+        if(let Some(bytes) <- _directory.getByteArray(PngDirectory.TAG_BACKGROUND_COLOR)){
+            var reader: SequentialReader = SequentialByteArrayReader(bytes)
             match (bytes.size) {
                 case 1 =>
                     return "Palette Index ${reader.getUInt8()}"
@@ -110,11 +109,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
                     return "R ${reader.getUInt16()}, G ${reader.getUInt16()}, B ${reader.getUInt16()}"
                 case _ => return ""
             }
-        } catch (e: Exception) {
-            return ""
         }
-        return ""
+        return None
     }
-
-
 }

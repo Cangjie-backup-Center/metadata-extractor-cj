@@ -11,7 +11,7 @@ public class JpegDescriptor <: TagDescriptor<JpegDirectory> {
         super(directory)
     }
 
-    public override func getDescription(tagType: Int32): String {
+    public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case -3 => return getImageCompressionTypeDescription()
             case 6 => return getComponentDataDescription(0)
@@ -25,7 +25,7 @@ public class JpegDescriptor <: TagDescriptor<JpegDirectory> {
         }
     }
 
-    public func getImageCompressionTypeDescription(): String {
+    public func getImageCompressionTypeDescription(): ?String {
         return getIndexedDescription(JpegDirectory.TAG_COMPRESSION_TYPE, [
                 "Baseline", 
                 "Extended sequential, Huffman", 
@@ -45,35 +45,29 @@ public class JpegDescriptor <: TagDescriptor<JpegDirectory> {
                 "Differential lossless, arithmetic"])
     }
 
-    public func getImageWidthDescription(): String {
-        let value = _directory.getString(JpegDirectory.TAG_IMAGE_WIDTH)
-        if (Some(value).isNone()) {
-            return ""
-        }
-        return (value) + " pixels"
+    public func getImageWidthDescription(): ?String {
+        if(let Some(value) <- _directory.getString(JpegDirectory.TAG_IMAGE_WIDTH)){
+            return (value) + " pixels"
+            }
+        return None
     }
 
-    public func getImageHeightDescription(): String {
-        let value = _directory.getString(JpegDirectory.TAG_IMAGE_HEIGHT)
-        if (Some(value).isNone()) {
-            return ""
+    public func getImageHeightDescription(): ?String {
+        if(let Some(value) <- _directory.getString(JpegDirectory.TAG_IMAGE_HEIGHT)){
+            return (value) + " pixels"
         }
-        return (value) + " pixels"
+        return None
     }
 
-    public func getDataPrecisionDescription(): String {
-        let value = _directory.getString(JpegDirectory.TAG_DATA_PRECISION)
-        if (Some(value).isNone()) {
-            return ""
+    public func getDataPrecisionDescription(): ?String {
+        if(let Some(value) <- _directory.getString(JpegDirectory.TAG_DATA_PRECISION)){
+            return (value) + " bits"
         }
-        return (value) + " bits"
+        return None
     }
 
-    public func getComponentDataDescription(componentNumber: Int32): String {
+    public func getComponentDataDescription(componentNumber: Int32): ?String {
         let value = (_directory as JpegDirectory).getOrThrow().getComponent(componentNumber)
-        if (Some(value).isNone()) {
-            return ""
-        }
         return (value.getComponentName()) + " component: " + value.toString()
     }
 }

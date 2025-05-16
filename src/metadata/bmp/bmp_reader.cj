@@ -74,7 +74,7 @@ public open class BmpReader {
 
     protected func readBitmapHeader(reader: SequentialReader, directory: BmpHeaderDirectory, metadata: Metadata): Unit {
         try {
-            let bitmapType: Int32 = directory.getInt(BmpHeaderDirectory.TAG_BITMAP_TYPE)
+            let bitmapType: Int32 = directory.getInt(BmpHeaderDirectory.TAG_BITMAP_TYPE).getOrThrow()
             let headerOffset: Int64 = reader.getPosition()
             let headerSize: Int32 = reader.getInt32()
             directory.setInt(BmpHeaderDirectory.TAG_HEADER_SIZE, headerSize)
@@ -179,10 +179,10 @@ public open class BmpReader {
 
     protected func addError(errorMessage: String, metadata: Metadata): Unit {
         var directory = metadata.getFirstDirectoryOfType("ErrorDirectory")
-        if (directory.isNone()) {
-            metadata.addDirectory(ErrorDirectory(errorMessage))
+        if (let Some(v) <- directory){
+            v.addError(errorMessage)
         } else {
-            directory.getOrThrow().addError(errorMessage)
+            metadata.addDirectory(ErrorDirectory(errorMessage))
         }
     }
 }

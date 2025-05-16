@@ -122,7 +122,7 @@ public class IptcReader <: JpegSegmentMetadataReader {
             case _ => 
                 println("Unknown IPTC tag ${tagIdentifier.format("x")}")
         }
-        let charSetName = directory.getString(IptcDirectory.TAG_CODED_CHARACTER_SET)
+        let charSetName = directory.getString(IptcDirectory.TAG_CODED_CHARACTER_SET).getOrThrow()
         var charset: Charset = Charsets.UTF8
         if(let Some(v) <- Charsets.forName(charSetName)){
             charset = v
@@ -131,7 +131,7 @@ public class IptcReader <: JpegSegmentMetadataReader {
         let string: StringValue = reader.getStringValue(tagByteCount, charset)
         
         if (directory.containsTag(tagIdentifier)) {
-            let oldStrings = directory.getStringValueArray(tagIdentifier)
+            let oldStrings = directory.getStringValueArray(tagIdentifier).getOrThrow()
             let newStrings: ArrayList<StringValue>
             if (oldStrings.isEmpty()) {
                 newStrings = ArrayList<StringValue>(1)
@@ -139,7 +139,7 @@ public class IptcReader <: JpegSegmentMetadataReader {
                 newStrings = ArrayList<StringValue>(oldStrings)
             }
             newStrings[Int64(newStrings.size) - 1] = string
-            directory.setStringValueArray(tagIdentifier, newStrings)
+            directory.setStringValueArray(tagIdentifier, newStrings.toArray())
         } else {
             directory.setStringValue(tagIdentifier, string)
         }
