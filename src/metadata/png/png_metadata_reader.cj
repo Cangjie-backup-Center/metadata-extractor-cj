@@ -8,7 +8,6 @@ import charset4cj.charset.*
 import std.collection.*
 import std.fs.*
 import std.io.*
-import compress.zlib.*
 import zlib4cj.*
 
 import metadata_extractor4cj.metadata.*

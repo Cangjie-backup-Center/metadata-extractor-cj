@@ -12,5 +12,5 @@ internal import std.sync.*
 internal import std.core.*
 internal import charset4cj.charset.*
 internal import charset4cj.charset.encoding.*
-internal import serialization.serialization.*
+internal import stdx.serialization.serialization.*
 internal import std.unittest.*
