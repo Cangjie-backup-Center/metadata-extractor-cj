@@ -5,6 +5,7 @@ package metadata_extractor4cj.tools
 import std.math.*
 import std.collection.*
 import std.time.*
+import std.convert.*
 import charset4cj.charset.*
 import charset4cj.charset.encoding.*
 import metadata_extractor4cj.metadata.exception.MetadataException
@@ -146,6 +147,45 @@ public class OtherUtil{
             return "0${time}"
         }
         return "${time}"
+    }
+
+    public static func decimalFormatInt32(scc: Int32,digits: Int64): String {
+        var value = "${scc}"
+        if (value.size >= digits) {
+            return "${value}"
+        } else {
+            var datas = StringBuilder()
+            for (_ in 0..(digits - value.size)){
+                datas.append("0")
+            }
+            datas.append("${value}")
+            return datas.toString()
+        }
+    }
+
+    public static func hexadecimalFormat(value: Int32, digits: Int64): String {
+        if (digits <= 0) {
+            throw IllegalArgumentException("digits must be greater than 0.")
+        }
+        let tmps = value.format("#X")
+        if (tmps.size-2 >= digits) {
+            return tmps
+        } else {
+            let tmpslength = digits + 2
+            let tmpsdatas = tmps.toArray()
+            var src = Array<Byte>(tmpslength ,repeat:0)
+            let lengths = tmpslength - tmps.size
+            src[0] = tmpsdatas[0]
+            src[1] = tmpsdatas[1]
+            for (i in 2..(lengths + 2)) {
+                src[i] = b'0'
+            }
+            for (i in (lengths + 2)..tmpslength) {
+                src[i] = tmpsdatas[i-lengths]
+            }
+            var datss = unsafe {String.fromUtf8Unchecked(src)}
+            return datss
+        }
     }
 }
 public class DisposalMethod {

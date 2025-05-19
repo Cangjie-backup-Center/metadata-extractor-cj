@@ -153,7 +153,7 @@ public abstract class Directory{
         _tagMap.add(tagType, value);
     }
 
-    public func setObjectArray<T>(tagType:Int32, array:Array<T>): Unit {
+    public open func setObjectArray<T>(tagType:Int32, array:Array<T>): Unit {
         setObject(tagType,array)
     }
 
