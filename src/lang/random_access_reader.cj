@@ -177,21 +177,21 @@ public abstract class RandomAccessReader {
      */
     public func getInt32(index: Int32): Int32 {
         validateIndex(index, 4)
-        var data = 0
         if (_isMotorolaByteOrder) {
             // Motorola - MSB first (big endian)
-            data =  Int64(getByte(index    )) << 24 & 0xFF000000 | 
-                    Int64(getByte(index + 1)) << 16 & 0xFF0000 | 
-                    Int64(getByte(index + 2)) << 8  & 0xFF00 |
-                    Int64(getByte(index + 3))      & 0xFF
+            var b0 = Int32(getByte(index    ))
+            var b1 = Int32(getByte(index + 1))
+            var b2 = Int32(getByte(index + 2))
+            var b3 = Int32(getByte(index + 3))
+            return (b0 << 24) | ((b1 & 0xFF) << 16) | ((b2 & 0xFF) << 8) | (b3 & 0xFF)
         } else {
             // Intel ordering - LSB first (little endian)
-            data =  Int64(getByte(index + 3)) << 24 & 0xFF000000 | 
-                    Int64(getByte(index + 2)) << 16 & 0xFF0000 |
-                    Int64(getByte(index + 1)) << 8  & 0xFF00 |
-                    Int64(getByte(index   ))       & 0xFF
+            var b0 = Int32(getByte(index    ))
+            var b1 = Int32(getByte(index + 1))
+            var b2 = Int32(getByte(index + 2))
+            var b3 = Int32(getByte(index + 3))
+            return ((b3 & 0xFF) << 24) | ((b2 & 0xFF) << 16) | ((b1 & 0xFF) << 8) | b0
         }
-        return Int32(data)
     }
 
     /**
@@ -238,7 +238,9 @@ public abstract class RandomAccessReader {
         return StringValue(getBytes(index, bytesRequested), charset)
     }
 
-
+    public func getString(index: Int32,bytesRequested: Int32,charset: Charset): String {
+        return OtherUtil.bytes2StringByChartSet(getBytes(index, bytesRequested), charset)
+    }
 
      public func getString(index: Int32,bytesRequested: Int32): String {
         return String.fromUtf8(getBytes(index, bytesRequested))

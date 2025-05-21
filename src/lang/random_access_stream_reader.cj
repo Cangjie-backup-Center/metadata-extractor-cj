@@ -43,7 +43,7 @@ public class RandomAccessStreamReader <: RandomAccessReader {
         }
         isValidIndex(Int32.Max, 1)
         if (!_isStreamFinished) {
-            throw AssertException()
+            throw Exception()
         }
         return _streamLength
     }
@@ -62,7 +62,7 @@ public class RandomAccessStreamReader <: RandomAccessReader {
         }
         if (!isValidIndex(index, bytesRequested)) {
             if (!_isStreamFinished) {
-                throw AssertException()
+                throw Exception()
             }
             throw BufferBoundsException(index, bytesRequested, _streamLength)
         }
@@ -101,7 +101,7 @@ public class RandomAccessStreamReader <: RandomAccessReader {
                         } else {
                             if (_streamLength != observedStreamLength) {
                                 if (!false) {
-                                    throw AssertException()
+                                    throw Exception()
                                 }
                             }
                         }
@@ -125,7 +125,7 @@ public class RandomAccessStreamReader <: RandomAccessReader {
 
     public override func getByte(index: Int32): UInt8 {
         if (!(index >= 0)) {
-            throw AssertException()
+            throw Exception()
         }
         let chunkIndex = index / _chunkLength
         let innerIndex = index % _chunkLength

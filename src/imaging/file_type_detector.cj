@@ -2,12 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package metadata_extractor4cj.imaging
-import metadata_extractor4cj.lang.ByteTrie
-import std.io.*
-import metadata_extractor4cj.metadata.*
-import metadata_extractor4cj.metadata.mp3.*
-import metadata_extractor4cj.metadata.mp4.*
-import metadata_extractor4cj.metadata.riff.*
+
 
 public class FileTypeDetector {
     private static let _root: ByteTrie<FileType>

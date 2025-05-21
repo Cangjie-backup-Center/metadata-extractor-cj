@@ -48,7 +48,7 @@ public class RandomAccessFileReader <: RandomAccessReader {
             throw BufferBoundsException("Unexpected end of file encountered.")
         }
         if (!(Int64(bytes[0]) <= 0xff)) {
-            throw AssertException()
+            throw Exception()
         }
         _currentIndex++
         return UInt8(bytes[0])

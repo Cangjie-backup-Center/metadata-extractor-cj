@@ -56,7 +56,7 @@ public class StreamReader <: SequentialReader {
             }
             totalBytesRead += Int32(bytesRead)
             if (!(totalBytesRead <= count)) {
-                throw AssertException()
+                throw Exception()
             }
         }
         _pos += Int64(totalBytesRead)
