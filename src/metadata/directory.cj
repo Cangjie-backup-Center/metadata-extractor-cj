@@ -261,7 +261,6 @@ public abstract class Directory{
     }
 
     public open func getIntArray(tagType:Int32):?Array<Int32>{
-        var arr = Array<Int32>()
         var obj = getObject(tagType)
         if(obj is Unit){
             return None
@@ -270,13 +269,15 @@ public abstract class Directory{
             return ints
         }
         if(let Some(rationals) <- (obj as  Array<Rational>)){
+            var arr:Array<Int32> = Array<Int32>(rationals.size,repeat:0)
             for(i in 0..rationals.size){
                 arr[i] = rationals[i].intValue()
             }
             return arr
         }
-        if(let Some(str) <- (obj as  Array<Byte>)){
-            for(i in 0..str.size){
+        if(let Some(str) <- (obj as Array<Byte>)){
+            var arr:Array<Int32> = Array<Int32>(str.size,repeat:0)
+            for(i in 0..(str.size)){
                 arr[i] = Int32(str[i])
             }
             return arr
@@ -285,7 +286,6 @@ public abstract class Directory{
     }
 
     public open func getByteArray(tagType:Int32):?Array<UInt8>{
-        var arr = Array<UInt8>()
         var obj = getObject(tagType)
         if(obj is Unit){
             return None
@@ -295,6 +295,7 @@ public abstract class Directory{
             return bytes
         }
         if(let Some(rationals) <- (obj as  Array<Rational>)){
+            var arr = Array<UInt8>(rationals.size,repeat:0)
             for(i in 0..rationals.size){
                 arr[i] = UInt8(rationals[i].intValue())
             }
@@ -303,13 +304,22 @@ public abstract class Directory{
         if(let Some(ints) <- (obj as  Array<UInt8>)){
             return ints   
         }
+        if(let Some(ints) <- (obj as  Array<Int16>)){
+            var arr = Array<UInt8>(ints.size,repeat:0)
+            for(i in 0..ints.size){
+                arr[i] = UInt8(ints[i])
+            }
+            return arr   
+        }
         if(let Some(ints) <- (obj as  Array<Int32>)){
+            var arr = Array<UInt8>(ints.size,repeat:0)
             for(i in 0..ints.size){
                 arr[i] = UInt8(ints[i])
             }
             return arr
         }
         if(let Some(ints) <- (obj as  Array<Int64>)){
+            var arr = Array<UInt8>(ints.size,repeat:0)
             for(i in 0..ints.size){
                 arr[i] = UInt8(ints[i])
             }
@@ -569,6 +579,7 @@ public abstract class Directory{
         if(o is Unit){
             return None
         }
+
         if(o is Rational){
             return (o as Rational).getOrThrow().toSimpleString(true)
         }

@@ -98,8 +98,9 @@ public class Rational <: Equatable<Rational> & Comparable<Rational> & Serializab
                 let simplifiedInstance = getSimplifiedInstance()
                 if (allowDecimal) {
                     let doubleString: String = simplifiedInstance.doubleValue().toString()
-                    if (Int64(doubleString.size) < 5) {
-                        return doubleString
+                    let str = doubleString.trimEnd("0")
+                    if (Int64(str.size) < 5) {
+                        return str
                     }
                 }
                 return simplifiedInstance.toString()

@@ -1,23 +1,15 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.jpeg
-import std.fs.*
-import std.io.*
-import std.collection.*
-import metadata_extractor4cj.metadata.*
-import metadata_extractor4cj.metadata.file.*
-import metadata_extractor4cj.lang.*
-
+package metadata_extractor4cj.imaging
 
 /**
- * Obtains all available metadata from JPEG formatted files.
+ * Obtains all available metadata from JPEG formatted files. 
  *
  * 
  */
 public class JpegMetadataReader {
-    public static let ALL_READERS:Array<JpegSegmentMetadataReader> = [JpegReader(), JpegCommentReader(),JpegDhtReader(),JpegDnlReader()]
-
+    public static let ALL_READERS:Array<JpegSegmentMetadataReader> = [JpegReader(), JpegCommentReader(),JpegDhtReader(),JpegDnlReader(),ExifReader()]
     public static func readMetadata(byteBuffer: ByteBuffer,readers: Array<JpegSegmentMetadataReader>): Metadata {
         let metadata = Metadata()
         process(metadata, byteBuffer, readers)

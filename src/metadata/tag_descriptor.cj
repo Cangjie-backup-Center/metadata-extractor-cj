@@ -32,15 +32,15 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         if(object is Unit){
             return None
         }
-        if (object is Option<Array<Tag>> && let Some(opArr) <- (object as Option<Array<Tag>>) && let Some(arr) <- opArr) {
-            let length = arr.size
+        if (let Some(opArr) <- (object as Array<UInt8>)) {
+            let length = opArr.size
             if (length > 16) {
                 return "[${length} values]"
             }
         }
 
-        if (object is Option<DateTime> && let Some(opdate) <- (object as Option<DateTime>) && let Some(d) <- opdate) {
-            return OtherUtil.formatDateTimeToChinese(d)
+        if (let Some(opdate) <- (object as DateTime)) {
+            return OtherUtil.formatDateTimeToChinese(opdate)
         }
         return _directory.getString(tagType)
     }
@@ -84,13 +84,12 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): ?String {
-        if(let Some(index) <- _directory.getLongObject(tagType)){
-            let arrayIndex = index - Int64(baseIndex)
-            if (arrayIndex >= 0 && arrayIndex < Int64(Int64(descriptions.size))) {
-                let description = descriptions[Int64(arrayIndex)]
-                if (Some(description).isSome()) {
-                    return description
-                }
+        // println("tagType: ${tagType},baseIndex: ${baseIndex}, descriptions: ${descriptions}")
+        // println("_directory.getLongObject(tagType) = ${_directory.getString(tagType)}")
+        if(let Some(index) <- _directory.getString(tagType)){
+            let arrayIndex = Int64.parse(index) - Int64(baseIndex)
+            if (arrayIndex >= 0 && arrayIndex < descriptions.size) {
+                return descriptions[Int64(arrayIndex)]
             }
         }
         return None
@@ -251,7 +250,8 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getShutterSpeedDescription(tag: Int32): ?String {
-        if(let Some(apexValue) <- _directory.getFloatObject(tag)){
+        if(let Some(v) <- _directory.getRational(tag)){
+            var apexValue =  v.floatValue()
             if (apexValue <= 1.0) {
                 let apexPower = Float64(1.0 / (exp(apexValue * Float32(log(2.0)))))
                 let apexPower10 = round(Float64(apexPower) * 10.0)
@@ -279,14 +279,13 @@ public open class TagDescriptor<T> <: ITagDescriptor {
                     var firstTenBytes = commentBytes[0..10]
                     let firstTenBytesString = String.fromUtf8(firstTenBytes)
                     var encodingNames = encodingMap.keys()
-                    
                     for (encodingName in encodingNames) {
                         let charset = encodingMap.get(encodingName)??"UTF-8"
                         let decoder =  (Charsets.forName(charset)??Charsets.UTF8).newDecoder()
                         if (firstTenBytesString.startsWith(encodingName)) {
                             for (j in Int64(encodingName.size)..10) {
                                 let b = commentBytes[j]
-                                if (b.compare(0) != Ordering.EQ && b.compare(UInt8.parse(' ')) != Ordering.EQ){
+                                if (b != 0 && b != 32){
                                     var decodeBytes = commentBytes[j..commentBytes.size]
                                     return decoder.decode(decodeBytes).trimAscii()
                                 }
