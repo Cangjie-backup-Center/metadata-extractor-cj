@@ -7,4 +7,8 @@ public class TiffProcessingException <: Exception {
     public init(message: String) {
         super(message)
     }
+
+    public func toString(): String {
+        return "TiffProcessingException: " + message
+    }
 }
