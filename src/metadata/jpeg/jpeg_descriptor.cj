@@ -67,7 +67,9 @@ public class JpegDescriptor <: TagDescriptor<JpegDirectory> {
     }
 
     public func getComponentDataDescription(componentNumber: Int32): ?String {
-        let value = (_directory as JpegDirectory).getOrThrow().getComponent(componentNumber)
-        return (value.getComponentName()) + " component: " + value.toString()
+        if(let Some(value) <- (_directory as JpegDirectory).getOrThrow().getComponent(componentNumber)){
+            return (value.getComponentName()) + " component: " + value.toString()
+        }
+        return None
     }
 }

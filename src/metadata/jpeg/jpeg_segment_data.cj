@@ -13,7 +13,9 @@ public class JpegSegmentData {
     public let _segmentDataMap = HashMap<UInt8, ArrayList<Array<UInt8>>>(10)
 
     public func addSegment(segmentType: UInt8, segmentInt8s: Array<UInt8>): Unit {
-        getOrCreateSegmentList(segmentType).add(segmentInt8s)
+        if(let Some(segmentList) <- getOrCreateSegmentList(segmentType)){
+            segmentList.add(segmentInt8s)
+        }  
     }
 
     /**
@@ -22,30 +24,35 @@ public class JpegSegmentData {
     public func getSegmentTypes(): Iterable<JpegSegmentType> {
         let segmentTypes: ArrayList<JpegSegmentType> = ArrayList<JpegSegmentType>()
         for (segmentTypeInt8 in _segmentDataMap.keys()) {
-            let segmentType = JpegSegmentType.fromByte(segmentTypeInt8)
-            if (Some(segmentType).isNone()) {
-                throw Exception("Should not have a segmentTypeInt8 that is not in the enum: ")
+            if(let Some(segmentType) <- JpegSegmentType.fromByte(segmentTypeInt8)){
+                segmentTypes.add(segmentType)
+            }else{
+                throw IllegalStateException("Should not have a segmentTypeByte that is not in the enum: ${segmentTypeInt8}")
             }
-            segmentTypes.add(segmentType)
         }
         return segmentTypes
     }
 
-    public func getSegment(segmentType: UInt8): Array<UInt8> {
+    public func getSegment(segmentType: UInt8): ?Array<UInt8> {
         return getSegment(segmentType, 0)
     }
 
-    public func getSegment(segmentType: JpegSegmentType): Array<UInt8> {
+    public func getSegment(segmentType: JpegSegmentType): ?Array<UInt8> {
         return getSegment(segmentType.byteValue, 0)
     }
 
-    public func getSegment(segmentType: JpegSegmentType,occurrence: Int32): Array<UInt8> {
+    public func getSegment(segmentType: JpegSegmentType,occurrence: Int32): ?Array<UInt8> {
         return getSegment(segmentType.byteValue, occurrence)
     }
 
-    public func getSegment(segmentType: UInt8,occurrence: Int32): Array<UInt8> {
-        let segmentList = getSegmentList(segmentType)
-        return if (Some(segmentList).isSome() && Int32(segmentList.size) > occurrence) { segmentList[Int64(occurrence)] } else { [] }
+    public func getSegment(segmentType: UInt8,occurrence: Int32): ?Array<UInt8> {
+        if(let Some(segmentList) <- getSegmentList(segmentType)){
+            if(Int32(segmentList.size) > occurrence){
+                return segmentList[Int64(occurrence)]
+            }
+
+        }
+        return None
     }
 
     public func getSegments(segmentType: JpegSegmentType): Iterable<Array<UInt8>> {
@@ -53,8 +60,10 @@ public class JpegSegmentData {
     }
 
     public func getSegments(segmentType: UInt8): Iterable<Array<UInt8>> {
-        let segmentList = getSegmentList(segmentType)
-        return if (Some(segmentList).isNone()) { ArrayList<Array<UInt8>>() } else { segmentList }
+        if(let Some(segmentList) <- getSegmentList(segmentType)){
+            return segmentList
+        }
+        return ArrayList<Array<UInt8>>()
     }
 
     public func getSegmentCount(segmentType: JpegSegmentType): Int32 {
@@ -62,8 +71,10 @@ public class JpegSegmentData {
     }
 
     public func getSegmentCount(segmentType: UInt8): Int32 {
-        let segmentList = getSegmentList(segmentType)
-        return if (Some(segmentList).isNone()) { 0 } else { Int32(segmentList.size) }
+        if(let Some(segmentList) <- getSegmentList(segmentType)){
+            return Int32(segmentList.size)
+        }
+        return 0
     }
 
     public func removeSegmentOccurrence(segmentType: JpegSegmentType,occurrence: Int32): Unit {
@@ -71,8 +82,9 @@ public class JpegSegmentData {
     }
 
     public func removeSegmentOccurrence(segmentType: UInt8,occurrence: Int32): Unit {
-        var segmentList = _segmentDataMap.get(segmentType)
-        segmentList.getOrThrow().remove(at:Int64(occurrence))
+        if(let Some(segmentList) <- _segmentDataMap.get(segmentType)){
+                segmentList.remove(at:Int64(occurrence))
+        }
     }
 
     /**
@@ -113,23 +125,17 @@ public class JpegSegmentData {
         return _segmentDataMap.contains(segmentType)
     }
 
-    private func getSegmentList(segmentType: UInt8): ArrayList<Array<UInt8>> {
-
-        var segmentList: ArrayList<Array<UInt8>> = ArrayList<Array<UInt8>>()
-        var segmentData = _segmentDataMap.get(segmentType)
-        if(segmentData.isSome()){
-            return segmentData.getOrThrow()
-        }
-        return  segmentList
+    private func getSegmentList(segmentType: UInt8): ?ArrayList<Array<UInt8>> {
+        return  _segmentDataMap.get(segmentType)
     }
 
-    private func getOrCreateSegmentList(segmentType: UInt8): ArrayList<Array<UInt8>> {
-        var segmentList: ArrayList<Array<UInt8>>
+    private func getOrCreateSegmentList(segmentType: UInt8): ?ArrayList<Array<UInt8>> {
+        var segmentList: ?ArrayList<Array<UInt8>>
         if (_segmentDataMap.contains(segmentType)) {
-            segmentList = _segmentDataMap.get(segmentType).getOrThrow()
+            segmentList = _segmentDataMap.get(segmentType)
         } else {
-            segmentList = ArrayList<Array<UInt8>>()
-            _segmentDataMap.add(segmentType, segmentList)
+            segmentList = Some(ArrayList<Array<UInt8>>())
+            _segmentDataMap.add(segmentType, segmentList.getOrThrow())
         }
         return segmentList
     }

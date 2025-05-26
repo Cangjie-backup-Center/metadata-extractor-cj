@@ -10,6 +10,7 @@ package metadata_extractor4cj.imaging
  */
 public class JpegMetadataReader {
     public static let ALL_READERS:Array<JpegSegmentMetadataReader> = [JpegReader(), JpegCommentReader(),JpegDhtReader(),JpegDnlReader(),ExifReader()]
+
     public static func readMetadata(byteBuffer: ByteBuffer,readers: Array<JpegSegmentMetadataReader>): Metadata {
         let metadata = Metadata()
         process(metadata, byteBuffer, readers)
@@ -22,8 +23,9 @@ public class JpegMetadataReader {
 
     public static func readMetadata(file: File,readers: Array<JpegSegmentMetadataReader>): Metadata {
         let metadata: Metadata
+        var byteBuffer: ByteBuffer = ByteBuffer(File.readFrom(file.info.path))
         try {
-            metadata = readMetadata(file, readers)
+            metadata = readMetadata(byteBuffer, readers)
         } finally {
             file.close()
         }

@@ -134,22 +134,22 @@ public class JpegSegmentType{
 
     public var canContainMetadata: Bool = false
 
-    public init(_enum_name: String, _enum_ordinal: Int64, byteValue: UInt8, canContainMetadata: Bool) {
+    private init(_enum_name: String, _enum_ordinal: Int64, byteValue: UInt8, canContainMetadata: Bool) {
         this._enum_name = _enum_name
         this._enum_ordinal = _enum_ordinal
         this.byteValue = byteValue
         this.canContainMetadata = canContainMetadata
     }
 
-    public init(){}
+    private init(){}
 
-    public static func fromByte(segmentTypeByte: UInt8): JpegSegmentType {
+    public static func fromByte(segmentTypeByte: UInt8): ?JpegSegmentType {
         for (segmentType in canContainMetadataTypes) {
             if (Int64(segmentType.byteValue) == Int64(segmentTypeByte)) {
                 return segmentType
             }
         }
-        return Option<JpegSegmentType>.None.getOrThrow()
+        return None
     }
 
     

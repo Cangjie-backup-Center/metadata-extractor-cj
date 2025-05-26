@@ -86,13 +86,19 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     protected func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): ?String {
         // println("tagType: ${tagType},baseIndex: ${baseIndex}, descriptions: ${descriptions}")
         // println("_directory.getLongObject(tagType) = ${_directory.getString(tagType)}")
-        if(let Some(index) <- _directory.getString(tagType)){
-            let arrayIndex = Int64.parse(index) - Int64(baseIndex)
-            if (arrayIndex >= 0 && arrayIndex < descriptions.size) {
-                return descriptions[Int64(arrayIndex)]
+        let value = _directory.getString(tagType)
+        if(value.isNone()) {
+            return None
+        }
+        let index = value.getOrThrow()
+        let arrayIndex = Int64.parse(index) - Int64(baseIndex)
+        if (arrayIndex >= 0 && arrayIndex < descriptions.size) {
+            let description = descriptions[Int64(arrayIndex)]
+            if (description != "null") {
+                return description
             }
         }
-        return None
+        return "Unknown (" + index + ")";
     }
 
     protected func getByteLengthDescription(tagType: Int32): ?String {

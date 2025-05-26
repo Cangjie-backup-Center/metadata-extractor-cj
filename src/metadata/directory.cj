@@ -160,19 +160,24 @@ public abstract class Directory{
     public open func getInt(tagType:Int32):?Int32 {
         var obj = getInteger(tagType)
         if(let Some(v) <- obj ){
-            let op = v as Int32
-            if(op.isSome()){
-                return op
+            return v as Int32
+        }else{
+            if(getObject(tagType) is Unit){
+                throw MetadataException("Tag '${getTagName(tagType)}' has not been set -- check using containsTag() first")
+            }else{
+                throw MetadataException("tag '${tagType}' cannot be converted to a Int32.  It is of type  .")
             }
-            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Int32.  It is of type  .")
         }
-        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
+        
     }
  
     public open func getInteger(tagType:Int32):?Int32{
         var obj = getObject(tagType)
         if(obj is Unit){
             return None
+        }
+        if(let Some(value) <- (obj as Int64)){
+            return Int32(value)
         }
         if(let Some(value) <- (obj as Int32)){
             return value

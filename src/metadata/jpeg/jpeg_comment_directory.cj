@@ -26,7 +26,7 @@ public class JpegCommentDirectory <: Directory {
         return "JpegComment"
     }
 
-    public override func getTagNameMap(): HashMap<Int32, String> {
+    protected override func getTagNameMap(): HashMap<Int32, String> {
         return _tagNameMap
     }
 
