@@ -29,13 +29,11 @@ public class JpegSegmentReader {
         try {
             return readSegments(StreamReader(file), segmentTypes)
         } finally {
-            if (Some(file).isSome()) {
-                file.close()
-            }
+            file.close()
         }
     }
 
-    public static func readSegments(reader: SequentialReader, segmentTypes: Iterable<JpegSegmentType>): JpegSegmentData {
+    public static func readSegments(reader: SequentialReader, segmentTypesOption: ?Iterable<JpegSegmentType>): JpegSegmentData {
         if (!reader.isMotorolaByteOrder()) {
             throw Exception("JPEG only supported in Motorola byte order")
         }
@@ -44,8 +42,7 @@ public class JpegSegmentReader {
             throw JpegProcessingException("JPEG data is expected to begin with 0xFFD8 (ÿØ) not 0x ${magicNumber}")
         }
         var segmentTypeBytes: Set<UInt8> = HashSet<UInt8>()
-        if (Some(segmentTypes).isSome()) {
-            segmentTypeBytes = HashSet<UInt8>()
+        if (let Some(segmentTypes) <- segmentTypesOption) {
             for (segmentType in segmentTypes) {
                 segmentTypeBytes.add(segmentType.byteValue)
             }
@@ -70,7 +67,7 @@ public class JpegSegmentReader {
                 throw JpegProcessingException("JPEG segment size would be less than zero")
                 break;
             }
-            if (Some(segmentTypeBytes).isNone() || segmentTypeBytes.contains(segmentType)) {
+            if (segmentTypeBytes.contains(segmentType)) {
                 let segmentBytes = reader.getBytes(segmentLength) 
                 if ((segmentLength == Int32(segmentBytes.size))) {
                     segmentData.addSegment(segmentType, segmentBytes)
@@ -85,7 +82,7 @@ public class JpegSegmentReader {
         return segmentData
     }
 
-    public init() {
+    private init() {
         throw Exception("Not intended for instantiation.")
     }
 

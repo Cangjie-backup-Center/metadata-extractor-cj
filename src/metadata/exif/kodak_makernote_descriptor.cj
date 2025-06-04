@@ -26,7 +26,7 @@ public class KodakMakernoteDescriptor <: TagDescriptor<KodakMakernoteDirectory> 
     }
 
     public func getSharpnessDescription(): ?String {
-        return getIndexedDescription(35, ["Normal"])
+        return getIndexedDescription(KodakMakernoteDirectory.TAG_SHARPNESS, ["Normal"])
     }
 
     public func getColorModeDescription(): ?String {

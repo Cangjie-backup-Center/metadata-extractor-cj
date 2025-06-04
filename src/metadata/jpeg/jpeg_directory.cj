@@ -54,21 +54,25 @@ public class JpegDirectory <: Directory {
         return _tagNameMap
     }
 
-    public func getComponent(componentNumber: Int32): JpegComponent {
+    public func getComponent(componentNumber: Int32): ?JpegComponent {
         let tagType = JpegDirectory.TAG_COMPONENT_DATA_1 + componentNumber
-        return (getObject(tagType) as JpegComponent).getOrThrow()
+        let obj = getObject(tagType)
+        if(obj is Unit){
+            return None
+        }
+        return (obj as JpegComponent)
     }
 
-    public func getImageWidth(): Int32 {
-        return getInt(JpegDirectory.TAG_IMAGE_WIDTH).getOrThrow()
+    public func getImageWidth(): ?Int32 {
+        return getInt(JpegDirectory.TAG_IMAGE_WIDTH)
     }
 
-    public func getImageHeight(): Int32 {
-        return getInt(JpegDirectory.TAG_IMAGE_HEIGHT).getOrThrow()
+    public func getImageHeight(): ?Int32 {
+        return getInt(JpegDirectory.TAG_IMAGE_HEIGHT)
     }
 
-    public func getNumberOfComponents(): Int32 {
-        return getInt(JpegDirectory.TAG_NUMBER_OF_COMPONENTS).getOrThrow()
+    public func getNumberOfComponents(): ?Int32 {
+        return getInt(JpegDirectory.TAG_NUMBER_OF_COMPONENTS)
     }
 
     public override func getClassName():String {
