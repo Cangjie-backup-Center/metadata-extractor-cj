@@ -150,7 +150,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         return None
     }
 
-    protected func getBitFlagDescription(tagType: Int32, labels: Array<Object>): ?String {
+    protected func getBitFlagDescription(tagType: Int32, labels: Array<Any>): ?String {
         if(let Some(value) <- _directory.getInteger(tagType)){
             let parts = ArrayList<String>()
             var bitIndex = 0
