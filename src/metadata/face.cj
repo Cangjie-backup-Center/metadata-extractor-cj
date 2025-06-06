@@ -4,19 +4,19 @@
 package metadata_extractor4cj.metadata
 
 public class Face {
-    private let _x: Int64
+    private let _x: Int32
 
-    private let _y: Int64
+    private let _y: Int32
 
-    private let _width: Int64
+    private let _width: Int32
 
-    private let _height: Int64
+    private let _height: Int32
 
     private let _name: ?String
 
     private let _age: ?Age
 
-    public init(x: Int64, y: Int64, width: Int64, height: Int64, name: String, age: Age) {
+    public init(x: Int32, y: Int32, width: Int32, height: Int32, name: ?String, age: ?Age) {
         _x = x
         _y = y
         _width = width
@@ -25,19 +25,19 @@ public class Face {
         _age = age
     }
 
-    public func getX(): Int64 {
+    public func getX(): Int32 {
         return _x
     }
 
-    public func getY(): Int64 {
+    public func getY(): Int32 {
         return _y
     }
 
-    public func getWidth(): Int64 {
+    public func getWidth(): Int32 {
         return _width
     }
 
-    public func getHeight(): Int64 {
+    public func getHeight(): Int32 {
         return _height
     }
 
@@ -95,16 +95,16 @@ public class Face {
         return true
     }
 
-    public func hashCode(): Int64 {
+    public func hashCode(): Int32 {
         var result = _x;
         result = 31 * result + _y;
         result = 31 * result + _width;
         result = 31 * result + _height;
         if(_name.isSome()){
-             result = 31 * result + _name.getOrThrow().hashCode()
+             result = 31 * result + Int32(_name.getOrThrow().hashCode())
         }
         if(_age.isSome()){
-             result = 31 * result +  _age.getOrThrow().hashCode()
+             result = 31 * result +  Int32(_age.getOrThrow().hashCode())
         }
         return result;
     }
