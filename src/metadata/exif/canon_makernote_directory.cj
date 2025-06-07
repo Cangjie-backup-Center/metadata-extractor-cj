@@ -3,6 +3,273 @@
  */
 package metadata_extractor4cj.metadata.exif
 
+public class CameraSettings {
+
+    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
+    public static let OFFSET: Int32 = 0xC100
+
+    /**
+        * 1 = Macro
+        * 2 = Normal
+        */
+    public static let TAG_MACRO_MODE: Int32 = OFFSET + 0x01
+    public static let TAG_SELF_TIMER_DELAY: Int32 = OFFSET + 0x02
+    /**
+        * 2 = Normal
+        * 3 = Fine
+        * 5 = Superfine
+        */
+    public static let TAG_QUALITY: Int32 = OFFSET + 0x03
+    /**
+        * 0 = Flash Not Fired
+        * 1 = Auto
+        * 2 = On
+        * 3 = Red Eye Reduction
+        * 4 = Slow Synchro
+        * 5 = Auto + Red Eye Reduction
+        * 6 = On + Red Eye Reduction
+        * 16 = External Flash
+        */
+    public static let TAG_FLASH_MODE: Int32 = OFFSET + 0x04
+    /**
+        * 0 = Single Frame or Timer Mode
+        * 1 = Continuous
+        */
+    public static let TAG_CONTINUOUS_DRIVE_MODE: Int32 = OFFSET + 0x05
+    public static let TAG_UNKNOWN_2: Int32 = OFFSET + 0x06
+    /**
+        * 0 = One-Shot
+        * 1 = AI Servo
+        * 2 = AI Focus
+        * 3 = Manual Focus
+        * 4 = Single
+        * 5 = Continuous
+        * 6 = Manual Focus
+        */
+    public static let TAG_FOCUS_MODE_1: Int32 = OFFSET + 0x07
+    public static let TAG_UNKNOWN_3: Int32 = OFFSET + 0x08
+    public static let TAG_RECORD_MODE: Int32 = OFFSET + 0x09
+    /**
+        * 0 = Large
+        * 1 = Medium
+        * 2 = Small
+        */
+    public static let TAG_IMAGE_SIZE: Int32 = OFFSET + 0x0A
+    /**
+        * 0 = Full Auto
+        * 1 = Manual
+        * 2 = Landscape
+        * 3 = Fast Shutter
+        * 4 = Slow Shutter
+        * 5 = Night
+        * 6 = Black &amp White
+        * 7 = Sepia
+        * 8 = Portrait
+        * 9 = Sports
+        * 10 = Macro / Close-Up
+        * 11 = Pan Focus
+        */
+    public static let TAG_EASY_SHOOTING_MODE: Int32 = OFFSET + 0x0B
+    /**
+        * 0 = No Digital Zoom
+        * 1 = 2x
+        * 2 = 4x
+        */
+    public static let TAG_DIGITAL_ZOOM: Int32 = OFFSET + 0x0C
+    /**
+        * 0 = Normal
+        * 1 = High
+        * 65535 = Low
+        */
+    public static let TAG_CONTRAST: Int32 = OFFSET + 0x0D
+    /**
+        * 0 = Normal
+        * 1 = High
+        * 65535 = Low
+        */
+    public static let TAG_SATURATION: Int32 = OFFSET + 0x0E
+    /**
+        * 0 = Normal
+        * 1 = High
+        * 65535 = Low
+        */
+    public static let TAG_SHARPNESS: Int32 = OFFSET + 0x0F
+    /**
+        * 0 = Check ISOSpeedRatings EXIF tag for ISO Speed
+        * 15 = Auto ISO
+        * 16 = ISO 50
+        * 17 = ISO 100
+        * 18 = ISO 200
+        * 19 = ISO 400
+        */
+    public static let TAG_ISO: Int32 = OFFSET + 0x10
+    /**
+        * 3 = Evaluative
+        * 4 = Partial
+        * 5 = Centre Weighted
+        */
+    public static let TAG_METERING_MODE: Int32 = OFFSET + 0x11
+    /**
+        * 0 = Manual
+        * 1 = Auto
+        * 3 = Close-up (Macro)
+        * 8 = Locked (Pan Mode)
+        */
+    public static let TAG_FOCUS_TYPE: Int32 = OFFSET + 0x12
+    /**
+        * 12288 = None (Manual Focus)
+        * 12289 = Auto Selected
+        * 12290 = Right
+        * 12291 = Centre
+        * 12292 = Left
+        */
+    public static let TAG_AF_POINT_SELECTED: Int32 = OFFSET + 0x13
+    /**
+        * 0 = Easy Shooting (See Easy Shooting Mode)
+        * 1 = Program
+        * 2 = Tv-Priority
+        * 3 = Av-Priority
+        * 4 = Manual
+        * 5 = A-DEP
+        */
+    public static let TAG_EXPOSURE_MODE: Int32 = OFFSET + 0x14
+    public static let TAG_UNKNOWN_7: Int32 = OFFSET + 0x15
+    public static let TAG_LENS_TYPE: Int32 = OFFSET + 0x16
+    public static let TAG_LONG_FOCAL_LENGTH: Int32 = OFFSET + 0x17
+    public static let TAG_SHORT_FOCAL_LENGTH: Int32 = OFFSET + 0x18
+    public static let TAG_FOCAL_UNITS_PER_MM: Int32 = OFFSET + 0x19
+    public static let TAG_MAX_APERTURE: Int32 = OFFSET + 0x1A
+    public static let TAG_MIN_APERTURE: Int32 = OFFSET + 0x1B
+    /**
+        * 0 = Flash Did Not Fire
+        * 1 = Flash Fired
+        */
+    public static let TAG_FLASH_ACTIVITY: Int32 = OFFSET + 0x1C
+    public static let TAG_FLASH_DETAILS: Int32 = OFFSET + 0x1D
+    public static let TAG_FOCUS_CONTINUOUS: Int32 = OFFSET + 0x1E
+    public static let TAG_AE_SETTING: Int32 = OFFSET + 0x1F
+    /**
+        * 0 = Focus Mode: Single
+        * 1 = Focus Mode: Continuous
+        */
+    public static let TAG_FOCUS_MODE_2: Int32 = OFFSET + 0x20
+
+    public static let TAG_DISPLAY_APERTURE: Int32 = OFFSET + 0x21
+    public static let TAG_ZOOM_SOURCE_WIDTH: Int32 = OFFSET + 0x22
+    public static let TAG_ZOOM_TARGET_WIDTH: Int32 = OFFSET + 0x23
+
+    public static let TAG_SPOT_METERING_MODE: Int32 = OFFSET + 0x25
+    public static let TAG_PHOTO_EFFECT: Int32 = OFFSET + 0x26
+    public static let TAG_MANUAL_FLASH_OUTPUT: Int32 = OFFSET + 0x27
+
+    public static let TAG_COLOR_TONE: Int32 = OFFSET + 0x29
+    public static let TAG_SRAW_QUALITY: Int32 = OFFSET + 0x2D
+}
+public class FocalLength {
+
+    public static let OFFSET: Int32 = 0xC200
+
+    /**
+        * 0 = Auto
+        * 1 = Sunny
+        * 2 = Cloudy
+        * 3 = Tungsten
+        * 4 = Florescent
+        * 5 = Flash
+        * 6 = Custom
+        */
+    public static let TAG_WHITE_BALANCE: Int32 = OFFSET + 0x07
+    public static let TAG_SEQUENCE_NUMBER: Int32 = OFFSET + 0x09
+    public static let TAG_AF_POINT_USED: Int32 = OFFSET + 0x0E
+    /**
+        * The value of this tag may be translated into a flash bias value, in EV.
+        *
+        * 0xffc0 = -2 EV
+        * 0xffcc = -1.67 EV
+        * 0xffd0 = -1.5 EV
+        * 0xffd4 = -1.33 EV
+        * 0xffe0 = -1 EV
+        * 0xffec = -0.67 EV
+        * 0xfff0 = -0.5 EV
+        * 0xfff4 = -0.33 EV
+        * 0x0000 = 0 EV
+        * 0x000c = 0.33 EV
+        * 0x0010 = 0.5 EV
+        * 0x0014 = 0.67 EV
+        * 0x0020 = 1 EV
+        * 0x002c = 1.33 EV
+        * 0x0030 = 1.5 EV
+        * 0x0034 = 1.67 EV
+        * 0x0040 = 2 EV
+        */
+    public static let TAG_FLASH_BIAS: Int32 = OFFSET + 0x0F
+    public static let TAG_AUTO_EXPOSURE_BRACKETING: Int32 = OFFSET + 0x10
+    public static let TAG_AEB_BRACKET_VALUE: Int32 = OFFSET + 0x11
+    public static let TAG_SUBJECT_DISTANCE: Int32 = OFFSET + 0x13
+}
+public class ShotInfo {
+    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
+
+    public static let OFFSET: Int32 = 0xC400
+
+    public static let TAG_AUTO_ISO: Int32 = OFFSET + 1
+    public static let TAG_BASE_ISO: Int32 = OFFSET + 2
+    public static let TAG_MEASURED_EV: Int32 = OFFSET + 3
+    public static let TAG_TARGET_APERTURE: Int32 = OFFSET + 4
+    public static let TAG_TARGET_EXPOSURE_TIME: Int32 = OFFSET + 5
+    public static let TAG_EXPOSURE_COMPENSATION: Int32 = OFFSET + 6
+    public static let TAG_WHITE_BALANCE: Int32 = OFFSET + 7
+    public static let TAG_SLOW_SHUTTER: Int32 = OFFSET + 8
+    public static let TAG_SEQUENCE_NUMBER: Int32 = OFFSET + 9
+    public static let TAG_OPTICAL_ZOOM_CODE: Int32 = OFFSET + 10
+    public static let TAG_CAMERA_TEMPERATURE: Int32 = OFFSET + 12
+    public static let TAG_FLASH_GUIDE_NUMBER: Int32 = OFFSET + 13
+    public static let TAG_AF_POINTS_IN_FOCUS: Int32 = OFFSET + 14
+    public static let TAG_FLASH_EXPOSURE_BRACKETING: Int32 = OFFSET + 15
+    public static let TAG_AUTO_EXPOSURE_BRACKETING: Int32 = OFFSET + 16
+    public static let TAG_AEB_BRACKET_VALUE: Int32 = OFFSET + 17
+    public static let TAG_CONTROL_MODE: Int32 = OFFSET + 18
+    public static let TAG_FOCUS_DISTANCE_UPPER: Int32 = OFFSET + 19
+    public static let TAG_FOCUS_DISTANCE_LOWER: Int32 = OFFSET + 20
+    public static let TAG_F_NUMBER: Int32 = OFFSET + 21
+    public static let TAG_EXPOSURE_TIME: Int32 = OFFSET + 22
+    public static let TAG_MEASURED_EV_2: Int32 = OFFSET + 23
+    public static let TAG_BULB_DURATION: Int32 = OFFSET + 24
+    public static let TAG_CAMERA_TYPE: Int32 = OFFSET + 26
+    public static let TAG_AUTO_ROTATE: Int32 = OFFSET + 27
+    public static let TAG_ND_FILTER: Int32 = OFFSET + 28
+    public static let TAG_SELF_TIMER_2: Int32 = OFFSET + 29
+    public static let TAG_FLASH_OUTPUT: Int32 = OFFSET + 33
+}
+
+public class Panorama{
+    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
+
+    public static let OFFSET: Int32 = 0xC500
+
+    public static let TAG_PANORAMA_FRAME_NUMBER: Int32 = OFFSET + 2
+    public static let TAG_PANORAMA_DIRECTION: Int32 = OFFSET + 5
+}
+
+public class AFInfo {
+    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
+
+    public static let OFFSET: Int32 = 0xD200
+
+    public static let TAG_NUM_AF_POINTS: Int32 = OFFSET
+    public static let TAG_VALID_AF_POINTS: Int32 = OFFSET + 1
+    public static let TAG_IMAGE_WIDTH: Int32 = OFFSET + 2
+    public static let TAG_IMAGE_HEIGHT: Int32 = OFFSET + 3
+    public static let TAG_AF_IMAGE_WIDTH: Int32 = OFFSET + 4
+    public static let TAG_AF_IMAGE_HEIGHT: Int32 = OFFSET + 5
+    public static let TAG_AF_AREA_WIDTH: Int32 = OFFSET + 6
+    public static let TAG_AF_AREA_HEIGHT: Int32 = OFFSET + 7
+    public static let TAG_AF_AREA_X_POSITIONS: Int32 = OFFSET + 8
+    public static let TAG_AF_AREA_Y_POSITIONS: Int32 = OFFSET + 9
+    public static let TAG_AF_POINTS_IN_FOCUS: Int32 = OFFSET + 10
+    public static let TAG_PRIMARY_AF_POINT_1: Int32 = OFFSET + 11
+    public static let TAG_PRIMARY_AF_POINT_2: Int32 = OFFSET + 12 // not sure why there are two of these
+}
 
 public class CanonMakernoteDirectory <: Directory {
 
@@ -318,27 +585,27 @@ public class CanonMakernoteDirectory <: Directory {
             return;
         }
         match (tagType) {
-            case TAG_CAMERA_SETTINGS_ARRAY => 
+            case 0x0001 => 
                 let ints = (array as Array<Int32>).getOrThrow()
                 for (i in 0..ints.size) {
                     setInt(CameraSettings.OFFSET + Int32(i), ints[i])
                 }
-            case TAG_FOCAL_LENGTH_ARRAY =>
+            case 0x0002 =>
                 let ints = (array as Array<Int32>).getOrThrow()
                 for (i in 0..ints.size) {
                     setInt(FocalLength.OFFSET + Int32(i), ints[i])  
                 }
-            case TAG_SHOT_INFO_ARRAY =>  
+            case 0x0004 =>  
                 let ints = (array as Array<Int32>).getOrThrow()
                 for (i in 0..ints.size) {
                     setInt(ShotInfo.OFFSET + Int32(i), ints[i])  
                 }
-            case TAG_PANORAMA_ARRAY => 
+            case 0x0005 => 
                 let ints = (array as Array<Int32>).getOrThrow()
                 for (i in 0..ints.size) {
                     setInt(Panorama.OFFSET + Int32(i), ints[i])  
                 }
-            case TAG_AF_INFO_ARRAY => 
+            case 0x0012 => 
                 let values = (array as Array<Int32>).getOrThrow()
                 let numafpoints = values[0];
                 var tagnumber: Int32 = 0;
@@ -378,273 +645,4 @@ public class CanonMakernoteDirectory <: Directory {
     public override func getClassName():String {
         return _class_Name
     }
-}
-
-
-public class CameraSettings {
-
-    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
-    public static let OFFSET: Int32 = 0xC100
-
-    /**
-        * 1 = Macro
-        * 2 = Normal
-        */
-    public static let TAG_MACRO_MODE: Int32 = OFFSET + 0x01
-    public static let TAG_SELF_TIMER_DELAY: Int32 = OFFSET + 0x02
-    /**
-        * 2 = Normal
-        * 3 = Fine
-        * 5 = Superfine
-        */
-    public static let TAG_QUALITY: Int32 = OFFSET + 0x03
-    /**
-        * 0 = Flash Not Fired
-        * 1 = Auto
-        * 2 = On
-        * 3 = Red Eye Reduction
-        * 4 = Slow Synchro
-        * 5 = Auto + Red Eye Reduction
-        * 6 = On + Red Eye Reduction
-        * 16 = External Flash
-        */
-    public static let TAG_FLASH_MODE: Int32 = OFFSET + 0x04
-    /**
-        * 0 = Single Frame or Timer Mode
-        * 1 = Continuous
-        */
-    public static let TAG_CONTINUOUS_DRIVE_MODE: Int32 = OFFSET + 0x05
-    public static let TAG_UNKNOWN_2: Int32 = OFFSET + 0x06
-    /**
-        * 0 = One-Shot
-        * 1 = AI Servo
-        * 2 = AI Focus
-        * 3 = Manual Focus
-        * 4 = Single
-        * 5 = Continuous
-        * 6 = Manual Focus
-        */
-    public static let TAG_FOCUS_MODE_1: Int32 = OFFSET + 0x07
-    public static let TAG_UNKNOWN_3: Int32 = OFFSET + 0x08
-    public static let TAG_RECORD_MODE: Int32 = OFFSET + 0x09
-    /**
-        * 0 = Large
-        * 1 = Medium
-        * 2 = Small
-        */
-    public static let TAG_IMAGE_SIZE: Int32 = OFFSET + 0x0A
-    /**
-        * 0 = Full Auto
-        * 1 = Manual
-        * 2 = Landscape
-        * 3 = Fast Shutter
-        * 4 = Slow Shutter
-        * 5 = Night
-        * 6 = Black &amp White
-        * 7 = Sepia
-        * 8 = Portrait
-        * 9 = Sports
-        * 10 = Macro / Close-Up
-        * 11 = Pan Focus
-        */
-    public static let TAG_EASY_SHOOTING_MODE: Int32 = OFFSET + 0x0B
-    /**
-        * 0 = No Digital Zoom
-        * 1 = 2x
-        * 2 = 4x
-        */
-    public static let TAG_DIGITAL_ZOOM: Int32 = OFFSET + 0x0C
-    /**
-        * 0 = Normal
-        * 1 = High
-        * 65535 = Low
-        */
-    public static let TAG_CONTRAST: Int32 = OFFSET + 0x0D
-    /**
-        * 0 = Normal
-        * 1 = High
-        * 65535 = Low
-        */
-    public static let TAG_SATURATION: Int32 = OFFSET + 0x0E
-    /**
-        * 0 = Normal
-        * 1 = High
-        * 65535 = Low
-        */
-    public static let TAG_SHARPNESS: Int32 = OFFSET + 0x0F
-    /**
-        * 0 = Check ISOSpeedRatings EXIF tag for ISO Speed
-        * 15 = Auto ISO
-        * 16 = ISO 50
-        * 17 = ISO 100
-        * 18 = ISO 200
-        * 19 = ISO 400
-        */
-    public static let TAG_ISO: Int32 = OFFSET + 0x10
-    /**
-        * 3 = Evaluative
-        * 4 = Partial
-        * 5 = Centre Weighted
-        */
-    public static let TAG_METERING_MODE: Int32 = OFFSET + 0x11
-    /**
-        * 0 = Manual
-        * 1 = Auto
-        * 3 = Close-up (Macro)
-        * 8 = Locked (Pan Mode)
-        */
-    public static let TAG_FOCUS_TYPE: Int32 = OFFSET + 0x12
-    /**
-        * 12288 = None (Manual Focus)
-        * 12289 = Auto Selected
-        * 12290 = Right
-        * 12291 = Centre
-        * 12292 = Left
-        */
-    public static let TAG_AF_POINT_SELECTED: Int32 = OFFSET + 0x13
-    /**
-        * 0 = Easy Shooting (See Easy Shooting Mode)
-        * 1 = Program
-        * 2 = Tv-Priority
-        * 3 = Av-Priority
-        * 4 = Manual
-        * 5 = A-DEP
-        */
-    public static let TAG_EXPOSURE_MODE: Int32 = OFFSET + 0x14
-    public static let TAG_UNKNOWN_7: Int32 = OFFSET + 0x15
-    public static let TAG_LENS_TYPE: Int32 = OFFSET + 0x16
-    public static let TAG_LONG_FOCAL_LENGTH: Int32 = OFFSET + 0x17
-    public static let TAG_SHORT_FOCAL_LENGTH: Int32 = OFFSET + 0x18
-    public static let TAG_FOCAL_UNITS_PER_MM: Int32 = OFFSET + 0x19
-    public static let TAG_MAX_APERTURE: Int32 = OFFSET + 0x1A
-    public static let TAG_MIN_APERTURE: Int32 = OFFSET + 0x1B
-    /**
-        * 0 = Flash Did Not Fire
-        * 1 = Flash Fired
-        */
-    public static let TAG_FLASH_ACTIVITY: Int32 = OFFSET + 0x1C
-    public static let TAG_FLASH_DETAILS: Int32 = OFFSET + 0x1D
-    public static let TAG_FOCUS_CONTINUOUS: Int32 = OFFSET + 0x1E
-    public static let TAG_AE_SETTING: Int32 = OFFSET + 0x1F
-    /**
-        * 0 = Focus Mode: Single
-        * 1 = Focus Mode: Continuous
-        */
-    public static let TAG_FOCUS_MODE_2: Int32 = OFFSET + 0x20
-
-    public static let TAG_DISPLAY_APERTURE: Int32 = OFFSET + 0x21
-    public static let TAG_ZOOM_SOURCE_WIDTH: Int32 = OFFSET + 0x22
-    public static let TAG_ZOOM_TARGET_WIDTH: Int32 = OFFSET + 0x23
-
-    public static let TAG_SPOT_METERING_MODE: Int32 = OFFSET + 0x25
-    public static let TAG_PHOTO_EFFECT: Int32 = OFFSET + 0x26
-    public static let TAG_MANUAL_FLASH_OUTPUT: Int32 = OFFSET + 0x27
-
-    public static let TAG_COLOR_TONE: Int32 = OFFSET + 0x29
-    public static let TAG_SRAW_QUALITY: Int32 = OFFSET + 0x2D
-}
-public class FocalLength {
-
-    public static let OFFSET: Int32 = 0xC200
-
-    /**
-        * 0 = Auto
-        * 1 = Sunny
-        * 2 = Cloudy
-        * 3 = Tungsten
-        * 4 = Florescent
-        * 5 = Flash
-        * 6 = Custom
-        */
-    public static let TAG_WHITE_BALANCE: Int32 = OFFSET + 0x07
-    public static let TAG_SEQUENCE_NUMBER: Int32 = OFFSET + 0x09
-    public static let TAG_AF_POINT_USED: Int32 = OFFSET + 0x0E
-    /**
-        * The value of this tag may be translated into a flash bias value, in EV.
-        *
-        * 0xffc0 = -2 EV
-        * 0xffcc = -1.67 EV
-        * 0xffd0 = -1.5 EV
-        * 0xffd4 = -1.33 EV
-        * 0xffe0 = -1 EV
-        * 0xffec = -0.67 EV
-        * 0xfff0 = -0.5 EV
-        * 0xfff4 = -0.33 EV
-        * 0x0000 = 0 EV
-        * 0x000c = 0.33 EV
-        * 0x0010 = 0.5 EV
-        * 0x0014 = 0.67 EV
-        * 0x0020 = 1 EV
-        * 0x002c = 1.33 EV
-        * 0x0030 = 1.5 EV
-        * 0x0034 = 1.67 EV
-        * 0x0040 = 2 EV
-        */
-    public static let TAG_FLASH_BIAS: Int32 = OFFSET + 0x0F
-    public static let TAG_AUTO_EXPOSURE_BRACKETING: Int32 = OFFSET + 0x10
-    public static let TAG_AEB_BRACKET_VALUE: Int32 = OFFSET + 0x11
-    public static let TAG_SUBJECT_DISTANCE: Int32 = OFFSET + 0x13
-}
-public class ShotInfo {
-    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
-
-    public static let OFFSET: Int32 = 0xC400
-
-    public static let TAG_AUTO_ISO: Int32 = OFFSET + 1
-    public static let TAG_BASE_ISO: Int32 = OFFSET + 2
-    public static let TAG_MEASURED_EV: Int32 = OFFSET + 3
-    public static let TAG_TARGET_APERTURE: Int32 = OFFSET + 4
-    public static let TAG_TARGET_EXPOSURE_TIME: Int32 = OFFSET + 5
-    public static let TAG_EXPOSURE_COMPENSATION: Int32 = OFFSET + 6
-    public static let TAG_WHITE_BALANCE: Int32 = OFFSET + 7
-    public static let TAG_SLOW_SHUTTER: Int32 = OFFSET + 8
-    public static let TAG_SEQUENCE_NUMBER: Int32 = OFFSET + 9
-    public static let TAG_OPTICAL_ZOOM_CODE: Int32 = OFFSET + 10
-    public static let TAG_CAMERA_TEMPERATURE: Int32 = OFFSET + 12
-    public static let TAG_FLASH_GUIDE_NUMBER: Int32 = OFFSET + 13
-    public static let TAG_AF_POINTS_IN_FOCUS: Int32 = OFFSET + 14
-    public static let TAG_FLASH_EXPOSURE_BRACKETING: Int32 = OFFSET + 15
-    public static let TAG_AUTO_EXPOSURE_BRACKETING: Int32 = OFFSET + 16
-    public static let TAG_AEB_BRACKET_VALUE: Int32 = OFFSET + 17
-    public static let TAG_CONTROL_MODE: Int32 = OFFSET + 18
-    public static let TAG_FOCUS_DISTANCE_UPPER: Int32 = OFFSET + 19
-    public static let TAG_FOCUS_DISTANCE_LOWER: Int32 = OFFSET + 20
-    public static let TAG_F_NUMBER: Int32 = OFFSET + 21
-    public static let TAG_EXPOSURE_TIME: Int32 = OFFSET + 22
-    public static let TAG_MEASURED_EV_2: Int32 = OFFSET + 23
-    public static let TAG_BULB_DURATION: Int32 = OFFSET + 24
-    public static let TAG_CAMERA_TYPE: Int32 = OFFSET + 26
-    public static let TAG_AUTO_ROTATE: Int32 = OFFSET + 27
-    public static let TAG_ND_FILTER: Int32 = OFFSET + 28
-    public static let TAG_SELF_TIMER_2: Int32 = OFFSET + 29
-    public static let TAG_FLASH_OUTPUT: Int32 = OFFSET + 33
-}
-
-public class Panorama{
-    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
-
-    public static let OFFSET: Int32 = 0xC500
-
-    public static let TAG_PANORAMA_FRAME_NUMBER: Int32 = OFFSET + 2
-    public static let TAG_PANORAMA_DIRECTION: Int32 = OFFSET + 5
-}
-
-public class AFInfo {
-    // These 'sub'-tag values have been created for consistency -- they don't exist within the exif segment
-
-    public static let OFFSET: Int32 = 0xD200
-
-    public static let TAG_NUM_AF_POINTS: Int32 = OFFSET
-    public static let TAG_VALID_AF_POINTS: Int32 = OFFSET + 1
-    public static let TAG_IMAGE_WIDTH: Int32 = OFFSET + 2
-    public static let TAG_IMAGE_HEIGHT: Int32 = OFFSET + 3
-    public static let TAG_AF_IMAGE_WIDTH: Int32 = OFFSET + 4
-    public static let TAG_AF_IMAGE_HEIGHT: Int32 = OFFSET + 5
-    public static let TAG_AF_AREA_WIDTH: Int32 = OFFSET + 6
-    public static let TAG_AF_AREA_HEIGHT: Int32 = OFFSET + 7
-    public static let TAG_AF_AREA_X_POSITIONS: Int32 = OFFSET + 8
-    public static let TAG_AF_AREA_Y_POSITIONS: Int32 = OFFSET + 9
-    public static let TAG_AF_POINTS_IN_FOCUS: Int32 = OFFSET + 10
-    public static let TAG_PRIMARY_AF_POINT_1: Int32 = OFFSET + 11
-    public static let TAG_PRIMARY_AF_POINT_2: Int32 = OFFSET + 12 // not sure why there are two of these
 }
