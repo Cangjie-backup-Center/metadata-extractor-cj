@@ -536,12 +536,12 @@ public abstract class ExifDescriptorBase<Directory> <: TagDescriptor<Directory>{
 
     public func getWhiteBalanceDescription(): ?String {
         if(let Some(value) <- _directory.getInteger(ExifDirectoryConstant.TAG_WHITE_BALANCE)){
-            return getWhiteBalanceDescription(value)
+            return getWhiteBalanceDescriptions(value)
         }
         return None
     }
 
-    private func getWhiteBalanceDescription(value: Int32): String {
+    protected static func getWhiteBalanceDescriptions(value: Int32): String {
         match (value) {
             case 0 => return "Unknown"
             case 1 => return "Daylight"
