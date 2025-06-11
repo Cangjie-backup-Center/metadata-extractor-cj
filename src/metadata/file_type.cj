@@ -34,6 +34,8 @@ public class FileType {
 
     public static let WebP = FileType("WebP",13, "WebP", "WebP", "image/webp", ["webp"])
 
+    public static let Pcx = FileType("Pcx",14, "PCX", "PiCture eXchange", "image/x-pcx", ["pcx"])
+
     private let _name: String
 
     private let _longName: String
