@@ -640,7 +640,16 @@ public abstract class Directory{
                     }
                     string.append(UInt8(Int64(obj[i]) & 0xFF))
                 }
-        } else {
+        } else if (let Some(obj) <- (o as Array<StringValue>)) {
+                for (i in 0..obj.size) {
+                    if (i != 0) {
+                        string.append(r' ')
+                    }
+                    string.append(obj[i].toString())
+                }
+        } 
+        
+        else {
             // println("Unexpected array component type: ")
         }
 

@@ -41,13 +41,13 @@ public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
     }
 
     public func extract(reader: RandomAccessReader, metadata: Metadata): Unit {
-        extract(reader, metadata, Option<Directory>.None.getOrThrow())
+        extract(reader, metadata, None)
     }
 
-    public func extract(reader: RandomAccessReader, metadata: Metadata, parentDirectory: Directory): Unit {
+    public func extract(reader: RandomAccessReader, metadata: Metadata, parentDirectory: ?Directory): Unit {
         let directory = IccDirectory()
-        if (Some(parentDirectory).isSome()) {
-            directory.setParent(parentDirectory)
+        if (let Some(v) <- parentDirectory) {
+            directory.setParent(v)
         }
         try {
             let profileByteCount = reader.getInt32(IccDirectory.TAG_PROFILE_BYTE_COUNT)
