@@ -3,7 +3,7 @@
  */
 package metadata_extractor4cj.metadata.exif
 
-public class ExifTiffHandler <: DirectoryTiffHandler {
+public open class ExifTiffHandler <: DirectoryTiffHandler {
     private let _exifStartOffset: Int32
 
     public init(metadata: Metadata, parentDirectory: ?Directory, exifStartOffset: Int32) {
@@ -104,7 +104,7 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
         return None
     }
 
-    public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
+    public open func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
         //println("customProcessTag: ${tagId}")
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")

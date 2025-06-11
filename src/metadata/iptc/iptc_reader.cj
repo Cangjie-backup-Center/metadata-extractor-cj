@@ -51,20 +51,29 @@ public class IptcReader <: JpegSegmentMetadataReader {
         }
         var offset: Int32 = 0
         while (Int64(offset) < length) {
-            let startByte = reader.getUInt8()
-            offset++
+            var startByte:Int16 = 0
+            try {
+                startByte = reader.getUInt8()
+                offset++
+            } catch (e:Exception) {
+                directory.addError("Unable to read starting byte of IPTC tag");
+                return;
+            }
+            
             if (Int64(startByte) != Int64(IptcMarkerByte)) {
                 if (Int64(offset) != length) {
                     directory.addError("Invalid IPTC tag marker at offset ${((offset - 1).toString())}. Expected \'0x" + (Int32(IptcMarkerByte)).format("x") + "\' but got \'0x" + (Int32(startByte)).format("x") + "\'.")
                 }
                 return
             }
+
             if (Int64(offset) + 4 > length) {
                 directory.addError("Too few bytes remain for a valid IPTC tag")
                 return
             }
-            let directoryType: Int32
-            let tagType: Int32
+
+            var directoryType: Int32 = 0
+            var tagType: Int32 = 0
             var tagByteCount: Int32 = 0
             try {
                 directoryType = Int32(reader.getUInt8())
@@ -79,16 +88,19 @@ public class IptcReader <: JpegSegmentMetadataReader {
                 directory.addError("IPTC data segment ended mid-way through tag descriptor")
                 return
             }
+
             if (Int64(offset) + Int64(tagByteCount) > length) {
                 directory.addError("Data for tag extends beyond end of IPTC segment")
                 return
             }
+
             try {
                 processTag(reader, directory, directoryType, tagType, tagByteCount)
             } catch (e: Exception) {
                 directory.addError("Error processing IPTC tag")
                 return
             }
+            
             offset += tagByteCount
         }
     }
@@ -120,28 +132,25 @@ public class IptcReader <: JpegSegmentMetadataReader {
                 reader.skip(Int64(tagByteCount) - 1)
                 return
             case _ => 
-                println("Unknown IPTC tag ${tagIdentifier.format("x")}")
+                var charset: Charset = Charsets.UTF8
+                if(let Some(v) <- directory.getString(IptcDirectory.TAG_CODED_CHARACTER_SET)){
+                    charset = Charsets.forName(v).getOrThrow()
+                }
+                let string: StringValue = reader.getStringValue(tagByteCount, charset)
+                if (directory.containsTag(tagIdentifier)) {
+                    let oldStrings = directory.getStringValueArray(tagIdentifier)
+                    var newStrings: Array<StringValue>
+                    if (let Some(w) <- oldStrings) {
+                        newStrings = w.concat(w)
+                    } else {
+                        newStrings = [StringValue([],Charsets.UTF8)]
+                    }
+                    newStrings[newStrings.size - 1] = string
+                    directory.setStringValueArray(tagIdentifier, newStrings)
+                } else {
+                    directory.setStringValue(tagIdentifier, string)
+                } 
         }
-        let charSetName = directory.getString(IptcDirectory.TAG_CODED_CHARACTER_SET).getOrThrow()
-        var charset: Charset = Charsets.UTF8
-        if(let Some(v) <- Charsets.forName(charSetName)){
-            charset = v
-        }
-      
-        let string: StringValue = reader.getStringValue(tagByteCount, charset)
         
-        if (directory.containsTag(tagIdentifier)) {
-            let oldStrings = directory.getStringValueArray(tagIdentifier).getOrThrow()
-            let newStrings: ArrayList<StringValue>
-            if (oldStrings.isEmpty()) {
-                newStrings = ArrayList<StringValue>(1)
-            } else {
-                newStrings = ArrayList<StringValue>(oldStrings)
-            }
-            newStrings[Int64(newStrings.size) - 1] = string
-            directory.setStringValueArray(tagIdentifier, newStrings.toArray())
-        } else {
-            directory.setStringValue(tagIdentifier, string)
-        }
     }
 }
