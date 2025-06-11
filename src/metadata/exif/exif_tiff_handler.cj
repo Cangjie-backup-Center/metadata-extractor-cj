@@ -36,33 +36,33 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
                             return true
                         }
                 } else if (v.getClassName() == "OlympusMakernoteDirectory") {
-                        // match (tagId) {
-                        //     case 40217 => 
-                        //         pushDirectory(OlympusEquipmentMakernoteDirectory()) 
-                        //         return true
-                        //     case 40219 => 
-                        //         pushDirectory(OlympusCameraSettingsMakernoteDirectory())
-                        //         return true
-                        //     case 40221 => 
-                        //         pushDirectory(OlympusRawDevelopmentMakernoteDirectory())
-                        //         return true
-                        //     case 40223 => 
-                        //         pushDirectory(OlympusRawDevelopment2MakernoteDirectory())
-                        //         return true
-                        //     case 40225 => 
-                        //         pushDirectory(OlympusImageProcessingMakernoteDirectory())
-                        //         return true
-                        //     case 40227 => 
-                        //         pushDirectory(OlympusFocusInfoMakernoteDirectory())
-                        //         return true
-                        //     case 40229 => 
-                        //         pushDirectory(OlympusRawInfoMakernoteDirectory())
-                        //         return true
-                        //     case 40231 => 
-                        //         pushDirectory(OlympusMakernoteDirectory())
-                        //         return true
-                        //     case _ => ()
-                        // }
+                        match (tagId) {
+                            case 0x2010 => 
+                                pushDirectory(OlympusEquipmentMakernoteDirectory()) 
+                                return true
+                            case 0x2020 => 
+                                pushDirectory(OlympusCameraSettingsMakernoteDirectory())
+                                return true
+                            case 0x2030 => 
+                                pushDirectory(OlympusRawDevelopmentMakernoteDirectory())
+                                return true
+                            case 0x2031 => 
+                                pushDirectory(OlympusRawDevelopment2MakernoteDirectory())
+                                return true
+                            case 0x2040 => 
+                                pushDirectory(OlympusImageProcessingMakernoteDirectory())
+                                return true
+                            case 0x2050 => 
+                                pushDirectory(OlympusFocusInfoMakernoteDirectory())
+                                return true
+                            case 0x3000 => 
+                                pushDirectory(OlympusRawInfoMakernoteDirectory())
+                                return true
+                            case 0x4000 => 
+                                pushDirectory(OlympusMakernoteDirectory())
+                                return true
+                            case _ => ()
+                        }
                 }
             }else{
                 if (tagId == ExifIFD0Directory.TAG_EXIF_SUB_IFD_OFFSET) {
@@ -105,6 +105,7 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
+        //println("customProcessTag: ${tagId}")
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")
         }
@@ -149,38 +150,38 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
                 }else{
                     if (v.getClassName() == "OlympusMakernoteDirectory") {
                         match (tagId) {
-                            // case 0x2010 => 
-                            //     pushDirectory(OlympusEquipmentMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x2020 => 
-                            //     pushDirectory(OlympusCameraSettingsMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x2030 => 
-                            //     pushDirectory(OlympusRawDevelopmentMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x2031 => 
-                            //     pushDirectory(OlympusRawDevelopment2MakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x2040 => 
-                            //     pushDirectory(OlympusImageProcessingMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x2050 => 
-                            //     pushDirectory(OlympusFocusInfoMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x3000 => 
-                            //     pushDirectory(OlympusRawInfoMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
-                            // case 0x4000 =>  
-                            //     pushDirectory(OlympusMakernoteDirectory())
-                            //     TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
-                            //     return true
+                            case 0x2010 => 
+                                pushDirectory(OlympusEquipmentMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x2020 => 
+                                pushDirectory(OlympusCameraSettingsMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x2030 => 
+                                pushDirectory(OlympusRawDevelopmentMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x2031 => 
+                                pushDirectory(OlympusRawDevelopment2MakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x2040 => 
+                                pushDirectory(OlympusImageProcessingMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x2050 => 
+                                pushDirectory(OlympusFocusInfoMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x3000 => 
+                                pushDirectory(OlympusRawInfoMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
+                            case 0x4000 =>  
+                                pushDirectory(OlympusMakernoteDirectory())
+                                TiffReader.processIfd(this, reader, processedIfdOffsets, tagOffset, tiffHeaderOffset)
+                                return true
                             case _ => ()
                         }
                     }
@@ -230,24 +231,24 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
                     //     _metadata.addDirectory(directory)
                     //     return true
                     // }
-                    // if (v.getClassName() == "NikonType2MakernoteDirectory") {
-                    //     if (tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL || tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL_2) {
-                    //         if (byteCount == 58) {
-                    //             let bytes = reader.getBytes(tagOffset, byteCount)
-                    //             let directory = NikonPictureControl1Directory.read(bytes)
-                    //             directory.setParent(v)
-                    //             _metadata.addDirectory(directory)
-                    //             return true
-                    //         } 
-                    //         if (byteCount == 68) {
-                    //             let bytes = reader.getBytes(tagOffset, byteCount)
-                    //             let directory = NikonPictureControl2Directory.read(bytes)
-                    //             directory.setParent(v)
-                    //             _metadata.addDirectory(directory)
-                    //             return true
-                    //         }
-                    //     }
-                    // }
+                    if (v.getClassName() == "NikonType2MakernoteDirectory") {
+                        if (tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL || tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL_2) {
+                            if (byteCount == 58) {
+                                let bytes = reader.getBytes(tagOffset, byteCount)
+                                let directory = NikonPictureControl1Directory.read(bytes)
+                                directory.setParent(v)
+                                _metadata.addDirectory(directory)
+                                return true
+                            } 
+                            if (byteCount == 68) {
+                                let bytes = reader.getBytes(tagOffset, byteCount)
+                                let directory = NikonPictureControl2Directory.read(bytes)
+                                directory.setParent(v)
+                                _metadata.addDirectory(directory)
+                                return true
+                            }
+                        }
+                    }
                 }
             }else{
                 // XmpReader().extract(reader.getNullTerminatedBytes(tagOffset, byteCount), _metadata, v)
@@ -298,15 +299,17 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     private func processMakernote(makernoteOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader): ?Bool {
-        println("processMakernote in")
+        // println("processMakernote in")
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")
         }
         let ifd0Directory = this._metadata.getFirstDirectoryOfType("ExifIFD0Directory")
         var cameraMake: ?String = None
+        // println("before cameraMake : ${cameraMake}")
         if (let Some(v) <- ifd0Directory ) {   
             cameraMake =  v.getString(ExifIFD0Directory.TAG_MAKE)
         }
+        // println("after cameraMake : ${cameraMake}")
         let firstTwoChars = getReaderString(reader, makernoteOffset, 2)
         let firstThreeChars = getReaderString(reader, makernoteOffset, 3)
         let firstFourChars = getReaderString(reader, makernoteOffset, 4)
@@ -319,23 +322,23 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
         let firstTwelveChars = getReaderString(reader, makernoteOffset, 12)
         let byteOrderBefore = reader.isMotorolaByteOrder()
 
-        if (!("OLYMP\u{0000}" == firstSixChars) || !("EPSON" ==  firstFiveChars) || !("AGFA" ==  firstFourChars)) {
+        if ("OLYMP\u{0000}" == firstSixChars || "EPSON" ==  firstFiveChars || "AGFA" ==  firstFourChars) {
             // Olympus Makernote
             // Epson and Agfa use Olympus makernote standard: http://www.ozhiker.com/electronics/pjmt/jpeg_info/
-            // pushDirectory(OlympusMakernoteDirectory())
-            // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
+            pushDirectory(OlympusMakernoteDirectory())
+            TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
         } else {
             if ("OLYMPUS\u{0000}II" == firstTenChars) {
             // Olympus Makernote (alternate)
             // Note that data is relative to the beginning of the makernote
             // http://exiv2.org/makernote.html
-            // pushDirectory(OlympusMakernoteDirectory())
-            // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, makernoteOffset)
+            pushDirectory(OlympusMakernoteDirectory())
+            TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, makernoteOffset)
             } else if (let Some(v) <- cameraMake && v.toAsciiUpper().startsWith("MINOLTA")) {
                 // Cases seen with the model starting with MINOLTA in capitals seem to have a valid Olympus makernote
                 // area that commences immediately.
-                // pushDirectory(OlympusMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
+                pushDirectory(OlympusMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
             } else if (let Some(v) <- cameraMake && v.trimAscii().toAsciiUpper().startsWith("NIKON")) {
                 if ("Nikon" == firstFiveChars) {
                     /* There are two scenarios here:
@@ -352,34 +355,34 @@ public class ExifTiffHandler <: DirectoryTiffHandler {
                             TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
                         case 2 =>
                             println("NikonType2MakernoteDirectory")
-                            // pushDirectory(NikonType2MakernoteDirectory())
-                            // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 18, makernoteOffset + 10)
+                            pushDirectory(NikonType2MakernoteDirectory())
+                            TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 18, makernoteOffset + 10)
                         case _ =>
                             if(let Some(v) <- _currentDirectory){
                                 v.addError("Unsupported Nikon makernote data ignored.")
                             } 
                     }
                 } else {
-                    // The IFD begins with the first Makernote byte (no ASCII name).  This occurs with CoolPix 775, E990 and D1 models.
-                    // pushDirectory(NikonType2MakernoteDirectory())
-                    // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
+                    //The IFD begins with the first Makernote byte (no ASCII name).  This occurs with CoolPix 775, E990 and D1 models.
+                    pushDirectory(NikonType2MakernoteDirectory())
+                    TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
                 }
             } else if ("SONY CAM" == firstEightChars || "SONY DSC" == firstEightChars) {
-                // pushDirectory(SonyType1MakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, tiffHeaderOffset)
+                pushDirectory(SonyType1MakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, tiffHeaderOffset)
             // Do this check LAST after most other Sony checks
             } else if (let Some(v) <- cameraMake && 
                         v.startsWith("SONY") &&
                         reader.getBytes(makernoteOffset, 2) != [0x01, 0x00]) {
                 // The IFD begins with the first Makernote byte (no ASCII name). Used in SR2 and ARW images
-                // pushDirectory(SonyType1MakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
+                pushDirectory(SonyType1MakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
             } else if ("SEMC MS\u{0000}\u{0000}\u{0000}\u{0000}\u{0000}" == firstTwelveChars) {
                 // force MM for this directory
                 reader.setMotorolaByteOrder(true)
                 // skip 12 byte header + 2 for "MM" + 6
-                // pushDirectory(SonyType6MakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 20, tiffHeaderOffset)
+                pushDirectory(SonyType6MakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 20, tiffHeaderOffset)
             } else if ("SIGMA\u{0000}\u{0000}\u{0000}" == firstEightChars || "FOVEON\u{0000}\u{0000}" == firstEightChars) {
                 // pushDirectory(SigmaMakernoteDirectory())
                 // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 10, tiffHeaderOffset)
