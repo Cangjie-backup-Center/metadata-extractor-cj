@@ -11,6 +11,8 @@ import metadata_extractor4cj.metadata.bmp.*
 import metadata_extractor4cj.metadata.gif.*
 import metadata_extractor4cj.metadata.mp4.*
 import metadata_extractor4cj.metadata.avi.*
+import metadata_extractor4cj.metadata.pcx.*
+import metadata_extractor4cj.metadata.webp.*
 import std.fs.*
 import std.io.*
 import std.collection.*
@@ -65,6 +67,8 @@ public class ImageMetadataReader {
             case "GIF" => return GifMetadataReader.readMetadata(byteBuffer)
             case "MP4" => return Mp4MetadataReader.readMetadata(byteBuffer)
             case "AVI" => return AviMetadataReader.readMetadata(byteBuffer)
+            case "PCX" => return PcxMetadataReader.readMetadata(byteBuffer)
+            case "WebP" => return WebpMetadataReader.readMetadata(byteBuffer)
             case _ => return Metadata()
         }
     }

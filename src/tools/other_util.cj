@@ -149,6 +149,22 @@ public class OtherUtil{
         return "${time}"
     }
 
+    public static func formatFloat64Accuracy(scc: String,digits: Int64): String {
+        if(let Some(v) <- scc.indexOf(".")){
+            let str = scc[0..v]
+            if (str.size >= 2) {
+                return scc
+            } else {
+                return "0${str}"
+            }
+        }
+        var src= ""
+        for (i in 0..digits) {
+            src += "0"
+        }
+        return "${scc}.${src}"
+    }
+
     public static func decimalFormatInt32(scc: Int32,digits: Int64): String {
         var value = "${scc}"
         if (value.size >= digits) {
