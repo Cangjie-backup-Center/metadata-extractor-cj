@@ -26,6 +26,7 @@ public class FileTypeDetector {
         _root.addPath(FileType.Bmp, "PT".toArray())
         _root.addPath(FileType.Gif, "GIF87a".toArray())
         _root.addPath(FileType.Gif, "GIF89a".toArray())
+        _root.addPath(FileType.Ico, [0x00, 0x00, 0x01, 0x00])
         _root.addPath(FileType.Pcx, [0x0A, 0x00, 0x01])
         _root.addPath(FileType.Pcx, [0x0A, 0x02, 0x01])
         _root.addPath(FileType.Pcx, [0x0A, 0x03, 0x01])

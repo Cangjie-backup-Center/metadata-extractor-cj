@@ -33,7 +33,9 @@ public class ByteTrie<T> {
                 break
             }
             node = child.getOrThrow()
-            value = node._value
+            if (node._value.isSome()) {
+                value = node._value
+            }
         }
         return value.getOrThrow()
     }

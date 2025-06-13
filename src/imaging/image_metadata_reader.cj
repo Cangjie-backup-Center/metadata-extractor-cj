@@ -13,6 +13,7 @@ import metadata_extractor4cj.metadata.mp4.*
 import metadata_extractor4cj.metadata.avi.*
 import metadata_extractor4cj.metadata.pcx.*
 import metadata_extractor4cj.metadata.webp.*
+import metadata_extractor4cj.metadata.ico.*
 import std.fs.*
 import std.io.*
 import std.collection.*
@@ -69,6 +70,7 @@ public class ImageMetadataReader {
             case "AVI" => return AviMetadataReader.readMetadata(byteBuffer)
             case "PCX" => return PcxMetadataReader.readMetadata(byteBuffer)
             case "WebP" => return WebpMetadataReader.readMetadata(byteBuffer)
+            case "ICO" => return IcoMetadataReader.readMetadata(byteBuffer)
             case _ => return Metadata()
         }
     }
