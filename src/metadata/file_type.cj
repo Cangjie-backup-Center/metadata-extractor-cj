@@ -36,6 +36,8 @@ public class FileType {
 
     public static let Pcx = FileType("Pcx",14, "PCX", "PiCture eXchange", "image/x-pcx", ["pcx"])
 
+    public static let Ico = FileType("Ico",15, "ICO", "Windows Icon", "image/x-icon", ["ico"])
+
     private let _name: String
 
     private let _longName: String
