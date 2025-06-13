@@ -1,7 +1,8 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.exif
+package metadata_extractor4cj.imaging
+import std.unicode.UnicodeStringExtension
 
 public open class ExifTiffHandler <: DirectoryTiffHandler {
     private let _exifStartOffset: Int32
@@ -18,7 +19,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
         let panasonicRawTiffMarker:Int32 = 0x0055
         match (marker) {
             case 0x002A | 0x4F52 | 0x5352 => pushDirectory(ExifIFD0Directory())
-            // case 0x0055 => pushDirectory(PanasonicRawIFD0Directory())
+            case 0x0055 => pushDirectory(PanasonicRawIFD0Directory())
             case _ => throw  TiffProcessingException("Unexpected TIFF marker: ${marker}")
         }
     }
@@ -70,7 +71,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     return true
                 }
                 if (tagId == ExifIFD0Directory.TAG_GPS_INFO_OFFSET) {
-                    // pushDirectory(GpsDirectory())
+                    pushDirectory(GpsDirectory())
                     return true
                 }
             }
@@ -105,11 +106,12 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     public open func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
-        //println("customProcessTag: ${tagId}")
+        // println("customProcessTag: ${tagId}")
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")
         }
         if(let Some(v) <- _currentDirectory){
+            // println("customProcessTag: ${v.getClassName()}")
             if (tagId == 0) {
                 if (v.containsTag(tagId)) {
                     return false
@@ -133,7 +135,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 return true
             }else if (tagId == ExifSubIFDDirectory.TAG_PHOTOSHOP_SETTINGS && v.getClassName() == "ExifIFD0Directory") {
                 let photoshopBytes = reader.getBytes(tagOffset, byteCount)
-                // PhotoshopReader().extract(SequentialByteArrayReader(photoshopBytes), Int64(photoshopBytes.size), _metadata, v)
+                PhotoshopReader().extract(SequentialByteArrayReader(photoshopBytes), Int64(photoshopBytes.size), _metadata, v)
                 return true
             }
             if (tagId != ExifSubIFDDirectory.TAG_APPLICATION_NOTES || (v.getClassName() != "ExifIFD0Directory" && v.getClassName() != "ExifSubIFDDirectory")) {
@@ -187,43 +189,44 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     }
                     if (v.getClassName() == "PanasonicRawIFD0Directory") {
                         match (tagId) {
-                            // case 0x0013 => 
-                            //     var dirWbInfo = PanasonicRawWbInfoDirectory()
-                            //     dirWbInfo.setParent(v)
-                            //     _metadata.addDirectory(dirWbInfo)
-                            //     processBinary(dirWbInfo, tagOffset, reader, byteCount, false, 2)
-                            //     return true
-                            // case 0x0027 => 
-                            //     var dirWbInfo2 = PanasonicRawWbInfo2Directory()
-                            //     dirWbInfo2.setParent(v)
-                            //     _metadata.addDirectory(dirWbInfo2)
-                            //     processBinary(dirWbInfo2, tagOffset, reader, byteCount, false, 3)
-                            //     return true
-                            // case 0x0119 => 
-                            //     var dirDistort = PanasonicRawDistortionDirectory()
-                            //     dirDistort.setParent(v)
-                            //     _metadata.addDirectory(dirDistort)
-                            //     processBinary(dirDistort, tagOffset, reader, byteCount, true, 1)
-                            //     return true
+                            case 0x0013 => 
+                                var dirWbInfo = PanasonicRawWbInfoDirectory()
+                                dirWbInfo.setParent(v)
+                                _metadata.addDirectory(dirWbInfo)
+                                processBinary(dirWbInfo, tagOffset, reader, byteCount, false, 2)
+                                return true
+                            case 0x0027 => 
+                                var dirWbInfo2 = PanasonicRawWbInfo2Directory()
+                                dirWbInfo2.setParent(v)
+                                _metadata.addDirectory(dirWbInfo2)
+                                processBinary(dirWbInfo2, tagOffset, reader, byteCount, false, 3)
+                                return true
+                            case 0x0119 => 
+                                var dirDistort = PanasonicRawDistortionDirectory()
+                                dirDistort.setParent(v)
+                                _metadata.addDirectory(dirDistort)
+                                processBinary(dirDistort, tagOffset, reader, byteCount, true, 1)
+                                return true
                             case _ => ()
                         }
                     }
-                    // if (tagId == PanasonicRawIFD0Directory.TagJpgFromRaw && v.getClassName() == "PanasonicRawIFD0Directory") {
-                    //     let jpegrawbytes = reader.getBytes(tagOffset, byteCount)
-                    //     let jpegmem = ByteArrayInputStream(jpegrawbytes)
-                    //     try {
-                    //         let jpegDirectory = JpegMetadataReader.readMetadata(jpegmem)
-                    //         for (directory in jpegDirectory.getDirectories()) {
-                    //             directory.setParent(v)
-                    //             _metadata.addDirectory(directory)
-                    //         }
-                    //         return true
-                    //     } catch (e: JpegProcessingException) {
-                    //         v.addError("Error processing JpgFromRaw: " + e.message)
-                    //     } catch (e: IOException) {
-                    //         v.addError("Error reading JpgFromRaw: " + e.message)
-                    //     }
-                    // }
+                    if (tagId == PanasonicRawIFD0Directory.TagJpgFromRaw && v.getClassName() == "PanasonicRawIFD0Directory") {
+                        let jpegrawbytes = reader.getBytes(tagOffset, byteCount)
+                        let jpegmem = ByteBuffer()
+                        jpegmem.write(jpegrawbytes)
+                        try {
+                            let jpegDirectory = JpegMetadataReader.readMetadata(jpegmem)
+                            for (directory in jpegDirectory.getDirectories()) {
+                                directory.setParent(v)
+                                _metadata.addDirectory(directory)
+                            }
+                            return true
+                        } catch (e: JpegProcessingException) {
+                            v.addError("Error processing JpgFromRaw: " + e.message)
+                        } catch (e: IOException) {
+                            v.addError("Error reading JpgFromRaw: " + e.message)
+                        }
+                    }
                     // if (tagId == SonyType1MakernoteDirectory.TAG_9050B && v.getClassName() == "SonyType1MakernoteDirectory") {
                     //     let bytes = reader.getBytes(tagOffset, byteCount)
                     //     let directory = SonyTag9050bDirectory.read(bytes)
@@ -321,7 +324,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
         let firstTenChars = getReaderString(reader, makernoteOffset, 10)
         let firstTwelveChars = getReaderString(reader, makernoteOffset, 12)
         let byteOrderBefore = reader.isMotorolaByteOrder()
-
+        
         if ("OLYMP\u{0000}" == firstSixChars || "EPSON" ==  firstFiveChars || "AGFA" ==  firstFourChars) {
             // Olympus Makernote
             // Epson and Agfa use Olympus makernote standard: http://www.ozhiker.com/electronics/pjmt/jpeg_info/
@@ -402,18 +405,25 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     pushDirectory(CasioType1MakernoteDirectory())
                     TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
                 }
-            } else if (let Some(v) <- cameraMake) {
-                if("FUJIFILM" == firstEightChars || "Fujifilm" == v){
-                    // Note that this also applies to certain Leica cameras, such as the Digilux-4.3
-                    reader.setMotorolaByteOrder(false)
-                    // the 4 bytes after "FUJIFILM" in the makernote point to the start of the makernote
-                    // IFD, though the offset is relative to the start of the makernote, not the TIFF
-                    // header (like everywhere else)
-                    var ifdStart:Int32 = makernoteOffset + reader.getInt32(makernoteOffset + 8)
-                    pushDirectory(FujifilmMakernoteDirectory())
-                    TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
-                }
-            }  else if ("KYOCERA" == firstSevenChars) {
+            } else if("FUJIFILM" == firstEightChars){
+                // Note that this also applies to certain Leica cameras, such as the Digilux-4.3
+                reader.setMotorolaByteOrder(false)
+                // the 4 bytes after "FUJIFILM" in the makernote point to the start of the makernote
+                // IFD, though the offset is relative to the start of the makernote, not the TIFF
+                // header (like everywhere else)
+                var ifdStart:Int32 = makernoteOffset + reader.getInt32(makernoteOffset + 8)
+                pushDirectory(FujifilmMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
+            } else if(let Some(v) <- cameraMake && "Fujifilm" == v){
+               // Note that this also applies to certain Leica cameras, such as the Digilux-4.3
+                reader.setMotorolaByteOrder(false)
+                // the 4 bytes after "FUJIFILM" in the makernote point to the start of the makernote
+                // IFD, though the offset is relative to the start of the makernote, not the TIFF
+                // header (like everywhere else)
+                var ifdStart:Int32 = makernoteOffset + reader.getInt32(makernoteOffset + 8)
+                pushDirectory(FujifilmMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
+            } else if ("KYOCERA" == firstSevenChars) {
                 // http://www.ozhiker.com/electronics/pjmt/jpeg_info/kyocera_mn.html
                 // pushDirectory(KyoceraMakernoteDirectory())
                 // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 22, tiffHeaderOffset)
@@ -448,8 +458,8 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 // NON-Standard TIFF IFD Data using Panasonic Tags. There is no Next-IFD pointer after the IFD
                 // Offsets are relative to the start of the TIFF header at the beginning of the EXIF segment
                 // more information here: http://www.ozhiker.com/electronics/pjmt/jpeg_info/panasonic_mn.html
-                // pushDirectory(PanasonicMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, tiffHeaderOffset)
+                pushDirectory(PanasonicMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, tiffHeaderOffset)
             } else if ("AOC\u{0000}" == firstFourChars) {
                 // NON-Standard TIFF IFD Data using Casio Type 2 Tags
                 // IFD has no Next-IFD pointer at end of IFD, and

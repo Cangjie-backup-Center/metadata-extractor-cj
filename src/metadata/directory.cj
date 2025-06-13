@@ -287,6 +287,20 @@ public abstract class Directory{
             }
             return arr
         }
+        if(let Some(str) <- (obj as Array<Int16>)){
+            var arr:Array<Int32> = Array<Int32>(str.size,repeat:0)
+            for(i in 0..(str.size)){
+                arr[i] = Int32(str[i])
+            }
+            return arr
+        }
+        if(let Some(str) <- (obj as String)){
+            var arr:Array<Int32> = Array<Int32>(str.size,repeat:0)
+            for(i in 0..(str.size)){
+                arr[i] = Int32(str[i])
+            }
+            return arr
+        }
         return None
     }
 

@@ -362,8 +362,8 @@ public class PanasonicMakernoteDirectory <: Directory {
             var faces = Array<Face>(Int64(faceCount),repeat:unsafe{zeroValue<Face>()})
             for (i in 0..faceCount) {
                 let offset = 4 + i * 44
-                let name = reader.getString(offset, 20, Charsets.UTF8).trimAscii()
-                let age = reader.getString(offset + 28, 20, Charsets.UTF8).trimAscii()
+                let name = reader.getString(offset, 20, Charsets.UTF8).trimEnd(r'\u{0}')
+                let age = reader.getString(offset + 28, 20, Charsets.UTF8).trimEnd(r'\u{0}')
                 faces[Int64(i)] = Face(reader.getUInt16(offset + 20), reader.getUInt16(offset + 22), reader.getUInt16(offset + 24), reader.getUInt16(offset + 26), name, Age.fromPanasonicString(age))
             }
             return faces
@@ -373,11 +373,11 @@ public class PanasonicMakernoteDirectory <: Directory {
     }
 
     public func getAge(tag: Int32): ?Age {
-        let ageString = getString(tag)
-        if (ageString.isNone()) {
-            return None
+        if(let Some(ageString) <- getString(tag)){
+            return Age.fromPanasonicString(ageString)
         }
-        return Age.fromPanasonicString(ageString.getOrThrow())
+            return None
+   
     }
 
 }
