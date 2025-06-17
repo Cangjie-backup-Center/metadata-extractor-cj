@@ -15,12 +15,15 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 5. 支持AVI元数据提取功能
 6. 支持MP3元数据提取功能
 7. 支持GIF元数据提取功能
+8. 支持ICO元数据提取
+9. 支持WEBP元数据提取
+10. 支持PCX元数据提取
+11. 支持PSD元数据提取
 
 约束：
 1. 全部类型不支持xmp元数据
 2. JPEG类型不支持exif和jiff元数据
 3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
-4. Mp4类型不支持uuidbox(缺少Exif和Photoshop解析器)
 
 性能： NA 
   
@@ -2290,7 +2293,2701 @@ public class NikonType1MakernoteDirectory <: Directory {
      */
     public override func getClassName():String
 }
+/*
+ * 类名 - KyoceraMakernoteDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class KyoceraMakernoteDescriptor <: TagDescriptor<KyoceraMakernoteDirectory> {
+    
+    /**
+     * KyoceraMakernoteDescriptor 构造器
+     * 参数 directory - KyoceraMakernoteDirectory 对象
+     */
+    public init(directory: KyoceraMakernoteDirectory)
 
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取专有缩略图数据描述
+     * 返回值 ?String - 获取专有缩略图数据描述
+     */
+    public func getProprietaryThumbnailDataDescription(): ?String
+
+}
+/*
+ * 类名 - KyoceraMakernoteDirectory
+ * 功能 - KyoceraMakernote格式目录
+ */
+public class KyoceraMakernoteDirectory <: Directory {
+    
+    /**
+     * KyoceraMakernoteDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - KyoceraMakernoteDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - NikonType2MakernoteDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteDirectory> {
+    
+    /**
+     * NikonType2MakernoteDescriptor 构造器
+     * 参数 directory - NikonType2MakernoteDirectory 对象
+     */
+    public init(directory: NikonType2MakernoteDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取程序移位描述
+     * 返回值 ?String - 获取程序移位描述
+     */
+    public func getProgramShiftDescription(): ?String
+
+    /**
+     * 获取曝光差异描述
+     * 返回值 ?String - 获取曝光差异描述
+     */
+    public func getExposureDifferenceDescription(): ?String
+
+    /**
+     * 获取镜头描述
+     * 返回值 ?String - 获取镜头描述
+     */
+    public func getLensDescription(): ?String
+
+    /**
+     * 获取色调调整描述
+     * 返回值 ?String - 获取色调调整描述
+     */
+    public func getHueAdjustmentDescription(): ?String
+
+    /**
+     * 获取颜色模式描述
+     * 返回值 ?String - 获取颜色模式描述
+     */
+    public func getColorModeDescription(): ?String
+
+    /**
+     * 获取自动闪光补偿描述
+     * 返回值 ?String - 获取自动闪光补偿描述
+     */
+    public func getAutoFlashCompensationDescription(): ?String
+
+    /**
+     * 获取闪光曝光补偿描述
+     * 返回值 ?String - 获取闪光曝光补偿描述
+     */
+    public func getFlashExposureCompensationDescription(): ?String
+
+    /**
+     * 获取闪光灯支架补偿描述
+     * 返回值 ?String - 获取闪光灯支架补偿描述
+     */
+    public func getFlashBracketCompensationDescription(): ?String
+
+    /**
+     * 获取曝光调整说明描述
+     * 返回值 ?String - 获取曝光调整说明描述
+     */
+    public func getExposureTuningDescription(): ?String
+
+    /**
+     * 获取镜头光圈描述
+     * 返回值 ?String - 获取镜头光圈描述
+     */
+    public func getLensStopsDescription(): ?String
+
+    /**
+     * 获取颜色空间描述
+     * 返回值 ?String - 获取颜色空间描述
+     */
+    public func getColorSpaceDescription(): ?String
+
+    /**
+     * 获取活动照明描述
+     * 返回值 ?String - 获取活动照明描述
+     */
+    public func getActiveDLightingDescription(): ?String
+
+    /**
+     * 获取VignetteControl描述
+     * 返回值 ?String - 获取VignetteControl描述
+     */
+    public func getVignetteControlDescription(): ?String
+
+    /**
+     * 获取Iso设置描述
+     * 返回值 ?String - 获取Iso设置描述
+     */
+    public func getIsoSettingDescription(): ?String
+
+    /**
+     * 获取数字变焦描述
+     * 返回值 ?String - 获取数字变焦描述
+     */
+    public func getDigitalZoomDescription(): ?String
+
+    /**
+     * 获取Flash使用描述
+     * 返回值 ?String - 获取Flash使用描述
+     */
+    public func getFlashUsedDescription(): ?String
+
+    /**
+     * 获取自动对焦位置描述
+     * 返回值 ?String - 获取自动对焦位置描述
+     */
+    public func getAutoFocusPositionDescription(): ?String
+
+    /**
+     * 获取固件版本描述
+     * 返回值 ?String - 获取固件版本描述
+     */
+    public func getFirmwareVersionDescription(): ?String
+
+    /**
+     * 获取镜头类型描述
+     * 返回值 ?String - 获取镜头类型描述
+     */
+    public func getLensTypeDescription(): ?String
+
+    /**
+     * 获取拍摄模式描述
+     * 返回值 ?String - 获取拍摄模式描述
+     */
+    public func getShootingModeDescription(): ?String
+
+    /**
+     * 获取NEF压缩描述
+     * 返回值 ?String - 获取NEF压缩描述
+     */
+    public func getNEFCompressionDescription(): ?String
+
+    /**
+     * 获得高噪声降低描述
+     * 返回值 ?String - 获得高噪声降低描述
+     */
+    public func getHighISONoiseReductionDescription(): ?String
+
+    /**
+     * 获取通电时间描述
+     * 返回值 ?String - 获取通电时间描述
+     */
+    public func getPowerUpTimeDescription(): ?String
+
+}
+/*
+ * 类名 - NikonType2MakernoteDirectory
+ * 功能 - NikonType2Makernote格式目录
+ */
+public class NikonType2MakernoteDirectory <: Directory {
+    
+    /**
+     * NikonType2MakernoteDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - NikonType2MakernoteDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+
+    /**
+     * 获取TagType对应的解密的Array<Int32>数据
+     * 参数 tagType - Int32类型
+     * 返回值 ?Array<Int32> - 获取TagType对应的Array<Int32>数据
+     */
+    public func getDecryptedIntArray(tagType: Int32): ?Array<Int32>
+}
+/*
+ * 类名 - SonyTag9050bDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class SonyTag9050bDescriptor <: TagDescriptor<SonyTag9050bDirectory> {
+    
+    /**
+     * SonyTag9050bDescriptor 构造器
+     * 参数 directory - SonyTag9050bDirectory 对象
+     */
+    public init(directory: SonyTag9050bDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Flash状态描述
+     * 返回值 ?String - 获取Flash状态描述
+     */
+    public func getFlashStatusDescription(): ?String
+
+    /**
+     * 获取索尼曝光时间描述
+     * 返回值 ?String - 获取索尼曝光时间描述
+     */
+    public func getSonyExposureTimeDescription(): ?String
+
+    /**
+     * 获取内部序列号描述
+     * 返回值 ?String - 获取内部序列号描述
+     */
+    public func getInternalSerialNumberDescription(): ?String
+
+}
+/*
+ * 类名 - SonyTag9050bDirectory
+ * 功能 - SonyTag9050b格式目录
+ */
+public class SonyTag9050bDirectory <: Directory {
+    
+    /**
+     * SonyTag9050bDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - SonyTag9050bDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+
+    /**
+     * 读取字节数组，构建SonyTag9050bDirectory对象
+     * 参数 bytes - Array<UInt8>数据
+     * 返回值 SonyTag9050bDirectory - SonyTag9050bDirectory对象
+     */
+    public static func read(bytes: Array<UInt8>): SonyTag9050bDirectory
+}
+/*
+ * 类名 - SonyType1MakernoteDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDirectory> {
+    
+    /**
+     * SonyType1MakernoteDescriptor 构造器
+     * 参数 directory - SonyType1MakernoteDirectory 对象
+     */
+    public init(directory: SonyType1MakernoteDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Flash状态描述
+     * 返回值 ?String - 获取Flash状态描述
+     */
+    public func getImageQualityDescription(): ?String
+
+    /**
+     * 获取索尼曝光时间描述
+     * 返回值 ?String - 获取索尼曝光时间描述
+     */
+    public func getFlashExposureCompensationDescription(): ?String
+
+    /**
+     * 获取遥控转换器描述
+     * 返回值 ?String - 获取遥控转换器描述
+     */
+    public func getTeleconverterDescription(): ?String
+
+    /**
+     * 获取白平衡描述
+     * 返回值 ?String - 获取白平衡描述
+     */
+    public func getWhiteBalanceDescription(): ?String
+
+    /**
+     * 获取色温描述
+     * 返回值 ?String - 获取色温描述
+     */
+    public func getColorTemperatureDescription(): ?String
+
+    /**
+     * 获取场景模式描述
+     * 返回值 ?String - 获取场景模式描述
+     */
+    public func getSceneModeDescription(): ?String
+
+    /**
+     * 获取区域匹配描述
+     * 返回值 ?String - 获取区域匹配描述
+     */
+    public func getZoneMatchingDescription(): ?String
+
+    /**
+     * 获取动态范围优化器描述
+     * 返回值 ?String - 获取动态范围优化器描述
+     */
+    public func getDynamicRangeOptimizerDescription(): ?String
+
+    /**
+     * 获取图像稳定描述
+     * 返回值 ?String - 获取图像稳定描述
+     */
+    public func getImageStabilizationDescription(): ?String
+
+    /**
+     * 获取颜色模式描述
+     * 返回值 ?String - 获取颜色模式描述
+     */
+    public func getColorModeDescription(): ?String
+
+    /**
+     * 获取宏描述
+     * 返回值 ?String - 获取宏描述
+     */
+    public func getMacroDescription(): ?String
+
+    /**
+     * 获取曝光模式描述
+     * 返回值 ?String - 获取曝光模式描述
+     */
+    public func getExposureModeDescription(): ?String
+
+    /**
+     * 获取Jpeg质量描述
+     * 返回值 ?String - 获取Jpeg质量描述
+     */
+    public func getJpegQualityDescription(): ?String
+
+    /**
+     * 获取Ant模糊描述
+     * 返回值 ?String - 获取Ant模糊描述
+     */
+    public func getAntiBlurDescription(): ?String
+
+    /**
+     * 获取长时间曝光降噪描述
+     * 返回值 ?String - 获取长时间曝光降噪描述
+     */
+    public func getLongExposureNoiseReductionDescription(): ?String
+
+    /**
+     * 获得高Iso降噪描述
+     * 返回值 ?String - 获得高Iso降噪描述
+     */
+    public func getHighIsoNoiseReductionDescription(): ?String
+
+    /**
+     * 获取图片效果描述
+     * 返回值 ?String - 获取图片效果描述
+     */
+    public func getPictureEffectDescription(): ?String
+
+    /**
+     * 获取柔肤效果描述
+     * 返回值 ?String - 获取柔肤效果描述
+     */
+    public func getSoftSkinEffectDescription(): ?String
+
+    /**
+     * 获取渐晕校正描述
+     * 返回值 ?String - 获取渐晕校正描述
+     */
+    public func getVignettingCorrectionDescription(): ?String
+
+    /**
+     * 获取横向色差描述
+     * 返回值 ?String - 获取横向色差描述
+     */
+    public func getLateralChromaticAberrationDescription(): ?String
+
+    /**
+     * 获取失真校正描述
+     * 返回值 ?String - 获取失真校正描述
+     */
+    public func getDistortionCorrectionDescription(): ?String
+
+    /**
+     * 获取自动肖像框架描述
+     * 返回值 ?String - 获取自动肖像框架描述
+     */
+    public func getAutoPortraitFramedDescription(): ?String
+
+    /**
+     * 获取聚焦模式描述
+     * 返回值 ?String - 获取聚焦模式描述
+     */
+    public func getFocusModeDescription(): ?String
+
+    /**
+     * 获取AF点选定描述
+     * 返回值 ?String - 获取AF点选定描述
+     */
+    public func getAFPointSelectedDescription(): ?String
+
+    /**
+     * 获取索尼型号ID描述
+     * 返回值 ?String - 获取索尼型号ID描述
+     */
+    public func getSonyModelIdDescription(): ?String
+
+    /**
+     * 获取AF模式描述
+     * 返回值 ?String - 获取AF模式描述
+     */
+    public func getAFModeDescription(): ?String
+
+    /**
+     * 获取AF照明器描述
+     * 返回值 ?String - 获取AF照明器描述
+     */
+    public func getAFIlluminatorDescription(): ?String
+
+    /**
+     * 获取Flash级别描述
+     * 返回值 ?String - 获取Flash级别描述
+     */
+    public func getFlashLevelDescription(): ?String
+
+    /**
+     * 获取发布模式描述
+     * 返回值 ?String - 获取发布模式描述
+     */
+    public func getReleaseModeDescription(): ?String
+
+    /**
+     * 获取序列号描述
+     * 返回值 ?String - 获取序列号描述
+     */
+    public func getSequenceNumberDescription(): ?String
+
+}
+/*
+ * 类名 - SonyType1MakernoteDirectory
+ * 功能 - SonyType1Makernote格式目录
+ */
+public class SonyType1MakernoteDirectory <: Directory {
+    
+    /**
+     * SonyType1MakernoteDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - SonyType1MakernoteDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - SonyType6MakernoteDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class SonyType6MakernoteDescriptor <: TagDescriptor<SonyType6MakernoteDirectory> {
+
+    /**
+     * SonyType6MakernoteDescriptor 构造器
+     * 参数 directory - SonyType6MakernoteDirectory 对象
+     */
+    public init(directory: SonyType6MakernoteDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Makernote标签中的缩略图版本描述
+     * 返回值 ?String - 获取Makernote标签中的缩略图版本描述
+     */
+    public func getMakernoteThumbVersionDescription(): ?String
+}
+/*
+ * 类名 - SonyType6MakernoteDirectory
+ * 功能 - SonyType6Makernote格式目录
+ */
+public class SonyType6MakernoteDirectory <: Directory {
+    
+    /**
+     * SonyType6MakernoteDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - SonyType6MakernoteDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - SonyEncodedDataDirectoryBase
+ * 功能 - SonyEncodedData索尼编码数据目录库
+ */
+public abstract open class SonyEncodedDataDirectoryBase <: Directory {
+
+}
+/*
+ * 类名 - PanasonicMakernoteDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDirectory> {
+
+    /**
+     * PanasonicMakernoteDescriptor 构造器
+     * 参数 directory - PanasonicMakernoteDirectory 对象
+     */
+    public init(directory: PanasonicMakernoteDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取质量模式描述
+     * 返回值 ?String - 获取质量模式描述
+     */
+    public func getQualityModeDescription(): ?String
+
+    /**
+     * 获取版本描述
+     * 返回值 ?String - 获取版本描述
+     */
+    public func getVersionDescription(): ?String
+
+    /**
+     * 获取白平衡描述
+     * 返回值 ?String - 获取白平衡描述
+     */
+    public func getWhiteBalanceDescription(): ?String
+
+    /**
+     * 获取聚焦模式描述
+     * 返回值 ?String - 获取聚焦模式描述
+     */
+    public func getFocusModeDescription(): ?String
+
+    /**
+     * 获取Af区域模式描述
+     * 返回值 ?String - 获取Af区域模式描述
+     */
+    public func getAfAreaModeDescription(): ?String
+
+    /**
+     * 获取图像稳定描述
+     * 返回值 ?String - 获取图像稳定描述
+     */
+    public func getImageStabilizationDescription(): ?String
+
+    /**
+     * 获取宏模式描述
+     * 返回值 ?String - 获取宏模式描述
+     */
+    public func getMacroModeDescription(): ?String
+
+    /**
+     * 获取录制模式描述
+     * 返回值 ?String - 获取录制模式描述
+     */
+    public func getRecordModeDescription(): ?String
+
+    /**
+     * 获取音频描述
+     * 返回值 ?String - 获取音频描述
+     */
+    public func getAudioDescription(): ?String
+
+    /**
+     * 获取未知数据转储描述
+     * 返回值 ?String - 获取未知数据转储描述
+     */
+    public func getUnknownDataDumpDescription(): ?String
+
+    /**
+     * 获取颜色效果描述
+     * 返回值 ?String - 获取颜色效果描述
+     */
+    public func getColorEffectDescription(): ?String
+
+    /**
+     * 获取正常运行时间描述
+     * 返回值 ?String - 获取正常运行时间描述
+     */
+    public func getUptimeDescription(): ?String
+
+    /**
+     * 获取突发模式描述
+     * 返回值 ?String - 获取突发模式描述
+     */
+    public func getBurstModeDescription(): ?String
+
+    /**
+     * 获取对比度模式描述
+     * 返回值 ?String - 获取对比度模式描述
+     */
+    public func getContrastModeDescription(): ?String
+
+    /**
+     * 获取降噪描述
+     * 返回值 ?String - 获取降噪描述
+     */
+    public func getNoiseReductionDescription(): ?String
+
+    /**
+     * 获取自拍定时器描述
+     * 返回值 ?String - 获取自拍定时器描述
+     */
+    public func getSelfTimerDescription(): ?String
+
+    /**
+     * 获取旋转描述
+     * 返回值 ?String - 获取旋转描述
+     */
+    public func getRotationDescription(): ?String
+
+    /**
+     * 获取辅助灯描述
+     * 返回值 ?String - 获取辅助灯描述
+     */
+    public func getAfAssistLampDescription(): ?String
+
+    /**
+     * 获取颜色模式描述
+     * 返回值 ?String - 获取颜色模式描述
+     */
+    public func getColorModeDescription(): ?String
+
+    /**
+     * 获取光学变焦模式描述
+     * 返回值 ?String - 获取光学变焦模式描述
+     */
+    public func getOpticalZoomModeDescription(): ?String
+
+    /**
+     * 获取转换镜头描述
+     * 返回值 ?String - 获取转换镜头描述
+     */
+    public func getConversionLensDescription(): ?String
+
+    /**
+     * 获取对比度描述
+     * 返回值 ?String - 获取对比度描述
+     */
+    public func getContrastDescription(): ?String
+
+    /**
+     * 获取世界时间位置描述
+     * 返回值 ?String - 获取世界时间位置描述
+     */
+    public func getWorldTimeLocationDescription(): ?String
+
+    /**
+     * 获取高级场景模式描述
+     * 返回值 ?String - 获取高级场景模式描述
+     */
+    public func getAdvancedSceneModeDescription(): ?String
+
+    /**
+     * 获取检测到的人脸描述
+     * 返回值 ?String - 获取检测到的人脸描述
+     */
+    public func getDetectedFacesDescription(): ?String
+
+    /**
+     * 获取变换描述
+     * 返回值 ?String - 获取变换描述
+     */
+    public func getTransformDescription(): ?String
+
+    /**
+     * 获取Transform1描述
+     * 返回值 ?String - 获取Transform1描述
+     */
+    public func getTransform1Description(): ?String
+
+    /**
+     * 获取智能曝光描述
+     * 返回值 ?String - 获取智能曝光描述
+     */
+    public func getIntelligentExposureDescription(): ?String
+
+    /**
+     * 获取闪光警告描述
+     * 返回值 ?String - 获取闪光警告描述
+     */
+    public func getFlashWarningDescription(): ?String
+
+    /**
+     * 获取国家描述
+     * 返回值 ?String - 获取国家描述
+     */
+    public func getCountryDescription(): ?String
+
+    /**
+     * 获取状态描述
+     * 返回值 ?String - 获取状态描述
+     */
+    public func getStateDescription(): ?String
+
+    /**
+     * 获取城市描述
+     * 返回值 ?String - 获取城市描述
+     */
+    public func getCityDescription(): ?String
+
+    /**
+     * 获取地标描述
+     * 返回值 ?String - 获取地标描述
+     */
+    public func getLandmarkDescription(): ?String
+
+    /**
+     * 获取智能分辨率描述
+     * 返回值 ?String - 获取智能分辨率描述
+     */
+    public func getIntelligentResolutionDescription(): ?String
+
+    /**
+     * 获取识别面孔描述
+     * 返回值 ?String - 获取识别面孔描述
+     */
+    public func getRecognizedFacesDescription(): ?String
+
+    /**
+     * 获取场景模式描述
+     * 返回值 ?String - 获取场景模式描述
+     */
+    public func getSceneModeDescription(): ?String
+
+    /**
+     * 获取Flash触发描述
+     * 返回值 ?String - 获取Flash触发描述
+     */
+    public func getFlashFiredDescription(): ?String
+
+    /**
+     * 获取文本戳记描述
+     * 返回值 ?String - 获取文本戳记描述
+     */
+    public func getTextStampDescription(): ?String
+
+    /**
+     * 获取文本戳记1描述
+     * 返回值 ?String - 获取文本戳记1描述
+     */
+    public func getTextStamp1Description(): ?String
+
+    /**
+     * 获取文本戳记2描述
+     * 返回值 ?String - 获取文本戳记2描述
+     */
+    public func getTextStamp2Description(): ?String
+
+    /**
+     * 获取文本戳记3描述
+     * 返回值 ?String - 获取文本戳记3描述
+     */
+    public func getTextStamp3Description(): ?String
+
+    /**
+     * 获取MakerNote版本描述
+     * 返回值 ?String - 获取MakerNote版本描述
+     */
+    public func getMakernoteVersionDescription(): ?String
+
+    /**
+     * 获取Exif版本描述
+     * 返回值 ?String - 获取Exif版本描述
+     */
+    public func getExifVersionDescription(): ?String
+
+    /**
+     * 获取内部序列号描述
+     * 返回值 ?String - 获取内部序列号描述
+     */
+    public func getInternalSerialNumberDescription(): ?String
+
+    /**
+     * 获取标题描述
+     * 返回值 ?String - 获取标题描述
+     */
+    public func getTitleDescription(): ?String
+
+    /**
+     * 获取支架设置描述
+     * 返回值 ?String - 获取支架设置描述
+     */
+    public func getBracketSettingsDescription(): ?String
+
+    /**
+     * 获取闪光幕描述
+     * 返回值 ?String - 获取闪光幕描述
+     */
+    public func getFlashCurtainDescription(): ?String
+
+    /**
+     * 获取长时间曝光降噪描述
+     * 返回值 ?String - 获取长时间曝光降噪描述
+     */
+    public func getLongExposureNoiseReductionDescription(): ?String
+
+    /**
+     * 获取Baby姓名描述
+     * 返回值 ?String - 获取Baby姓名描述
+     */
+    public func getBabyNameDescription(): ?String
+
+    /**
+     * 获取位置描述
+     * 返回值 ?String - 获取位置描述
+     */
+    public func getLocationDescription(): ?String
+
+    /**
+     * 获取镜头固件版本描述
+     * 返回值 ?String - 获取镜头固件版本描述
+     */
+    public func getLensFirmwareVersionDescription(): ?String
+
+    /**
+     * 获取智能D范围描述
+     * 返回值 ?String - 获取智能D范围描述
+     */
+    public func getIntelligentDRangeDescription(): ?String
+
+    /**
+     * 获取清晰的润色描述
+     * 返回值 ?String - 获取清晰的润色描述
+     */
+    public func getClearRetouchDescription(): ?String
+
+    /**
+     * 获取照片样式描述
+     * 返回值 ?String - 获取照片样式描述
+     */
+    public func getPhotoStyleDescription(): ?String
+
+    /**
+     * 获取阴影补偿描述
+     * 返回值 ?String - 获取阴影补偿描述
+     */
+    public func getShadingCompensationDescription(): ?String
+
+    /**
+     * 获取加速度计Z描述
+     * 返回值 ?String - 获取加速度计Z描述
+     */
+    public func getAccelerometerZDescription(): ?String
+
+    /**
+     * 获取加速度计X描述
+     * 返回值 ?String - 获取加速度计X描述
+     */
+    public func getAccelerometerXDescription(): ?String
+
+    /**
+     * 获取加速度计Y描述
+     * 返回值 ?String - 获取加速度计Y描述
+     */
+    public func getAccelerometerYDescription(): ?String
+
+    /**
+     * 获取相机方向描述
+     * 返回值 ?String - 获取相机方向描述
+     */
+    public func getCameraOrientationDescription(): ?String
+
+    /**
+     * 获取滚转角描述
+     * 返回值 ?String - 获取滚转角描述
+     */
+    public func getRollAngleDescription(): ?String
+
+    /**
+     * 获取俯仰角描述
+     * 返回值 ?String - 获取俯仰角描述
+     */
+    public func getPitchAngleDescription(): ?String
+
+    /**
+     * 获取扫掠全景方向描述
+     * 返回值 ?String - 获取扫掠全景方向描述
+     */
+    public func getSweepPanoramaDirectionDescription(): ?String
+
+    /**
+     * 获取计时器录制描述
+     * 返回值 ?String - 获取计时器录制描述
+     */
+    public func getTimerRecordingDescription(): ?String
+
+    /**
+     * 获取HDR描述
+     * 返回值 ?String - 获取HDR描述
+     */
+    public func getHDRDescription(): ?String
+
+    /**
+     * 获取快门类型描述
+     * 返回值 ?String - 获取快门类型描述
+     */
+    public func getShutterTypeDescription(): ?String
+
+    /**
+     * 获取Touch Ae描述
+     * 返回值 ?String - 获取Touch Ae描述
+     */
+    public func getTouchAeDescription(): ?String
+
+    /**
+     * 获取Baby年龄描述
+     * 返回值 ?String - 获取Baby年龄描述
+     */
+    public func getBabyAgeDescription(): ?String
+
+    /**
+     * 获取Baby年龄1描述
+     * 返回值 ?String - 获取Baby年龄1描述
+     */
+    public func getBabyAge1Description(): ?String
+}
+/*
+ * 类名 - PanasonicMakernoteDirectory
+ * 功能 - PanasonicMakernote格式目录
+ */
+public class PanasonicMakernoteDirectory <: Directory {
+    
+    /**
+     * PanasonicMakernoteDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - PanasonicMakernoteDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+
+    /**
+     * 获取检测到的人脸数据
+     * 返回值 ?Array<Face> - 获取检测到的人脸数据
+     */
+    public func getDetectedFaces(): ?Array<Face>
+
+    /**
+     * 获取可识别的面孔数据
+     * 返回值 ?Array<Face> - 获取可识别的面孔数据
+     */
+    public func getRecognizedFaces(): ?Array<Face>
+
+    /**
+     * 获取年龄
+     * 参数 tag - Int32类型
+     * 返回值 ?Array<Face> - 获取年龄
+     */
+    public func getAge(tag: Int32): ?Age 
+}
+/*
+ * 类名 - PanasonicRawDistortionDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class PanasonicRawDistortionDescriptor <: TagDescriptor<PanasonicRawDistortionDirectory> {
+    
+    /**
+     * PanasonicRawDistortionDescriptor 构造器
+     * 参数 directory - PanasonicRawDistortionDirectory 对象
+     */
+    public init(directory: PanasonicRawDistortionDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取失真参数02描述
+     * 返回值 ?String - 获取失真参数02描述
+     */
+    public func getDistortionParam02Description(): ?String
+
+    /**
+     * 获取失真参数04描述
+     * 返回值 ?String - 获取失真参数04描述
+     */
+    public func getDistortionParam04Description(): ?String
+
+    /**
+     * 获取专有缩略图数据描述
+     * 返回值 ?String - 获取专有缩略图数据描述
+     */
+    public func getDistortionScaleDescription(): ?String
+
+    /**
+     * 获取失真校正描述
+     * 返回值 ?String - 获取失真校正描述
+     */
+    public func getDistortionCorrectionDescription(): ?String
+
+    /**
+     * 获取失真参数08描述
+     * 返回值 ?String - 获取失真参数08描述
+     */
+    public func getDistortionParam08Description(): ?String
+
+    /**
+     * 获取失真参数09描述
+     * 返回值 ?String - 获取失真参数09描述
+     */
+    public func getDistortionParam09Description(): ?String
+    
+    /**
+     * 获取失真参数11描述
+     * 返回值 ?String - 获取失真参数11描述
+     */
+    public func getDistortionParam11Description(): ?String
+
+}
+/*
+ * 类名 - PanasonicRawDistortionDirectory
+ * 功能 - PanasonicRawDistortion格式目录
+ */
+public class PanasonicRawDistortionDirectory <: Directory {
+    
+    /**
+     * PanasonicRawDistortionDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - PanasonicRawDistortionDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - PanasonicRawIFD0Descriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class PanasonicRawIFD0Descriptor <: TagDescriptor<PanasonicRawIFD0Directory> {
+    
+    /**
+     * PanasonicRawIFD0Descriptor 构造器
+     * 参数 directory - PanasonicRawIFD0Directory 对象
+     */
+    public init(directory: PanasonicRawIFD0Directory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+}
+/*
+ * 类名 - PanasonicRawIFD0Directory
+ * 功能 - PanasonicRawIFD0格式目录
+ */
+public class PanasonicRawIFD0Directory <: Directory {
+    
+    /**
+     * PanasonicRawIFD0Directory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - PanasonicRawIFD0Directory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - PanasonicRawWbInfoDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class PanasonicRawWbInfoDescriptor <: TagDescriptor<PanasonicRawWbInfoDirectory> {
+    
+    /**
+     * PanasonicRawWbInfoDescriptor 构造器
+     * 参数 directory - PanasonicRawWbInfoDirectory 对象
+     */
+    public init(directory: PanasonicRawWbInfoDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Wb类型描述
+     * 返回值 ?String - 获取Wb类型描述
+     */
+    public func getWbTypeDescription(): ?String
+
+}
+/*
+ * 类名 - PanasonicRawWbInfoDirectory
+ * 功能 - PanasonicRawWbInfo格式目录
+ */
+public class PanasonicRawWbInfoDirectory <: Directory {
+    
+    /**
+     * PanasonicRawWbInfoDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - PanasonicRawWbInfoDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - PanasonicRawWbInfo2Descriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class PanasonicRawWbInfo2Descriptor <: TagDescriptor<PanasonicRawWbInfo2Directory> {
+    
+    /**
+     * PanasonicRawWbInfo2Descriptor 构造器
+     * 参数 directory - PanasonicRawWbInfo2Directory 对象
+     */
+    public init(directory: PanasonicRawWbInfo2Directory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Wb类型描述
+     * 返回值 ?String - 获取Wb类型描述
+     */
+    public func getWbTypeDescription(): ?String
+
+}
+/*
+ * 类名 - PanasonicRawWbInfo2Directory
+ * 功能 - PanasonicRawWbInfo2格式目录
+ */
+public class PanasonicRawWbInfo2Directory <: Directory {
+    
+    /**
+     * PanasonicRawWbInfo2Directory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - PanasonicRawWbInfo2Directory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+}
+/*
+ * 类名 - GpsDescriptor
+ * 功能 - jpeg中的exif的文件格式‌的元数据
+ */
+public class GpsDescriptor <: TagDescriptor<GpsDirectory> {
+    
+    /**
+     * GpsDescriptor 构造器
+     * 参数 directory - GpsDirectory 对象
+     */
+    public init(directory: GpsDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取Gps版本ID描述
+     * 返回值 ?String - 获取Gps版本ID描述
+     */
+    public func getGpsVersionIdDescription(): ?String
+
+    /**
+     * 获取Gps高度描述
+     * 返回值 ?String - 获取Gps高度描述
+     */
+    public func getGpsAltitudeDescription(): ?String
+
+    /**
+     * 获取Gps高度参考描述
+     * 返回值 ?String - 获取Gps高度参考描述
+     */
+    public func getGpsAltitudeRefDescription(): ?String
+
+    /**
+     * 获取Gps状态描述
+     * 返回值 ?String - 获取Gps状态描述
+     */
+    public func getGpsStatusDescription(): ?String
+
+    /**
+     * 获取Gps测量模式描述
+     * 返回值 ?String - 获取Gps测量模式描述
+     */
+    public func getGpsMeasureModeDescription(): ?String
+
+    /**
+     * 获取Gps摄影描述
+     * 返回值 ?String - 获取Gps摄影描述
+     */
+    public func getGpsDopDescription(): ?String
+
+    /**
+     * 获取Gps速度参考描述
+     * 返回值 ?String - 获取Gps速度参考描述
+     */
+    public func getGpsSpeedRefDescription(): ?String
+
+    /**
+     * 获取Gps速度描述
+     * 返回值 ?String - 获取Gps速度描述
+     */
+    public func getGpsSpeedDescription(): ?String
+
+    /**
+     * 获取Gps方向参考描述
+     * 返回值 ?String - 获取Gps方向参考描述
+     */
+    public func getGpsDirectionReferenceDescription(): ?String
+
+    /**
+     * 获取Gps方向描述
+     * 返回值 ?String - 获取Gps方向描述
+     */
+    public func getGpsDirectionDescription(): ?String
+
+    /**
+     * 获取Gps目标纬度描述
+     * 返回值 ?String - 获取Gps目标纬度描述
+     */
+    public func getGpsDestLatitudeDescription(): ?String
+
+    /**
+     * 获取Gps目标经度描述
+     * 返回值 ?String - 获取Gps目标经度描述
+     */
+    public func getGpsDestLongitudeDescription(): ?String
+
+    /**
+     * 获取Gps目的地参考描述
+     * 返回值 ?String - 获取Gps目的地参考描述
+     */
+    public func getGpsDestinationReferenceDescription(): ?String
+
+    /**
+     * 获取Gps目标距离描述
+     * 返回值 ?String - 获取Gps目标距离描述
+     */
+    public func getGpsDestDistanceDescription(): ?String
+
+    /**
+     * 获取Gps时间戳描述
+     * 返回值 ?String - 获取Gps时间戳描述
+     */
+    public func getGpsTimeStampDescription(): ?String
+
+    /**
+     * 获取Gps经度描述
+     * 返回值 ?String - 获取Gps经度描述
+     */
+    public func getGpsLongitudeDescription(): ?String
+
+    /**
+     * 获取Gps纬度描述
+     * 返回值 ?String - 获取Gps纬度描述
+     */
+    public func getGpsLatitudeDescription(): ?String
+
+    /**
+     * 获取Gps处理方法描述
+     * 返回值 ?String - 获取Gps处理方法描述
+     */
+    public func getGpsProcessingMethodDescription(): ?String
+
+    /**
+     * 获取Gps区域信息描述
+     * 返回值 ?String - 获取Gps区域信息描述
+     */
+    public func getGpsAreaInformationDescription(): ?String
+
+    /**
+     * 获取Gps差异描述
+     * 返回值 ?String - 获取Gps差异描述
+     */
+    public func getGpsDifferentialDescription(): ?String
+
+    /**
+     * 获取Gps定位错误描述
+     * 返回值 ?String - 获取Gps定位错误描述
+     */
+    public func getGpsHPositioningErrorDescription(): ?String
+
+}
+/*
+ * 类名 - GpsDirectory
+ * 功能 - Gps格式目录
+ */
+public class GpsDirectory <: Directory {
+    
+    /**
+     * GpsDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取当前对象名称
+     * 
+     * 返回值 String - GpsDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 获得类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+
+    /**
+     * 获取地理位置
+     * 返回值 ?GeoLocation - 获取地理位置
+     */
+    public func getGeoLocation(): ?GeoLocation
+
+    /**
+     * 获取Gps日期
+     * 返回值 ?String - 获取Gps日期
+     */
+    public func getGpsDate(): ?DateTime
+}
+/*
+ * 类名 - OlympusMakernoteDirectory 
+ * 功能 - OlympusMakernoteDirectory基类
+ */
+ public class OlympusMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+    /**
+     * 功能：设置相机设置
+     * 参数：tagType: tag类型, bytes: 输入数组
+     * 返回值：Unit
+     */
+    public override func setByteArray(tagType: Int32, bytes: Array<UInt8>): Unit
+    /**
+     * 功能：获取是否使用拍摄模式
+     * 返回值：Bool
+     */
+    public func isIntervalMode(): Bool
+ }
+/*
+ * 类名 - OlympusEquipmentMakernoteDirectory 
+ * 功能 - OlympusEquipmentMakernoteDirectory
+ */
+public class OlympusEquipmentMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - OlympusFocusInfoMakernoteDirectory 
+ * 功能 - OlympusFocusInfoMakernoteDirectory
+ */
+public class OlympusFocusInfoMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - OlympusImageProcessingMakernoteDirectory 
+ * 功能 - OlympusImageProcessingMakernoteDirectory
+ */
+public class OlympusImageProcessingMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - OlympusRawDevelopmentMakernoteDirectory 
+ * 功能 - OlympusRawDevelopmentMakernoteDirectory
+ */
+public class OlympusRawDevelopmentMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - OlympusRawDevelopment2MakernoteDirectory 
+ * 功能 - OlympusRawDevelopment2MakernoteDirectory
+ */
+public class OlympusRawDevelopment2MakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - OlympusRawInfoMakernoteDirectory 
+ * 功能 - OlympusRawInfoMakernoteDirectory
+ */
+public class OlympusRawInfoMakernoteDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取类型
+     * 返回值：类名
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取Tag名称
+     * 返回值：Tag名称
+     */
+    public override func getName(): String
+}
+
+
+/*
+ * 类名 - OlympusMakernoteDescriptor 
+ * 功能 - OlympusMakernoteDescriptor
+ */
+public class OlympusMakernoteDescriptor <: TagDescriptor<OlympusMakernoteDirectory>{
+    /**
+     * 功能：获取classnamestring的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取的Descriptor描述
+     * 返回值 ?String
+     */
+    public init(directory: OlympusMakernoteDirectory)
+    /**
+     * 功能：获取(tagtype:的Descriptor描述
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取exposuremode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExposureModeDescription(): ?String
+    /**
+     * 功能：获取flashmodecamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashModeCameraSettingDescription(): ?String
+    /**
+     * 功能：获取whitebalance的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceDescription(): ?String
+    /**
+     * 功能：获取imagesize的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageSizeDescription(): ?String
+    /**
+     * 功能：获取imagequality的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageQualityDescription(): ?String
+    /**
+     * 功能：获取shootingmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getShootingModeDescription(): ?String
+    /**
+     * 功能：获取meteringmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMeteringModeDescription(): ?String
+    /**
+     * 功能：获取apexfilmspeed的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getApexFilmSpeedDescription(): ?String
+    /**
+     * 功能：获取apexshutterspeedtime的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getApexShutterSpeedTimeDescription(): ?String
+    /**
+     * 功能：获取apexaperture的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getApexApertureDescription(): ?String
+    /**
+     * 功能：获取macromodecamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMacroModeCameraSettingDescription(): ?String
+    /**
+     * 功能：获取digitalzoomcamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDigitalZoomCameraSettingDescription(): ?String
+    /**
+     * 功能：获取exposurecompensation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExposureCompensationDescription(): ?String
+    /**
+     * 功能：获取bracketstep的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getBracketStepDescription(): ?String
+    /**
+     * 功能：获取intervallength的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getIntervalLengthDescription(): ?String
+    /**
+     * 功能：获取intervalnumber的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getIntervalNumberDescription(): ?String
+    /**
+     * 功能：获取focallengthin的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocalLengthDescriptionIn(): ?String
+    /**
+     * 功能：获取focusdistance的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusDistanceDescription(): ?String
+    /**
+     * 功能：获取flashfired的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashFiredDescription(): ?String
+    /**
+     * 功能：获取date的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDateDescription(): ?String
+    /**
+     * 功能：获取time的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getTimeDescription(): ?String
+    /**
+     * 功能：获取maxapertureatfocallength的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMaxApertureAtFocalLengthDescription(): ?String
+    /**
+     * 功能：获取filenumbermemory的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFileNumberMemoryDescription(): ?String
+    /**
+     * 功能：获取lastfilenumber的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getLastFileNumberDescription(): ?String
+    /**
+     * 功能：获取whitebalancered的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceRedDescription(): ?String
+    /**
+     * 功能：获取whitebalancegreen的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceGreenDescription(): ?String
+    /**
+     * 功能：获取whitebalanceblue的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceBlueDescription(): ?String
+    /**
+     * 功能：获取saturation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSaturationDescription(): ?String
+    /**
+     * 功能：获取contrastcamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getContrastCameraSettingDescription(): ?String
+    /**
+     * 功能：获取sharpnesscamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSharpnessCameraSettingDescription(): ?String
+    /**
+     * 功能：获取subjectprogram的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSubjectProgramDescription(): ?String
+    /**
+     * 功能：获取flashcompensation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashCompensationDescription(): ?String
+    /**
+     * 功能：获取isosetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getIsoSettingDescription(): ?String
+    /**
+     * 功能：获取cameramodel的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCameraModelDescription(): ?String
+    /**
+     * 功能：获取intervalmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getIntervalModeDescription(): ?String
+    /**
+     * 功能：获取foldername的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFolderNameDescription(): ?String
+    /**
+     * 功能：获取colormodecamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorModeCameraSettingDescription(): ?String
+    /**
+     * 功能：获取colorfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorFilterDescription(): ?String
+    /**
+     * 功能：获取blackandwhitefilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getBlackAndWhiteFilterDescription(): ?String
+    /**
+     * 功能：获取internalflash的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getInternalFlashDescription(): ?String
+    /**
+     * 功能：获取apexbrightness的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getApexBrightnessDescription(): ?String
+    /**
+     * 功能：获取spotfocuspointxcoordinate的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSpotFocusPointXCoordinateDescription(): ?String
+    /**
+     * 功能：获取spotfocuspointycoordinate的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSpotFocusPointYCoordinateDescription(): ?String
+    /**
+     * 功能：获取widefocuszone的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWideFocusZoneDescription(): ?String
+    /**
+     * 功能：获取focusmodecamerasetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusModeCameraSettingDescription(): ?String
+    /**
+     * 功能：获取focusarea的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusAreaDescription(): ?String
+    /**
+     * 功能：获取decswitchposition的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDecSwitchPositionDescription(): ?String
+    /**
+     * 功能：获取makernoteversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMakernoteVersionDescription(): ?String
+    /**
+     * 功能：获取imagequality2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageQuality2Description(): ?String
+    /**
+     * 功能：获取imagequality1的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageQuality1Description(): ?String
+    /**
+     * 功能：获取colormode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorModeDescription(): ?String
+    /**
+     * 功能：获取sharpness的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSharpnessDescription(): ?String
+    /**
+     * 功能：获取colormatrix的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorMatrixDescription(): ?String
+    /**
+     * 功能：获取wbmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWbModeDescription(): ?String
+    /**
+     * 功能：获取redbalance的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRedBalanceDescription(): ?String
+    /**
+     * 功能：获取bluebalance的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getBlueBalanceDescription(): ?String
+    /**
+     * 功能：获取contrast的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getContrastDescription(): ?String
+    /**
+     * 功能：获取previewimagevalid的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPreviewImageValidDescription(): ?String
+    /**
+     * 功能：获取focusmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusModeDescription(): ?String
+    /**
+     * 功能：获取focusrange的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusRangeDescription(): ?String
+    /**
+     * 功能：获取flashmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashModeDescription(): ?String
+    /**
+     * 功能：获取digitalzoom的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDigitalZoomDescription(): ?String
+    /**
+     * 功能：获取focalplanediagonal的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocalPlaneDiagonalDescription(): ?String
+    /**
+     * 功能：获取cameratype的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCameraTypeDescription(): ?String
+    /**
+     * 功能：获取cameraid的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCameraIdDescription(): ?String
+    /**
+     * 功能：获取onetouchwb的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getOneTouchWbDescription(): ?String
+    /**
+     * 功能：获取shutterspeed的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getShutterSpeedDescription(): ?String
+    /**
+     * 功能：获取isovalue的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getIsoValueDescription(): ?String
+    /**
+     * 功能：获取aperturevalue的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getApertureValueDescription(): ?String
+    /**
+     * 功能：获取macromode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMacroModeDescription(): ?String
+    /**
+     * 功能：获取bwmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getBWModeDescription(): ?String
+    /**
+     * 功能：获取jpegquality的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getJpegQualityDescription(): ?String
+    /**
+     * 功能：获取specialmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSpecialModeDescription(): ?String
+}
+/*
+ * 类名 - OlympusCameraSettingsMakernoteDescriptor 
+ * 功能 - OlympusCameraSettingsMakernoteDescriptor
+ */
+public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCameraSettingsMakernoteDirectory>{
+    /**
+     * 功能：获取classnamestring
+     * 返回值 String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusCameraSettingsMakernoteDirectory)
+    /**
+     * 功能：获取的Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取camerasettingsversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCameraSettingsVersionDescription(): ?String
+    /**
+     * 功能：获取previewimagevalid的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPreviewImageValidDescription(): ?String
+    /**
+     * 功能：获取exposuremode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExposureModeDescription(): ?String
+    /**
+     * 功能：获取aelock的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAeLockDescription(): ?String
+    /**
+     * 功能：获取meteringmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMeteringModeDescription(): ?String
+    /**
+     * 功能：获取exposureshift的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExposureShiftDescription(): ?String
+    /**
+     * 功能：获取ndfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getNdFilterDescription(): ?String
+    /**
+     * 功能：获取macromode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMacroModeDescription(): ?String
+    /**
+     * 功能：获取focusmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusModeDescription(): ?String
+    /**
+     * 功能：获取focusprocess的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusProcessDescription(): ?String
+    /**
+     * 功能：获取afsearch的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAfSearchDescription(): ?String
+    /**
+     * 功能：获取afareas的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAfAreasDescription(): ?String
+    /**
+     * 功能：获取afpointselected的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAfPointSelectedDescription(): ?String
+    /**
+     * 功能：获取affinetune的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAfFineTuneDescription(): ?String
+    /**
+     * 功能：获取flashmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashModeDescription(): ?String
+    /**
+     * 功能：获取flashremotecontrol的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashRemoteControlDescription(): ?String
+    /**
+     * 功能：获取flashcontrolmode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashControlModeDescription(): ?String
+    /**
+     * 功能：获取flashintensity的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashIntensityDescription(): ?String
+    /**
+     * 功能：获取manualflashstrength的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getManualFlashStrengthDescription(): ?String
+    /**
+     * 功能：获取whitebalance2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalance2Description(): ?String
+    /**
+     * 功能：获取whitebalancetemperature的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceTemperatureDescription(): ?String
+    /**
+     * 功能：获取customsaturation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCustomSaturationDescription(): ?String
+    /**
+     * 功能：获取modifiedsaturation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getModifiedSaturationDescription(): ?String
+    /**
+     * 功能：获取contrastsetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getContrastSettingDescription(): ?String
+    /**
+     * 功能：获取sharpnesssetting的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSharpnessSettingDescription(): ?String
+    /**
+     * 功能：获取colorspace的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorSpaceDescription(): ?String
+    /**
+     * 功能：获取scenemode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSceneModeDescription(): ?String
+    /**
+     * 功能：获取noisereduction的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getNoiseReductionDescription(): ?String
+    /**
+     * 功能：获取distortioncorrection的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDistortionCorrectionDescription(): ?String
+    /**
+     * 功能：获取shadingcompensation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getShadingCompensationDescription(): ?String
+    /**
+     * 功能：获取gradation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getGradationDescription(): ?String
+    /**
+     * 功能：获取picturemode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeDescription(): ?String
+    /**
+     * 功能：获取picturemodesaturation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeSaturationDescription(): ?String
+    /**
+     * 功能：获取picturemodecontrast的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeContrastDescription(): ?String
+    /**
+     * 功能：获取picturemodesharpness的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeSharpnessDescription(): ?String
+    /**
+     * 功能：获取picturemodebwfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeBWFilterDescription(): ?String
+    /**
+     * 功能：获取picturemodetone的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeToneDescription(): ?String
+    /**
+     * 功能：获取noisefilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getNoiseFilterDescription(): ?String
+    /**
+     * 功能：获取artfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getArtFilterDescription(): ?String
+    /**
+     * 功能：获取magicfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMagicFilterDescription(): ?String
+    /**
+     * 功能：获取picturemodeeffect的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPictureModeEffectDescription(): ?String
+    /**
+     * 功能：获取tonelevel的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getToneLevelDescription(): ?String
+    /**
+     * 功能：获取artfiltereffect的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getArtFilterEffectDescription(): ?String
+    /**
+     * 功能：获取colorcreatoreffect的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorCreatorEffectDescription(): ?String
+    /**
+     * 功能：获取drivemode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDriveModeDescription(): ?String
+    /**
+     * 功能：获取panoramamode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPanoramaModeDescription(): ?String
+    /**
+     * 功能：获取imagequality2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageQuality2Description(): ?String
+    /**
+     * 功能：获取imagestabilization的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageStabilizationDescription(): ?String
+    /**
+     * 功能：获取stackedimage的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getStackedImageDescription(): ?String
+    /**
+     * 功能：获取manometerpressure的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getManometerPressureDescription(): ?String
+    /**
+     * 功能：获取manometerreading的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getManometerReadingDescription(): ?String
+    /**
+     * 功能：获取extendedwbdetect的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExtendedWBDetectDescription(): ?String
+    /**
+     * 功能：获取rollangle的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRollAngleDescription(): ?String
+    /**
+     * 功能：获取pitchangle的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getPitchAngleDescription(): ?String
+    /**
+     * 功能：获取datetimeutc的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDateTimeUTCDescription(): ?String
+}
+/*
+ * 类名 - OlympusEquipmentMakernoteDescriptor 
+ * 功能 - OlympusEquipmentMakernoteDescriptor
+ */
+public class OlympusEquipmentMakernoteDescriptor <: TagDescriptor<OlympusEquipmentMakernoteDirectory> {
+    /**
+     * 功能：获取classnamestring
+     * 返回值 String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusEquipmentMakernoteDirectory)
+    /**
+     * 功能：获取的Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取equipmentversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getEquipmentVersionDescription(): ?String
+    /**
+     * 功能：获取cameratype2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getCameraType2Description(): ?String
+    /**
+     * 功能：获取focalplanediagonal的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocalPlaneDiagonalDescription(): ?String
+    /**
+     * 功能：获取bodyfirmwareversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getBodyFirmwareVersionDescription(): ?String
+    /**
+     * 功能：获取lenstype的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getLensTypeDescription(): ?String
+    /**
+     * 功能：获取lensfirmwareversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getLensFirmwareVersionDescription(): ?String
+    /**
+     * 功能：获取maxapertureatminfocal的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMaxApertureAtMinFocalDescription(): ?String
+    /**
+     * 功能：获取maxapertureatmaxfocal的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMaxApertureAtMaxFocalDescription(): ?String
+    /**
+     * 功能：获取maxaperture的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMaxApertureDescription(): ?String
+    /**
+     * 功能：获取lensproperties的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getLensPropertiesDescription(): ?String
+    /**
+     * 功能：获取extender的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExtenderDescription(): ?String
+    /**
+     * 功能：获取flashtype的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashTypeDescription(): ?String
+    /**
+     * 功能：获取flashmodel的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFlashModelDescription(): ?String
+}
+/*
+ * 类名 - OlympusEquipmentMakernoteDescriptor 
+ * 功能 - OlympusEquipmentMakernoteDescriptor
+ */
+public class OlympusFocusInfoMakernoteDescriptor <: TagDescriptor<OlympusFocusInfoMakernoteDirectory> {
+    /**
+     * 功能：获取classnamestring
+     * 返回值 String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusFocusInfoMakernoteDirectory)
+    /**
+     * 功能：获取的Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取focusinfoversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusInfoVersionDescription(): ?String
+    /**
+     * 功能：获取autofocus的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAutoFocusDescription(): ?String
+    /**
+     * 功能：获取focusdistance的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFocusDistanceDescription(): ?String
+    /**
+     * 功能：获取afpoint的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAfPointDescription(): ?String
+    /**
+     * 功能：获取externalflash的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExternalFlashDescription(): ?String
+    /**
+     * 功能：获取externalflashbounce的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExternalFlashBounceDescription(): ?String
+    /**
+     * 功能：获取externalflashzoom的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getExternalFlashZoomDescription(): ?String
+    /**
+     * 功能：获取manualflash的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getManualFlashDescription(): ?String
+    /**
+     * 功能：获取macroled的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMacroLedDescription(): ?String
+    /**
+     * 功能：获取sensortemperature的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getSensorTemperatureDescription(): ?String
+    /**
+     * 功能：获取imagestabilization的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageStabilizationDescription(): ?String
+}
+/*
+ * 类名 - OlympusImageProcessingMakernoteDescriptor 
+ * 功能 - OlympusImageProcessingMakernoteDescriptor
+ */
+public class OlympusImageProcessingMakernoteDescriptor <: TagDescriptor<OlympusImageProcessingMakernoteDirectory> {
+    /**
+     * 功能：获取classnamestring
+     * 返回值 String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusImageProcessingMakernoteDirectory)
+    /**
+     * 功能：获取Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取imageprocessingversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getImageProcessingVersionDescription(): ?String
+    /**
+     * 功能：获取colormatrix的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorMatrixDescription(): ?String
+    /**
+     * 功能：获取noisereduction2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getNoiseReduction2Description(): ?String
+    /**
+     * 功能：获取distortioncorrection2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getDistortionCorrection2Description(): ?String
+    /**
+     * 功能：获取shadingcompensation2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getShadingCompensation2Description(): ?String
+    /**
+     * 功能：获取multipleexposuremode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getMultipleExposureModeDescription(): ?String
+    /**
+     * 功能：获取aspectratio的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getAspectRatioDescription(): ?String
+    /**
+     * 功能：获取keystonecompensation的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getKeystoneCompensationDescription(): ?String
+    /**
+     * 功能：获取keystonedirection的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getKeystoneDirectionDescription(): ?String
+}
+/*
+ * 类名 - OlympusRawDevelopmentMakernoteDescriptor 
+ * 功能 - OlympusRawDevelopmentMakernoteDescriptor
+ */
+public class OlympusRawDevelopmentMakernoteDescriptor <: TagDescriptor<OlympusRawDevelopmentMakernoteDirectory> {
+    /**
+     * 功能：获取classnamestring的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getClassName():String
+    /**
+     * 功能：获取的Descriptor描述
+     * 返回值 ?String
+     */
+    public init(directory: OlympusRawDevelopmentMakernoteDirectory)
+    /**
+     * 功能：获取(tagtype:的Descriptor描述
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取rawdevversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevVersionDescription(): ?String
+    /**
+     * 功能：获取rawdevcolorspace的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevColorSpaceDescription(): ?String
+    /**
+     * 功能：获取rawdevengine的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevEngineDescription(): ?String
+    /**
+     * 功能：获取rawdevnoisereduction的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevNoiseReductionDescription(): ?String
+    /**
+     * 功能：获取rawdeveditstatus的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevEditStatusDescription(): ?String
+    /**
+     * 功能：获取rawdevsettings的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevSettingsDescription(): ?String
+}
+/*
+ * 类名 - OlympusRawDevelopment2MakernoteDescriptor 
+ * 功能 - OlympusRawDevelopment2MakernoteDescriptor
+ */
+public class OlympusRawDevelopment2MakernoteDescriptor <: TagDescriptor<OlympusRawDevelopment2MakernoteDirectory> {
+    /**
+     * 功能：获取classnamestring
+     * 返回值 ?String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusRawDevelopment2MakernoteDirectory)
+    /**
+     * 功能：获取Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取rawdevversion的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevVersionDescription(): ?String
+    /**
+     * 功能：获取rawdevexposurebiasvalue的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevExposureBiasValueDescription(): ?String
+    /**
+     * 功能：获取rawdevcolorspace的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevColorSpaceDescription(): ?String
+    /**
+     * 功能：获取rawdevnoisereduction的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevNoiseReductionDescription(): ?String
+    /**
+     * 功能：获取rawdevengine的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevEngineDescription(): ?String
+    /**
+     * 功能：获取rawdevpicturemode的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevPictureModeDescription(): ?String
+    /**
+     * 功能：获取rawdevpmbwfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevPmBwFilterDescription(): ?String
+    /**
+     * 功能：获取rawdevpmpicturetone的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevPmPictureToneDescription(): ?String
+    /**
+     * 功能：获取rawdevartfilter的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getRawDevArtFilterDescription(): ?String
+    /**
+     * 功能：获取filter(tag:的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getFilterDescription(tag: Int32): ?String
+}
+/*
+ * 类名 - OlympusRawInfoMakernoteDescriptor 
+ * 功能 - OlympusRawInfoMakernoteDescriptor
+ */
+public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMakernoteDirectory>{
+    /**
+     * 功能：获取classnamestring
+     * 返回值 String
+     */
+    public func getClassName():String
+    /**
+     * 功能：构造方法
+     */
+    public init(directory: OlympusRawInfoMakernoteDirectory)
+    /**
+     * 功能：获取Descriptor的入口
+     * 返回值 ?String
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取colormatrix2的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getColorMatrix2Description(): ?String
+    /**
+     * 功能：获取ycbcrcoefficients的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getYCbCrCoefficientsDescription(): ?String
+    /**
+     * 功能：获取olympuslightsource的Descriptor描述
+     * 返回值 ?String
+     */
+    public func getOlympusLightSourceDescription(): ?String
 ```
 
 #### 1.1.2 示例
@@ -4184,3 +6881,940 @@ main () {
 [File] File Modified Date - 星期一 四月 21 10:52:44 +08:00 2025
 ```
 
+### 1.8 支持ICO元数据提取
+
+#### 1.8.1 主要接口
+```cangjie
+/*
+ * 类名 - IcoMetadataReader
+ * 功能 - 支持ico的文件格式中读取元数据
+ */
+public class IcoMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - IcoDescriptor
+ * 功能 - ico的文件格式‌的元数据
+ */
+public class IcoDescriptor <: TagDescriptor<IcoDirectory> {
+    
+    /**
+     * IcoDescriptor 构造器
+     * 参数 directory - IcoDirectory对象
+     */
+    public init(directory: IcoDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取图像类型描述
+     * 
+     * 返回值 ?String - 获取ImageType对应的Descriptor对象 
+     */
+    public func getImageTypeDescription(): ?String 
+
+    /**
+     * 获取图像宽度描述
+     * 
+     * 返回值 ?String - 获取ImageWidth对应的Descriptor对象 
+     */
+    public func getImageWidthDescription(): ?String 
+
+    /**
+     * 获取图像高度描述
+     * 
+     * 返回值 ?String - 获取ImageHeight对应的Descriptor对象 
+     */
+    public func getImageHeightDescription(): ?String 
+
+    /**
+     * 获取调色板大小说明
+     * 
+     * 返回值 ?String - 获取tColourPaletteSize对应的Descriptor对象 
+     */
+    public func getColourPaletteSizeDescription(): ?String 
+}
+/*
+ * 类名 - IcoDirectory
+ * 功能 - Ico格式目录
+ */
+public class IcoDirectory <: Directory {
+    
+    /**
+     * IcoDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取IcoDirectory名称
+     * 
+     * 返回值 String - IcoDirectory名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 功能：获取类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    
+}
+/*
+ * 类名 - IcoReader
+ * 功能 - Reads ICO (Windows Icon) file metadata.（可交换图像文件解析器）
+ */
+public class IcoReader {
+    /**
+     * 功能：读取指定的Ico格式的数据
+     * 参数：reader: 输入码流, metadata: 元数据模型
+     * 
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit
+}
+```
+#### 1.8.2 示例
+
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.ico.*
+
+main () {
+    var fpath:String = "./1.ico"
+    var f = File(fpath,Read);
+    var medatadata = IcoMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 1640
+[ICO] Image Offset Bytes - 166
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 744
+[ICO] Image Offset Bytes - 1806
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 296
+[ICO] Image Offset Bytes - 2550
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 3752
+[ICO] Image Offset Bytes - 2846
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 2216
+[ICO] Image Offset Bytes - 6598
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 1384
+[ICO] Image Offset Bytes - 8814
+[ICO] Image Type - Icon
+[ICO] Image Width - 128 pixels
+[ICO] Image Height - 128 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 67624
+[ICO] Image Offset Bytes - 10198
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 9640
+[ICO] Image Offset Bytes - 77822
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 4264
+[ICO] Image Offset Bytes - 87462
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 1128
+[ICO] Image Offset Bytes - 91726
+[File Type] Detected File Type Name - ICO
+[File Type] Detected File Type Long Name - Windows Icon
+[File Type] Detected MIME Type - image/x-icon
+[File Type] Expected File Name Extension - ico
+[File] File Name - 1.ico
+[File] File Size - 92854 bytes
+[File] File Modified Date - 星期五 六月 13 10:38:50 +08:00 2025
+```
+
+### 1.9 支持webp元数据提取
+
+#### 1.9.1 主要接口
+```cangjie
+/*
+ * 类名 - WebpMetadataReader
+ * 功能 - 支持webp的文件格式中读取元数据
+ */
+public class WebpMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - WebpDescriptor
+ * 功能 - webp的文件格式‌的元数据
+ */
+public class WebpDescriptor <: TagDescriptor<WebpDirectory> {
+    
+    /**
+     * WebpDescriptor 构造器
+     * 参数 directory - WebpDirectory 对象
+     */
+    public init(directory: WebpDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+}
+/*
+ * 类名 - WebpDirectory
+ * 功能 - webp格式目录
+ */
+public class WebpDirectory <: Directory {
+    
+    /**
+     * WebpDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取WebpDirectory名称
+     * 
+     * 返回值 String - WebpDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 功能：获取类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    
+}
+/*
+ * 类名 - WebpRiffHandler
+ * 功能 - WebpRiff处理器
+ */
+public class WebpRiffHandler <: RiffHandler {
+
+    /**
+     * WebpRiffHandler 构造器
+     * 参数 metadata - Metadata 对象
+     */
+    public init(metadata: Metadata)
+
+    /**
+     * 判断是否含有WEBP标志
+     * 参数 identifier - String类型
+     * 返回值 Bool - 如果有WEBP标志，返回 true，否则返回 false
+     */
+    public func shouldAcceptRiffIdentifier(identifier: String): Bool
+
+    /**
+     * 判断是否含有标志
+     * 参数 fourCC - String类型
+     * 返回值 Bool - 如果有标志，返回 true，否则返回 false
+     */
+    public func shouldAcceptChunk(fourCC: String): Bool
+
+    /**
+     * 判断是否含有标志
+     * 参数 fourCC - String类型 
+     * 返回值 Bool - 如果有标志，返回 true，否则返回 false
+     */
+    public func shouldAcceptList(fourCC: String): Bool
+
+    /**
+     * 检查数据内容
+     * 参数：fourCC: String类型 , payload: 处理的数据
+     * 
+     * 返回值：Unit
+     */
+    public func processChunk(fourCC: String, payload: Array<UInt8>): Unit
+
+    /**
+     * 添加错误信息
+     * 参数 message - String类型 
+     * 
+     */
+    public override func addError(message: String): Unit
+}
+```
+#### 1.9.2 示例
+
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.webp.*
+
+main () {
+    var fpath:String = "./withIptcExifGps.webp"
+    var f = File(fpath,Read);
+    var medatadata = WebpMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[JPEG] Compression Type - Progressive, Huffman
+[JPEG] Data Precision - 8 bits
+[JPEG] Image Height - 400 pixels
+[JPEG] Image Width - 600 pixels
+[JPEG] Number of Components - 3
+[JPEG] Component 1 - Y component: Quantization table 0, Sampling factors 1 horiz/1 vert
+[JPEG] Component 2 - Cb component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[JPEG] Component 3 - Cr component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[Huffman] Number of Tables - 1 Huffman table
+[File Type] Detected File Type Name - JPEG
+[File Type] Detected File Type Long Name - Joint Photographic Experts Group
+[File Type] Detected MIME Type - image/jpeg
+[File Type] Expected File Name Extension - jpg
+[File] File Name - withIptcExifGps.webp
+[File] File Size - 38052 bytes
+[File] File Modified Date - 星期五 六月 13 10:51:34 +08:00 2025
+```
+
+### 1.10 支持pcx元数据提取
+
+#### 1.10.1 主要接口
+```cangjie
+/*
+ * 类名 - PcxMetadataReader
+ * 功能 - 支持pcx的文件格式中读取元数据
+ */
+public class PcxMetadataReader {
+
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata    
+}
+/*
+ * 类名 - PcxDescriptor
+ * 功能 - pcx的文件格式‌的元数据
+ */
+public class PcxDescriptor <: TagDescriptor<PcxDirectory> {
+    
+    /**
+     * PcxDescriptor 构造器
+     * 参数 directory - PcxDirectory 对象
+     */
+    public init(directory: PcxDirectory)
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+    /**
+     * 获取版本描述
+     * 
+     * 返回值 ?String - 获取版本描述
+     */
+    public func getVersionDescription(): ?String
+
+    /**
+     * 获取彩色平面图描述
+     * 
+     * 返回值 ?String - 获取彩色平面图描述
+     */
+    public func getColorPlanesDescription(): ?String
+
+    /**
+     * 获取调色板类型描述
+     * 
+     * 返回值 ?String - 获取调色板类型描述
+     */
+    public func getPaletteTypeDescription(): ?String
+
+}
+/*
+ * 类名 - PcxDirectory
+ * 功能 - pcx格式目录
+ */
+public class PcxDirectory <: Directory {
+    
+    /**
+     * PcxDirectory 构造器
+     * 
+     */
+    public init()
+
+    /**
+     * 获取 PcxDirectory 名称
+     * 
+     * 返回值 String - PcxDirectory 名称
+     */
+    public override func getName(): String 
+
+    /**
+     * 功能：获取类名
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    
+}
+/*
+ * 类名 - PcxReader
+ * 功能 - Reads PCX image file metadata.
+ */
+public class PcxReader {
+    /**
+     * 功能：读取指定的Pcx格式的数据
+     * 参数：reader: 输入码流, metadata: 元数据模型
+     * 
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit
+}
+```
+#### 1.10.2 示例
+
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.pcx.*
+
+main () {
+    var fpath:String = "./photoshop-8x12-rgb24.pcx"
+    var f = File(fpath,Read);
+    var medatadata = PcxMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[PNG-IHDR] Image Width - 8
+[PNG-IHDR] Image Height - 12
+[PNG-IHDR] Bits Per Sample - 8
+[PNG-IHDR] Color Type - True Color
+[PNG-IHDR] Compression Type - Deflate
+[PNG-IHDR] Filter Method - Adaptive
+[PNG-IHDR] Interlace Method - No Interlace
+[PNG-tEXt] Textual Data - Software: Adobe ImageReady
+[File Type] Detected File Type Name - PNG
+[File Type] Detected File Type Long Name - Portable Network Graphics
+[File Type] Detected MIME Type - image/png
+[File Type] Expected File Name Extension - png
+[File] File Name - photoshop-8x12-rgb24.pcx
+[File] File Size - 1020 bytes
+[File] File Modified Date - 星期五 六月 13 11:01:27 +08:00 2025
+```
+### 1.11 支持PSD数据提取
+
+#### 1.11.1 主要接口
+
+```cangjie
+/*
+ * 类名 - PsdMetadataReader 
+ * 功能 - Mp4元数据读取入口
+ */
+public class PsdMetadataReader {
+    /**
+     * 从PSD文件读取元数据
+     * 参数 mp4文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从PSD输入流元数据读取
+     * 参数 mp4输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: InputStream): Metadata 
+}
+/*
+ * 类名 - PsdReader 
+ * 功能 - 读取存储在PSD文件格式数据中的元数据
+ */
+public class PsdReader {
+    /**
+     * 从PSD输入流元数据读取
+     * 参数 reader:输入码流  metadata:元数据模型
+     * 返回值 Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit 
+}
+/*
+ * 类名 - PsdReader 
+ * 功能 - 读取存储在PSD文件格式数据中的元数据
+ */
+public class PhotoshopReader <: JpegSegmentMetadataReader {
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType> 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型，parentDirectory：父类目录
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata, parentDirectory: ?Directory): Unit
+}
+/*
+ * 类名 - PhotoshopTiffHandler 
+ * 功能 - photoshop类型TIFF处理器
+ */
+public class PhotoshopTiffHandler <: ExifTiffHandler{
+    /**
+     * 功能：构造方法
+     * 参数：metadata: 元数据模型，parentDirectory：父类目录
+     */
+    public init(metadata: Metadata, parentDirectory: Directory) 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：tagOffset: tag索引, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: tiff头索引, reader: 输入流, tagId: tagId, byteCount: Int32
+     * 返回值：Unit
+     */
+    public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool
+}
+/*
+ * 类名 - PhotoshopDescriptor 
+ * 功能 - PhotoshopDescriptor
+ */
+public class PhotoshopDescriptor <: TagDescriptor<PhotoshopDirectory> {
+    /**
+     * 构造方法
+     * 参数 PhotoshopDirectory
+     */
+    public init(directory: PhotoshopDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 获取JpegQuality
+     * 返回值 ?String
+     */
+    public func getJpegQualityString(): ?String
+    /**
+     * 获取PixelAspectRatio
+     * 返回值 ?String
+     */
+    public func getPixelAspectRatioString(): ?String
+    /**
+     * 获取PrintScale
+     * 返回值 ?String
+     */
+    public func getPrintScaleDescription(): ?String 
+    /**
+     * 获取ResolutionInfo
+     * 返回值 ?String
+     */
+    public func getResolutionInfoDescription(): ?String
+    /**
+     * 获取Version
+     * 返回值 ?String
+     */
+    public func getVersionDescription(): ?String
+    /**
+     * 获取Slices
+     * 返回值 ?String
+     */
+    public func getSlicesDescription(): ?String
+    /**
+     * 获取缩略图
+     * 返回值 ?String
+     */
+    public func getThumbnailDescription(tag: Int32): ?String
+}
+/*
+ * 类名 - PsdHeaderDescriptor 
+ * 功能 - PsdHeaderDescriptor
+ */
+public class PsdHeaderDescriptor <: TagDescriptor<PsdHeaderDirectory> {
+    /**
+     * 构造方法
+     * 参数 PsdHeaderDirectory
+     */
+    public init(directory: PsdHeaderDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String 
+    /**
+     * 获取频道总数
+     * 返回值 ?String
+     */
+    public func getChannelCountDescription(): ?String 
+    /**
+     * 获取频道内比特数
+     * 返回值 ?String
+     */
+    public func getBitsPerChannelDescription(): ?String
+    /**
+     * 获取颜色模式
+     * 返回值 ?String
+     */
+    public func getColorModeDescription(): ?String
+    /**
+     * 获取图片高度
+     * 返回值 ?String
+     */
+    public func getImageHeightDescription(): ?String
+    /**
+     * 获取图片宽度
+     * 返回值 ?String
+     */
+    public func getImageWidthDescription(): ?String
+
+}
+/*
+ * 类名 - PhotoshopDirectory 
+ * 功能 - PhotoshopDirectory
+ */
+public class PhotoshopDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+    /**
+     * 功能：获取缩略图字节
+     * 返回值：Array<UInt8>
+     */
+    public func getThumbnailBytes(): ?Array<UInt8> 
+
+}
+/*
+ * 类名 - PsdHeaderDirectory 
+ * 功能 - PsdHeaderDirectory
+ */
+public class PsdHeaderDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - DuckyReader 
+ * 功能 - DuckyReader
+ */
+public class DuckyReader <: JpegSegmentMetadataReader {
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType> 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit
+}
+/*
+ * 类名 - DuckyDirectory 
+ * 功能 - DuckyDirectory
+ */
+public class DuckyDirectory <: Directory{
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+}
+/*
+ * 类名 - Knot 
+ * 功能 - photo坐标
+ */
+public class Knot {
+    /**
+     * 功能：构造方法
+     */
+    public init(Type: String)
+    /**
+     * 功能：设置坐标值
+     * 参数：index: 坐标索引, point: 坐标值
+     * 返回值：Unit
+     */
+    public func setPoint(index: Int64, point: Float64): Unit
+    /**
+     * 功能：获取坐标值
+     * 参数：坐标索引
+     * 返回值：Unit
+     */
+    public func getPoint(index: Int64): Float64
+    /**
+     * 功能：获取坐标类型
+     * 参数：
+     * 返回值：linked or unlinked
+     */
+    public func getType(): String 
+}
+
+/*
+ * 类名 - Subpath 
+ * 功能 - Subpath
+ */
+public class Subpath {
+    /**
+     * 功能：构造方法
+     */
+    public init(Type: String)
+    /**
+     * 功能：构造方法
+     * 参数：Type: String
+     */
+    public init(Type: String)
+    /**
+     * 功能：添加坐标
+     * 参数：knot: Knot
+     * 返回值：
+     */
+    public func add(knot: Knot): Unit
+    /**
+     * 功能：获取坐标个数
+     * 参数：
+     * 返回值：坐标个数
+     */
+    public func size(): Int64
+    /**
+     * 功能：获取坐标列表
+     * 参数：
+     * 返回值：Iterable<Knot>
+     */
+    public func getKnots(): Iterable<Knot>
+    /**
+     * 功能：获取坐标类型
+     * 参数：
+     * 返回值：linked or unlinked
+     */
+    public func getType(): String 
+}
+```
+#### 1.12.2 示例
+
+```cangjie
+import std.fs.*
+import std.fs.Directory as stdFsDirectory
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+    var fpath:String = "./withIptcPhotoshop6.jpg"
+    var f = File(fpath,Read);
+    var medatadata = Mp4MetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[JPEG] Compression Type - Baseline
+[JPEG] Data Precision - 8 bits
+[JPEG] Image Height - 100 pixels
+[JPEG] Image Width - 110 pixels
+[JPEG] Number of Components - 3
+[JPEG] Component 1 - Y component: Quantization table 0, Sampling factors 1 horiz/1 vert
+[JPEG] Component 2 - Cb component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[JPEG] Component 3 - Cr component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[Huffman] Number of Tables - 4 Huffman tables
+[Photoshop] Resolution Info - 108x108 DPI
+[Photoshop] Global Angle - 120
+[Photoshop] Global Altitude - 30
+[Photoshop] Print Flags - 0 0 0 0 0 0 0 0 1
+[Photoshop] Copyright Flag - No
+[Photoshop] Print Flags Information - 0 1 0 0 0 0 0 0 0 2
+[Photoshop] Color Halftoning Information - [72 values]
+[Photoshop] Color Transfer Functions - [112 values]
+[Photoshop] Grid and Guides Information - 0 0 0 1 0 0 2 64 0 0 2 64 0 0 0 0
+[Photoshop] URL List - 0
+[Photoshop] Slices - wizard (0,0,100,110) 1 Slices
+[Photoshop] ICC Untagged Profile - 1
+[Photoshop] Seed Number - 1
+[Photoshop] Thumbnail Data - JpegRGB, 110x100, Decomp 33200 bytes, 1572865 bpp, 4364 bytes
+[Photoshop] Version Info - 1 (Adobe Photoshop, Adobe Photoshop 6.0) 1
+[Photoshop] Plug-in 1 Data - [1154 values]
+[Photoshop] Plug-in 2 Data - [1188 values]
+[Photoshop] JPEG Quality - 7 (Medium), Standard format,  3 scans
+[IPTC] Application Record Version - 2
+[IPTC] Caption/Abstract - Caption PS6
+[IPTC] Caption Writer/Editor - CaptionWriter
+[IPTC] Headline - Headline
+[IPTC] Special Instructions - Special Instr.
+[IPTC] By-line - Byline
+[IPTC] By-line Title - BylineTitle
+[IPTC] Credit - Credits
+[IPTC] Source - Source
+[IPTC] Object Name - ObjectName
+[IPTC] City - City
+[IPTC] Province/State - State
+[IPTC] Country/Primary Location Name - Country
+[IPTC] Original Transmission Reference - Transmission
+[IPTC] Category - Cat
+[IPTC] Supplemental Category(s) - Supl. Category1 Supl. Category2
+[IPTC] Copyright Notice - Copyright
+[File Type] Detected File Type Name - JPEG
+[File Type] Detected File Type Long Name - Joint Photographic Experts Group
+[File Type] Detected MIME Type - image/jpeg
+[File Type] Expected File Name Extension - jpg
+[File] File Name - withIptcPhotoshop6.jpg
+[File] File Size - 13260 bytes
+[File] File Modified Date - 星期五 六月 13 17:05:48 +08:00 2025
+```

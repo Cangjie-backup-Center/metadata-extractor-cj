@@ -31,6 +31,14 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 
 - 🚀 支持GIF元数据提取功能
 
+- 🚀 支持ICO元数据提取功能
+
+- 🚀 支持WEBP元数据提取功能
+
+- 🚀 支持PCX元数据提取功能
+
+- 🚀 支持PSD元数据提取功能
+
 
 ## 软件架构
 
@@ -414,6 +422,272 @@ main () {
 [File] File Name - mspaint-10x10.gif
 [File] File Size - 821 bytes
 [File] File Modified Date - 星期一 四月 21 10:52:44 +08:00 2025
+```
+
+#### ICO元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.ico.*
+
+main () {
+    var fpath:String = "./1.ico"
+    var f = File(fpath,Read);
+    var medatadata = IcoMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 1640
+[ICO] Image Offset Bytes - 166
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 744
+[ICO] Image Offset Bytes - 1806
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - 16 colours
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 4
+[ICO] Image Size Bytes - 296
+[ICO] Image Offset Bytes - 2550
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 3752
+[ICO] Image Offset Bytes - 2846
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 2216
+[ICO] Image Offset Bytes - 6598
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 8
+[ICO] Image Size Bytes - 1384
+[ICO] Image Offset Bytes - 8814
+[ICO] Image Type - Icon
+[ICO] Image Width - 128 pixels
+[ICO] Image Height - 128 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 67624
+[ICO] Image Offset Bytes - 10198
+[ICO] Image Type - Icon
+[ICO] Image Width - 48 pixels
+[ICO] Image Height - 48 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 9640
+[ICO] Image Offset Bytes - 77822
+[ICO] Image Type - Icon
+[ICO] Image Width - 32 pixels
+[ICO] Image Height - 32 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 4264
+[ICO] Image Offset Bytes - 87462
+[ICO] Image Type - Icon
+[ICO] Image Width - 16 pixels
+[ICO] Image Height - 16 pixels
+[ICO] Colour Palette Size - No palette
+[ICO] Colour Planes - 1
+[ICO] Bits Per Pixel - 32
+[ICO] Image Size Bytes - 1128
+[ICO] Image Offset Bytes - 91726
+[File Type] Detected File Type Name - ICO
+[File Type] Detected File Type Long Name - Windows Icon
+[File Type] Detected MIME Type - image/x-icon
+[File Type] Expected File Name Extension - ico
+[File] File Name - 1.ico
+[File] File Size - 92854 bytes
+[File] File Modified Date - 星期五 六月 13 10:38:50 +08:00 2025
+```
+
+#### WEBP元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.webp.*
+
+main () {
+    var fpath:String = "./withIptcExifGps.webp"
+    var f = File(fpath,Read);
+    var medatadata = WebpMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[JPEG] Compression Type - Progressive, Huffman
+[JPEG] Data Precision - 8 bits
+[JPEG] Image Height - 400 pixels
+[JPEG] Image Width - 600 pixels
+[JPEG] Number of Components - 3
+[JPEG] Component 1 - Y component: Quantization table 0, Sampling factors 1 horiz/1 vert
+[JPEG] Component 2 - Cb component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[JPEG] Component 3 - Cr component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[Huffman] Number of Tables - 1 Huffman table
+[File Type] Detected File Type Name - JPEG
+[File Type] Detected File Type Long Name - Joint Photographic Experts Group
+[File Type] Detected MIME Type - image/jpeg
+[File Type] Expected File Name Extension - jpg
+[File] File Name - withIptcExifGps.webp
+[File] File Size - 38052 bytes
+[File] File Modified Date - 星期五 六月 13 10:51:34 +08:00 2025
+```
+
+#### PCX元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.pcx.*
+
+main () {
+    var fpath:String = "./photoshop-8x12-rgb24.pcx"
+    var f = File(fpath,Read);
+    var medatadata = PcxMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[PNG-IHDR] Image Width - 8
+[PNG-IHDR] Image Height - 12
+[PNG-IHDR] Bits Per Sample - 8
+[PNG-IHDR] Color Type - True Color
+[PNG-IHDR] Compression Type - Deflate
+[PNG-IHDR] Filter Method - Adaptive
+[PNG-IHDR] Interlace Method - No Interlace
+[PNG-tEXt] Textual Data - Software: Adobe ImageReady
+[File Type] Detected File Type Name - PNG
+[File Type] Detected File Type Long Name - Portable Network Graphics
+[File Type] Detected MIME Type - image/png
+[File Type] Expected File Name Extension - png
+[File] File Name - photoshop-8x12-rgb24.pcx
+[File] File Size - 1020 bytes
+[File] File Modified Date - 星期五 六月 13 11:01:27 +08:00 2025
+```
+
+#### PSD元数据提取功能
+```cangjie
+import std.fs.*
+import std.fs.Directory as stdFsDirectory
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+    var fpath:String = "./withIptcPhotoshop6.jpg"
+    var f = File(fpath,Read);
+    var medatadata = Mp4MetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[06-13 17:05:50] INFO - [JPEG] Compression Type - Baseline
+[06-13 17:05:50] INFO - [JPEG] Data Precision - 8 bits
+[06-13 17:05:50] INFO - [JPEG] Image Height - 100 pixels
+[06-13 17:05:50] INFO - [JPEG] Image Width - 110 pixels
+[06-13 17:05:50] INFO - [JPEG] Number of Components - 3
+[06-13 17:05:50] INFO - [JPEG] Component 1 - Y component: Quantization table 0, Sampling factors 1 horiz/1 vert
+[JPEG] Component 2 - Cb component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[JPEG] Component 3 - Cr component: Quantization table 1, Sampling factors 1 horiz/1 vert
+[Huffman] Number of Tables - 4 Huffman tables
+[Photoshop] Resolution Info - 108x108 DPI
+[Photoshop] Global Angle - 120
+[Photoshop] Global Altitude - 30
+[Photoshop] Print Flags - 0 0 0 0 0 0 0 0 1
+[Photoshop] Copyright Flag - No
+[Photoshop] Print Flags Information - 0 1 0 0 0 0 0 0 0 2
+[Photoshop] Color Halftoning Information - [72 values]
+[Photoshop] Color Transfer Functions - [112 values]
+[Photoshop] Grid and Guides Information - 0 0 0 1 0 0 2 64 0 0 2 64 0 0 0 0
+[Photoshop] URL List - 0
+[Photoshop] Slices - wizard (0,0,100,110) 1 Slices
+[Photoshop] ICC Untagged Profile - 1
+[Photoshop] Seed Number - 1
+[Photoshop] Thumbnail Data - JpegRGB, 110x100, Decomp 33200 bytes, 1572865 bpp, 4364 bytes
+[Photoshop] Version Info - 1 (Adobe Photoshop, Adobe Photoshop 6.0) 1
+[Photoshop] Plug-in 1 Data - [1154 values]
+[Photoshop] Plug-in 2 Data - [1188 values]
+[Photoshop] JPEG Quality - 7 (Medium), Standard format,  3 scans
+[IPTC] Application Record Version - 2
+[IPTC] Caption/Abstract - Caption PS6
+[IPTC] Caption Writer/Editor - CaptionWriter
+[IPTC] Headline - Headline
+[IPTC] Special Instructions - Special Instr.
+[IPTC] By-line - Byline
+[IPTC] By-line Title - BylineTitle
+[IPTC] Credit - Credits
+[IPTC] Source - Source
+[IPTC] Object Name - ObjectName
+[IPTC] City - City
+[IPTC] Province/State - State
+[IPTC] Country/Primary Location Name - Country
+[IPTC] Original Transmission Reference - Transmission
+[IPTC] Category - Cat
+[IPTC] Supplemental Category(s) - Supl. Category1 Supl. Category2
+[IPTC] Copyright Notice - Copyright
+[File Type] Detected File Type Name - JPEG
+[File Type] Detected File Type Long Name - Joint Photographic Experts Group
+[File Type] Detected MIME Type - image/jpeg
+[File Type] Expected File Name Extension - jpg
+[File] File Name - withIptcPhotoshop6.jpg
+[File] File Size - 13260 bytes
+[File] File Modified Date - 星期五 六月 13 17:05:48 +08:00 2025
 ```
 
 ## 开源协议
