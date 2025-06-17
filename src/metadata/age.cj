@@ -3,6 +3,7 @@
  */
 package metadata_extractor4cj.metadata
 import std.time.*
+import std.convert.*
 
 
 /**
@@ -13,17 +14,17 @@ import std.time.*
  * 
  */
 public class Age {
-    private let _years: Int64
+    private let _years: Int32
 
-    private let _months: Int64
+    private let _months: Int32
 
-    private let _days: Int64
+    private let _days: Int32
 
-    private let _hours: Int64
+    private let _hours: Int32
 
-    private let _minutes: Int64
+    private let _minutes: Int32
 
-    private let _seconds: Int64
+    private let _seconds: Int32
 
     /**
      * Parses an age object from the string format used by Panasonic cameras:
@@ -33,25 +34,24 @@ public class Age {
      * @return The parsed Age object, or null if the value could not be parsed
      */
     public static func fromPanasonicString(s: String): ?Age {
-        if (Int64(s.size) != 19 || s.startsWith("9999:99:99")) {
+        if (s.size != 19 || s.startsWith("9999:99:99")) {
             return None
         }
-        
         try {
-            var dateTime = DateTime.parse(s, "yy:MM:dd HH:mm:ss")
-            let years = dateTime.year
-            let months = dateTime.monthValue
-            let days = dateTime.dayOfMonth
-            let hours = dateTime.hour
-            let minutes = dateTime.minute
-            let seconds = dateTime.second
+            let years = Int32.parse(s[0..4])
+            let months =  Int32.parse(s[5..7])
+            let days = Int32.parse(s[8..10])
+            let hours = Int32.parse(s[11..13])
+            let minutes = Int32.parse(s[14..16])
+            let seconds = Int32.parse(s[17..19])
+            println("${years} ${months} ${days} ${hours} ${minutes} ${seconds}")
             return Age(years, months, days, hours, minutes, seconds)
         } catch (ignored: Exception) {
             return None
         }
     }
 
-    public init(years: Int64, months: Int64, days: Int64, hours: Int64, minutes: Int64, seconds: Int64) {
+    public init(years: Int32, months: Int32, days: Int32, hours: Int32, minutes: Int32, seconds: Int32) {
         _years = years
         _months = months
         _days = days
@@ -60,27 +60,27 @@ public class Age {
         _seconds = seconds
     }
 
-    public func getYears(): Int64 {
+    public func getYears(): Int32 {
         return _years
     }
 
-    public func getMonths(): Int64 {
+    public func getMonths(): Int32 {
         return _months
     }
 
-    public func getDays(): Int64 {
+    public func getDays(): Int32 {
         return _days
     }
 
-    public func getHours(): Int64 {
+    public func getHours(): Int32 {
         return _hours
     }
 
-    public func getMinutes(): Int64 {
+    public func getMinutes(): Int32 {
         return _minutes
     }
 
-    public func getSeconds(): Int64 {
+    public func getSeconds(): Int32 {
         return _seconds
     }
 
@@ -99,7 +99,7 @@ public class Age {
         return result.toString()
     }
 
-    private static func appendAgePart(result: StringBuilder, num: Int64, singularName: String): Unit {
+    private static func appendAgePart(result: StringBuilder, num: Int32, singularName: String): Unit {
         if (num == 0) {
             return
         }
@@ -149,7 +149,7 @@ public class Age {
     }
 
     public func hashCode(): Int64 {
-        var result: Int64 = _years
+        var result: Int32 = _years
         result = 31 * result + _months
         result = 31 * result + _days
         result = 31 * result + _hours

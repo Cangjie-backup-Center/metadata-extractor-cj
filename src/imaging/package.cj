@@ -17,6 +17,7 @@ internal import metadata_extractor4cj.metadata.exif.*
 internal import metadata_extractor4cj.metadata.icc.*
 internal import metadata_extractor4cj.metadata.iptc.*
 internal import metadata_extractor4cj.metadata.photoshop.*
+internal import metadata_extractor4cj.metadata.webp.*
 internal import metadata_extractor4cj.lang.*
 internal import std.fs.File
 internal import std.fs.Directory as stdFsDirectory

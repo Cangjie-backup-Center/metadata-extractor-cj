@@ -41,12 +41,12 @@ public class Face {
         return _height
     }
 
-    public func getName(): String {
-        return _name.getOrThrow()
+    public func getName(): ?String {
+        return _name
     }
 
-    public func getAge(): Age {
-        return _age.getOrThrow()
+    public func getAge(): ?Age {
+        return _age
     }
 
     public func getClassTypeName(){
@@ -57,40 +57,34 @@ public class Face {
         if (refEq(this, o)) {
             return true
         }
-        let face = (o as Face).getOrThrow()
-        if (this.getClassTypeName() != face.getClassTypeName()) {
-            return false
-        }
-        
-        if (_height != face._height) {
-            return false
-        }
-        if (_width != face._width) {
-            return false
-        }
-        if (_x != face._x) {
-            return false
-        }
-        if (_y != face._y) {
-            return false
-        }
-        if (_age.isSome()) {
-            if (!_age.getOrThrow().equals(face._age.getOrThrow())) {
+        if(let Some(face) <- (o as Face)){
+            if (this.getClassTypeName() != face.getClassTypeName()) {
                 return false
             }
-        } else {
-            if (face._age.isSome()) {
+            
+            if (_height != face._height) {
                 return false
             }
-        }
-        if (_name.isSome()) {
-            if (_name.getOrThrow()!=(face._name.getOrThrow())) {
+            if (_width != face._width) {
                 return false
             }
-        } else {
-            if (face._name.isSome()) {
+            if (_x != face._x) {
                 return false
             }
+            if (_y != face._y) {
+                return false
+            }
+            if (let Some(v) <- _age  && let Some(w) <- face._age) {
+                if (!v.equals(w)) {
+                    return false
+                }
+            }
+
+            if (let Some(v) <- _name  && let Some(w) <- face._name) {
+                if (v != w) {
+                    return false
+                }
+            } 
         }
         return true
     }
@@ -100,11 +94,11 @@ public class Face {
         result = 31 * result + _y;
         result = 31 * result + _width;
         result = 31 * result + _height;
-        if(_name.isSome()){
-             result = 31 * result + Int32(_name.getOrThrow().hashCode())
+        if(let Some(v) <- _name){
+             result = 31 * result + Int32(v.hashCode())
         }
-        if(_age.isSome()){
-             result = 31 * result +  Int32(_age.getOrThrow().hashCode())
+        if(let Some(v) <- _age){
+             result = 31 * result +  Int32(v.hashCode())
         }
         return result;
     }
@@ -112,15 +106,15 @@ public class Face {
 
     public func toString():String{
         var result = StringBuilder();
-        result.append(" height: ")
-        result.append(_height)
-        if (_name.isSome()) {
-            result.append(" name: ")
-            result.append(_name)
+        result.append("x: ${_x}")
+        result.append(" y: ${_y}")
+        result.append(" width: ${_width}")
+        result.append(" height: ${_height}")
+        if (let Some(v) <- _name) {
+            result.append(" name: ${v}")
         }
-        if (_age.isSome()) {
-            result.append(" age: ")
-            result.append(_age.getOrThrow().toFriendlyString())
+        if (let Some(v) <- _age) {
+            result.append(" age: ${v.toFriendlyString()}")
         }
         return result.toString()
     }

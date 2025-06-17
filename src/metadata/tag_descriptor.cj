@@ -102,8 +102,12 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getByteLengthDescription(tagType: Int32): ?String {
-        if (let Some(bytes) <- _directory.getByteArray(tagType) &&  bytes.size == 1) {
-            return "(1 byte)"
+        if (let Some(bytes) <- _directory.getByteArray(tagType)) {
+            if(bytes.size > 1){
+                return "(${bytes.size} bytes)"
+            }else{
+                return "(1 byte)"
+            }
         }
         return None
     }

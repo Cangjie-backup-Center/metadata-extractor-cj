@@ -160,11 +160,10 @@ public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDir
     }
 
     private static func trim(s: ?String): ?String {
-        return if (s.isNone()) { 
-                None 
-            } else { 
-                s.getOrThrow().trimAscii()
-            }
+        if(let Some(v) <- s){
+            return v.trimAscii()
+        }
+        return None
     }
 
     public func getCountryDescription(): ?String {
@@ -387,23 +386,19 @@ public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDir
     }
 
     private func buildFacesDescription(faces1: ?Array<Face>): ?String {
-        if (faces1.isNone()) {
-            return None
-        }
-        let faces = faces1.getOrThrow()
-        let result = StringBuilder()
-        for (i in 0..(faces.size)) {
-            result.append("Face ")
-            result.append(i + 1)
-            result.append(": ")
-            result.append(faces[i].toString())
-            result.append("\n")
-        }
-        return if (result.size > 0) { 
-                result.toString()
-            } else { 
-                None 
+        if(let Some(faces) <- faces1){
+            let result = StringBuilder()
+            for (i in 0..(faces.size)) {
+                result.append("Face ")
+                result.append(i + 1)
+                result.append(": ")
+                result.append(faces[i].toString())
+                result.append("\n")
             }
+            return if (result.size > 0) { result.toString()} else { None }
+        }
+        return None
+
     }
 
     private static let _sceneModes: Array<String> = ["Normal", "Portrait", "Scenery", "Sports", "Night Portrait", "Program", "Aperture Priority", "Shutter Priority", "Macro", "Spot", "Manual", "Movie Preview", "Panning", "Simple", "Color Effects", "Self Portrait", "Economy", "Fireworks", "Party", "Snow", "Night Scenery", "Food", "Baby", "Soft Skin", "Candlelight", "Starry Night", "High Sensitivity", "Panorama Assist", "Underwater", "Beach", "Aerial Photo", "Sunset", "Pet", "Intelligent ISO", "Clipboard", "High Speed Continuous Shooting", "Intelligent Auto", "null", "Multi-aspect", "null", "Transform", "Flash Burst", "Pin Hole", "Film Grain", "My Color", "Photo Frame", "null", "null", "null", "null", "HDR"]
