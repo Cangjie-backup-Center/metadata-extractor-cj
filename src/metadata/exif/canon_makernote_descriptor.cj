@@ -118,9 +118,9 @@ public class CanonMakernoteDescriptor <: TagDescriptor<CanonMakernoteDirectory> 
             value++
         }
         if (isNegative) {
-            return "-" + "${Float64(value)/32.0}" + " EV"
+            return "-" + "${OtherUtil.decimalFormatMath(Float64(value)/32.0,"0.#")}" + " EV"
         } else{
-            return "" + "${Float64(value)/32.0}" + " EV"
+            return "" + "${OtherUtil.decimalFormatMath(Float64(value)/32.0,"0.#")}" + " EV"
         }
     }
 

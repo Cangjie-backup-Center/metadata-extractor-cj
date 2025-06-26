@@ -50,7 +50,7 @@ public class FileTypeDetector {
         var count = _bytesNeeded
         while (count != 0) {
             let bytesRead = byteBuffer.read(bytes)
-            if (bytesRead == -1) {
+            if (bytesRead == 0) {
                 break
             }
             count -= bytesRead

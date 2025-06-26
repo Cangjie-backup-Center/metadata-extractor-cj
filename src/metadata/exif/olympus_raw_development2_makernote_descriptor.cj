@@ -18,29 +18,29 @@ public class OlympusRawDevelopment2MakernoteDescriptor <: TagDescriptor<OlympusR
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 1075 => return getRawDevVersionDescription()
-            case 1076 => return getRawDevExposureBiasValueDescription()
-            case 1077 => return getRawDevColorSpaceDescription()
-            case 1078 => return getRawDevNoiseReductionDescription()
-            case 1079 => return getRawDevEngineDescription()
-            case 1080 => return getRawDevPictureModeDescription()
-            case 1081 => return getRawDevPmBwFilterDescription()
-            case 1082 => return getRawDevPmPictureToneDescription()
-            case 1083 => return getRawDevArtFilterDescription()
+            case 0x0000 => return getRawDevVersionDescription()
+            case 0x0100 => return getRawDevExposureBiasValueDescription()
+            case 0x0109 => return getRawDevColorSpaceDescription()
+            case 0x010a => return getRawDevNoiseReductionDescription()
+            case 0x010b => return getRawDevEngineDescription()
+            case 0x010c => return getRawDevPictureModeDescription()
+            case 0x0110 => return getRawDevPmBwFilterDescription()
+            case 0x0111 => return getRawDevPmPictureToneDescription()
+            case 0x0121 => return getRawDevArtFilterDescription()
             case _ => return super.getDescription(tagType)
         }
     }
 
     public func getRawDevVersionDescription(): ?String {
-        return getVersionBytesDescription(1075, 4)
+        return getVersionBytesDescription(OlympusRawDevelopment2MakernoteDirectory.TagRawDevVersion, 4)
     }
 
     public func getRawDevExposureBiasValueDescription(): ?String {
-        return getIndexedDescription(1076, 1, ["Color Temperature", "Gray Point"])
+        return getIndexedDescription(OlympusRawDevelopment2MakernoteDirectory.TagRawDevExposureBiasValue, 1, ["Color Temperature", "Gray Point"])
     }
 
     public func getRawDevColorSpaceDescription(): ?String {
-        return getIndexedDescription(1077, ["sRGB", "Adobe RGB", "Pro Photo RGB"])
+        return getIndexedDescription(OlympusRawDevelopment2MakernoteDirectory.TagRawDevColorSpace, ["sRGB", "Adobe RGB", "Pro Photo RGB"])
     }
 
     public func getRawDevNoiseReductionDescription(): ?String {

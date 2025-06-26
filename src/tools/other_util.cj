@@ -53,6 +53,17 @@ public class OtherUtil{
         return str.toString()
     }
 
+    public static func decimalFormatMath(num:Float64,format:String):String{
+        match(format){
+            case "0.0" => return num.format(".1")
+            case "0.#" => return num.format(".1")
+            case "0.##" => return num.format(".2")
+            case "0.###" => return num.format(".3")
+            case "0.####" => return num.format(".4")
+            case _ =>  return "${num}"
+        }
+    }
+
     public static func formatDateTimeToChinese(dateTimeInput:DateTime):String{
         var str = StringBuilder() 
         var dateTime =dateTimeInput.inTimeZone(TimeZone.Local)

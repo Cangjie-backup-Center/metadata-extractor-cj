@@ -54,7 +54,8 @@ public class GpsDescriptor <: TagDescriptor<GpsDirectory> {
 
     public func getGpsTimeStampDescription(): ?String {
         let timeComponents = _directory.getRationalArray(GpsDirectory.TAG_TIME_STAMP) ?? return None
-        return "${OtherUtil.timeTo24Hour(Int64(timeComponents[0].intValue()))}:${OtherUtil.timeTo24Hour(Int64(timeComponents[1].intValue()))}:${OtherUtil.decimalFormat(timeComponents[2].doubleValue(),"0.###")} UTC"
+        var millonsSecond = OtherUtil.decimalFormatMath(timeComponents[2].doubleValue(),"0.###")
+        return "${OtherUtil.timeTo24Hour(Int64(timeComponents[0].intValue()))}:${OtherUtil.timeTo24Hour(Int64(timeComponents[1].intValue()))}:${OtherUtil.timeTo24Hour(Int64(timeComponents[2].intValue()))}${millonsSecond[(millonsSecond.size-4)..]} UTC"
     }
     public func getGpsDestLatitudeDescription(): ?String {
         return getGeoLocationDimension(GpsDirectory.TAG_DEST_LATITUDE, GpsDirectory.TAG_DEST_LATITUDE_REF, "S")
@@ -93,9 +94,14 @@ public class GpsDescriptor <: TagDescriptor<GpsDirectory> {
     }
 
     public func getGpsDestDistanceDescription(): ?String {
-        let value = _directory.getRational(GpsDirectory.TAG_DEST_DISTANCE) ?? return None
-        let unit = getGpsDestinationReferenceDescription()
-        return "${OtherUtil.decimalFormat(value.doubleValue(),"0.##")} ${unit.getOrThrow().toAsciiLower()}"
+        if(let Some(value) <- _directory.getRational(GpsDirectory.TAG_DEST_DISTANCE)){
+            if(let Some(unit) <- getGpsDestinationReferenceDescription()){
+                return "${OtherUtil.decimalFormat(value.doubleValue(),"0.##")} ${unit.toAsciiLower()}"
+            }else{
+                return "${OtherUtil.decimalFormat(value.doubleValue(),"0.##")} unit"
+            }
+        }
+        return None
     }
 
     public func getGpsDirectionDescription(tagType: Int32): ?String {
@@ -157,7 +163,7 @@ public class GpsDescriptor <: TagDescriptor<GpsDirectory> {
         } else {
             unit.getOrThrow().toAsciiLower()
         }
-        return OtherUtil.decimalFormat(value.doubleValue(),"0.##") + " " + units
+        return OtherUtil.decimalFormatMath(value.doubleValue(),"0.#") + " " + units
     }
 
     public func getGpsMeasureModeDescription(): ?String {

@@ -301,6 +301,9 @@ public abstract class Directory{
             }
             return arr
         }
+        if(let Some(str) <- (obj as Int32)){
+            return [str]
+        }
         return None
     }
 
@@ -390,15 +393,15 @@ public abstract class Directory{
     }
 
     public open func getFloat(tagType:Int32) : ?Float32{
-        var obj = getObject(tagType)
-        if(!(obj is Unit)){
-            let op = obj as Float32
-            if(op.isSome()){
-                return op
+        if(let  Some(obj) <- getFloatObject(tagType)){
+            return obj
+        }else{
+            if(getObject(tagType) is Unit){
+                throw MetadataException("Tag '${getTagName(tagType)}' has not been set -- check using containsTag() first")
+            }else{
+                throw MetadataException("tag '${tagType}' cannot be converted to a Float32.  It is of type  .")
             }
-            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float32.  It is of type  .")
         }
-        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
     public open func getFloatObject(tagType:Int32) : ?Float32{
@@ -722,24 +725,14 @@ public abstract class Directory{
         if(nameMap.contains(tagType)){
             return nameMap.get(tagType).getOrThrow();
         }
-        let tmps = tagType.format("#x").toArray()
-        let src = Array<Byte>(6,repeat:0)
-        var datss: String
-        if (tmps.size < 6) {
-            src[0] = tmps[0]
-            src[1] = tmps[1]
-            let lengths = 6 - tmps.size
-            for (i in 2..(lengths + 2)) {
-                src[i] = "0".toArray()[0]
-            }
-            for (i in (lengths + 2)..6) {
-                src[i] = tmps[i-lengths]
-            }
-            datss = unsafe {String.fromUtf8Unchecked(src)}
-        } else {
-            datss = tagType.format("#x")
-        } 
-        return "Unknown tag (${datss})"
+        let tagTypeHex = tagType.format("#x")
+        var zero :StringBuilder = StringBuilder()
+        var tagTypeHexSize = tagTypeHex.size
+        while (tagTypeHexSize < 6){
+            zero.append("0")
+            tagTypeHexSize++
+        }
+        return "Unknown tag (${tagTypeHex[0..2]}${zero.toString()}${tagTypeHex[2..]})"
     }
     
     public open func hasTagName(tagType: Int32): Bool{

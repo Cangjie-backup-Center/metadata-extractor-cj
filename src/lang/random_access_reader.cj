@@ -201,8 +201,37 @@ public abstract class RandomAccessReader {
      * @return the 64 bit int value, between 0x0000000000000000 and 0xFFFFFFFFFFFFFFFF
      * @throws IOException the buffer does not contain enough bytes to service the request, or index is negative
      */
+    @OverflowWrapping
     public func getInt64(index: Int32): Int64 {
-        return 0
+                validateIndex(index, 8);
+
+        if (_isMotorolaByteOrder) {
+            // Motorola - MSB first
+            return  
+                    getUnsignedByte(index) << 56 |
+                    getUnsignedByte(index+1) << 48 |
+                    getUnsignedByte(index+2) << 40 |
+                    getUnsignedByte(index+3) << 32 |
+                    getUnsignedByte(index+4) << 24 |
+                    getUnsignedByte(index+5) << 16 |
+                    getUnsignedByte(index+6) << 8 |
+                    getUnsignedByte(index+7)  
+        } else {
+            // Intel ordering - LSB first
+            return 
+                    getUnsignedByte(index+7) << 56 |
+                    getUnsignedByte(index+6) << 48 |
+                    getUnsignedByte(index+5) << 40 |
+                    getUnsignedByte(index+4) << 32 |
+                    getUnsignedByte(index+3) << 24 |
+                    getUnsignedByte(index+2) << 16 |
+                    getUnsignedByte(index+1) << 8 |
+                    getUnsignedByte(index)  
+        }
+    }
+
+    private func getUnsignedByte(index:Int32):Int64{
+        return Int64(getByte(index)) & 0xFF
     }
 
     /**

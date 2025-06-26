@@ -6,7 +6,7 @@ package metadata_extractor4cj.metadata.exif
 
 public class SonyType6MakernoteDirectory <: Directory {
 
-    private static let _class_Name = "SonyType1MakernoteDirectory"
+    private static let _class_Name = "SonyType6MakernoteDirectory"
 
     public static let TAG_MAKERNOTE_THUMB_OFFSET: Int32 = 0x0513
 

@@ -6,7 +6,6 @@ package metadata_extractor4cj.imaging
 /**
  * Obtains metadata from Photoshop's PSD files.
  *
- * @author Drew Noakes https://drewnoakes.com
  */
 public class PsdMetadataReader {
 
@@ -14,6 +13,7 @@ public class PsdMetadataReader {
         let inputStream: InputStream =  BufferedInputStream(file,file.length)
         try {
             let metadata = readMetadata(inputStream)
+            FileSystemMetadataReader().read(file,metadata)
             return metadata
         } finally {
             file.close()

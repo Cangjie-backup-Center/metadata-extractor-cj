@@ -20,30 +20,28 @@ public class AppleRunTimeMakernoteDescriptor <: TagDescriptor<AppleRunTimeMakern
 
     public func getFlagsDescription(): ?String {
         try {
-            let values = _directory.getInt(AppleRunTimeMakernoteDirectory.CMTimeFlags)
-            if (values.isSome()) {
-                return None
+            if(let Some(value) <- _directory.getInt(AppleRunTimeMakernoteDirectory.CMTimeFlags)){
+                let sb = StringBuilder()
+                if ((value & 0x1) == 1) {
+                    sb.append("Valid")
+                } else {
+                    sb.append("Invalid")
+                }
+                if ((value & 0x2) != 0) {
+                    sb.append(", rounded")
+                }
+                if ((value & 0x4) != 0) {
+                    sb.append(", positive infinity")
+                }
+                if ((value & 0x8) != 0) {
+                    sb.append(", negative infinity")
+                }
+                if ((value & 0x10) != 0) {
+                    sb.append(", indefinite")
+                }
+                return sb.toString()
             }
-            let value = values.getOrThrow()
-            let sb = StringBuilder()
-            if ((value & 0x1) == 1) {
-                sb.append("Valid")
-            } else {
-                sb.append("Invalid")
-            }
-            if ((value & 0x2) != 0) {
-                sb.append(", rounded")
-            }
-            if ((value & 0x4) != 0) {
-                sb.append(", positive infinity")
-            }
-            if ((value & 0x8) != 0) {
-                sb.append(", negative infinity")
-            }
-            if ((value & 0x10) != 0) {
-                sb.append(", indefinite")
-            }
-            return sb.toString()
+            return None
         } catch (ignored: MetadataException) {
             return None
         }
@@ -51,13 +49,10 @@ public class AppleRunTimeMakernoteDescriptor <: TagDescriptor<AppleRunTimeMakern
 
     public func getValueDescription(): ?String {
         try {
-            let values = _directory.getLong(AppleRunTimeMakernoteDirectory.CMTimeValue)
-            if (values.isSome()) {
-                return None
+            if(let Some(value) <- _directory.getLong(AppleRunTimeMakernoteDirectory.CMTimeValue) && let Some(scale) <- _directory.getLong(AppleRunTimeMakernoteDirectory.CMTimeScale)){
+                return "${(value / scale)} seconds"
             }
-            let value = values.getOrThrow()
-            let scale = _directory.getLong(AppleRunTimeMakernoteDirectory.CMTimeScale)
-            return "${(value / scale.getOrThrow())} seconds"
+            return None
         } catch (ignored: MetadataException) {
             return None
         }
