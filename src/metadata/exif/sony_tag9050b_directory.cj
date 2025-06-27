@@ -134,7 +134,7 @@ public class SonyTag9050bDirectory <: SonyEncodedDataDirectoryBase {
             offset = TAG_LENS_SPEC_FEATURES
             let lensSpecFeatures = reader.getBytes(offset, 2)
             dir.setByteArray(TAG_APS_C_SIZE_CAPTURE, lensSpecFeatures)
-        } catch (e: IOException) {
+        } catch (e: Exception) {
             dir.addError(e.message)
         }
         return dir

@@ -18,10 +18,10 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 99 => return getVersionBytesDescription(99, 4)
-            case 100 => return getColorMatrix2Description()
-            case 101 => return getYCbCrCoefficientsDescription()
-            case 1 => return getOlympusLightSourceDescription()
+            case 0x0000 => return getVersionBytesDescription(99, 4)
+            case 0x0200 => return getColorMatrix2Description()
+            case 0x0601 => return getYCbCrCoefficientsDescription()
+            case 0x1000 => return getOlympusLightSourceDescription()
             case _ => return super.getDescription(tagType)
         }
     }

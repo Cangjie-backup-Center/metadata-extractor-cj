@@ -18,12 +18,12 @@ public class OlympusRawDevelopmentMakernoteDescriptor <: TagDescriptor<OlympusRa
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 99 => return getRawDevVersionDescription()
-            case 100 => return getRawDevColorSpaceDescription()
-            case 101 => return getRawDevEngineDescription()
-            case 102 => return getRawDevNoiseReductionDescription()
-            case 103 => return getRawDevEditStatusDescription()
-            case 104 => return getRawDevSettingsDescription()
+            case 0x0000 => return getRawDevVersionDescription()
+            case 0x0108 => return getRawDevColorSpaceDescription()
+            case 0x0109 => return getRawDevEngineDescription()
+            case 0x010a => return getRawDevNoiseReductionDescription()
+            case 0x010b => return getRawDevEditStatusDescription()
+            case 0x010c => return getRawDevSettingsDescription()
             case _ => return super.getDescription(tagType)
         }
     }

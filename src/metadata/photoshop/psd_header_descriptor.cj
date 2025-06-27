@@ -18,11 +18,11 @@ public class PsdHeaderDescriptor <: TagDescriptor<PsdHeaderDirectory> {
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 107 => return getChannelCountDescription()
-            case 108 => return getBitsPerChannelDescription()
-            case 109 => return getColorModeDescription()
-            case 110 => return getImageHeightDescription()
-            case 111 => return getImageWidthDescription()
+            case 1 => return getChannelCountDescription()
+            case 4 => return getBitsPerChannelDescription()
+            case 5 => return getColorModeDescription()
+            case 2 => return getImageHeightDescription()
+            case 3 => return getImageWidthDescription()
             case _ => return super.getDescription(tagType)
         }
     }

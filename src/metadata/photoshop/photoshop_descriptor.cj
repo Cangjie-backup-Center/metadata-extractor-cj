@@ -82,7 +82,7 @@ public class PhotoshopDescriptor <: TagDescriptor<PhotoshopDirectory> {
             if(let Some(bytes) <- _directory.getByteArray(PhotoshopDirectory.TAG_PIXEL_ASPECT_RATIO)){
                 let reader = ByteArrayReader(bytes)
                 let d = reader.getDouble64(4)
-                return d.toString()
+                return "${OtherUtil.decimalFormatMath(d, "0.0")}"
             }
             return None
         } catch (e: Exception) {
@@ -99,7 +99,7 @@ public class PhotoshopDescriptor <: TagDescriptor<PhotoshopDirectory> {
                 let locY = reader.getFloat32(6)
                 let scale = reader.getFloat32(10)
                 match (style) {
-                    case 0 => return "Centered, Scale ${Float64(scale)}"
+                    case 0 => return "Centered, Scale ${OtherUtil.decimalFormatMath(Float64(scale),"0.#")}"
                     case 1 => return "Size to fit"
                     case 2 => return "User defined, X:${locX} Y:${locY}, Scale:${scale}"
                     case _ => return "Unknown ${style},  X:${locX} Y:${locY}, Scale:${scale}"

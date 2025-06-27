@@ -20,16 +20,14 @@ public class SonyTag9050bDescriptor <: TagDescriptor<SonyTag9050bDirectory> {
     }
 
     public func getInternalSerialNumberDescription(): ?String {
-        let valuees = _directory.getIntArray(SonyTag9050bDirectory.TAG_INTERNAL_SERIAL_NUMBER)
-        if (valuees.isNone()) {
-            return None
+        if(let Some(values) <- _directory.getIntArray(SonyTag9050bDirectory.TAG_INTERNAL_SERIAL_NUMBER)){
+            let sn = StringBuilder()
+            for (value in values) {
+                sn.append(value.format("02x"))
+            }
+            return sn.toString()
         }
-        let values = valuees.getOrThrow()
-        let sn = StringBuilder()
-        for (value in values) {
-            sn.append(value.format("x"))
-        }
-        return sn.toString()
+        return None
     }
 
     public func getSonyExposureTimeDescription(): ?String {

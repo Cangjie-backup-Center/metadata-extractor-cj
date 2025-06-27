@@ -46,7 +46,7 @@ public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteD
         }
         let values = valuees.getOrThrow()
         let year = Int32(values[0]) * 256 + Int32(values[1])
-        return "${year}:${values[2]}:${values[3]} ${values[4]}:${values[5]}:${values[6]}"
+        return "${year.format("04")}:${values[2].format("02")}:${values[3].format("02")} ${values[4].format("02")}:${values[5].format("02")}:${values[6].format("02")}"
     }
 
     public func getHighISONoiseReductionDescription(): ?String {
@@ -62,7 +62,7 @@ public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteD
     }
 
     public func getShootingModeDescription(): ?String {
-        return getBitFlagDescription(NikonType2MakernoteDirectory.TAG_SHOOTING_MODE, [["Single Frame", "Continuous"], "Delay", "null", "PC Control", "Exposure Bracketing", "Auto ISO", "White-Balance Bracketing", "IR Control"])
+        return getBitFlagDescription(NikonType2MakernoteDirectory.TAG_SHOOTING_MODE, [["Single Frame", "Continuous"], "Delay", Option<String>.None, "PC Control", "Exposure Bracketing", "Auto ISO", "White-Balance Bracketing", "IR Control"])
     }
 
     public func getLensTypeDescription(): ?String {
@@ -106,22 +106,23 @@ public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteD
     }
 
     public func getAutoFocusPositionDescription(): ?String {
-        let valuees = _directory.getIntArray(NikonType2MakernoteDirectory.TAG_AF_FOCUS_POSITION)
-        if (valuees.isNone()) {
-            return None
+        if(let Some(values) <- _directory.getIntArray(NikonType2MakernoteDirectory.TAG_AF_FOCUS_POSITION)){
+            if (Int64(values.size) != 4 || values[0] != 0 || values[2] != 0 || values[3] != 0) {
+                if(let Some(v) <- _directory.getString(NikonType2MakernoteDirectory.TAG_AF_FOCUS_POSITION)){
+                    return "Unknown (${v})"
+                }
+                return "Unknown (null)"
+            }
+            match (values[1]) {
+                case 0 => return "Centre"
+                case 1 => return "Top"
+                case 2 => return "Bottom"
+                case 3 => return "Left"
+                case 4 => return "Right"
+                case _ => return "Unknown (" + "${values[1]}" + ")"
+            }
         }
-        let values = valuees.getOrThrow()
-        if (Int64(values.size) != 4 || values[0] != 0 || values[2] != 0 || values[3] != 0) {
-            return "Unknown (" + "${_directory.getString(NikonType2MakernoteDirectory.TAG_AF_FOCUS_POSITION)}" + ")"
-        }
-        match (values[1]) {
-            case 0 => return "Centre"
-            case 1 => return "Top"
-            case 2 => return "Bottom"
-            case 3 => return "Left"
-            case 4 => return "Right"
-            case _ => return "Unknown (" + "${values[1]}" + ")"
-        }
+        return None
     }
 
     public func getDigitalZoomDescription(): ?String {
@@ -175,15 +176,18 @@ public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteD
     }
 
     public func getIsoSettingDescription(): ?String {
-        let values = _directory.getIntArray(NikonType2MakernoteDirectory.TAG_ISO_1)
-        if (values.isNone()) {
-            return None
+        if(let Some(value) <-_directory.getIntArray(NikonType2MakernoteDirectory.TAG_ISO_1)){
+            if (value[0] != 0 || value[1] == 0) {
+                if(let Some(v) <- _directory.getString(NikonType2MakernoteDirectory.TAG_ISO_1)){
+                    return "Unknown (${v})"
+                }else{
+                    return "Unknown (null)"
+                }
+                
+            }
+            return "ISO " + "${value[1]}"
         }
-        let value = values.getOrThrow()
-        if (value[0] != 0 || value[1] == 0) {
-            return "Unknown (" + "${_directory.getString(NikonType2MakernoteDirectory.TAG_ISO_1)}" + ")"
-        }
-        return "ISO " + "${value[1]}"
+        return None
     }
 
     public func getLensDescription(): ?String {
@@ -191,11 +195,13 @@ public class NikonType2MakernoteDescriptor <: TagDescriptor<NikonType2MakernoteD
     }
 
     public func getLensFocusDistance(): ?String {
-        let values = (_directory as NikonType2MakernoteDirectory).getOrThrow().getDecryptedIntArray(NikonType2MakernoteDirectory.TAG_LENS_DATA)
-        if (values.isNone() || values.getOrThrow().size < 11) {
-            return None
+        if(let Some(values) <- (_directory as NikonType2MakernoteDirectory).getOrThrow().getDecryptedIntArray(NikonType2MakernoteDirectory.TAG_LENS_DATA)){
+            if (values.size < 11) {
+                return None
+            }
+            return "${OtherUtil.decimalFormatMath(getDistanceInMeters(values[10]),"0.##")}m"
         }
-        return "${getDistanceInMeters(values.getOrThrow()[10])}m"
+        return None
     }
 
     public func getHueAdjustmentDescription(): ?String {

@@ -92,14 +92,16 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
         }
     }
 
+    @OverflowWrapping
     public func getColorTemperatureDescription(): ?String {
-        let values = _directory.getInteger(SonyType1MakernoteDirectory.TAG_COLOR_TEMPERATURE)
-        if (values.isNone()) {
-            return None
+        if(let Some(value) <-  _directory.getInteger(SonyType1MakernoteDirectory.TAG_COLOR_TEMPERATURE)){
+            if(value == 0){
+                return "Auto"
+            }
+            let kelvin = (value & 0x00FF0000) >> 8 | (value & Int32(0xFF000000)) >> 24
+            return "${kelvin} K"
         }
-        let value = values.getOrThrow()
-        let kelvin = (Int64(value >> 8) & 0x00FF0000) | ((Int64(value) & 0xFF000000) >> 24)
-        return "${kelvin} K"
+        return None
     }
 
     public func getZoneMatchingDescription(): ?String {
@@ -216,14 +218,13 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
             case 33 => return "Food"
             case 34 => return "Panorama"
             case 35 => return "Handheld Night Shot"
-            case 36 => return "Anti MotionBlur"
+            case 36 => return "Anti Motion Blur"
             case 37 => return "Pet"
             case 38 => return "Backlight Correction HDR"
             case 39 => return "Superior Auto"
             case 40 => return "Background Defocus"
             case 41 => return "Soft Skin"
             case 42 => return "3D Image"
-            case 43 => return "Food"
             case 0xFFFF => return "N/A"
             case _ => return "Unknown (" + "${value}" + ")"
         }
@@ -392,7 +393,7 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
     }
 
     public func getAFPointSelectedDescription(): ?String {
-        return getIndexedDescription(SonyType1MakernoteDirectory.TAG_AF_POINT_SELECTED, ["Auto", "Center", "Top", "Upper-right", "Right", "Lower-right", "Bottom", "Lower-left", "Left", "Upper-left	", "Far Right", "Far Left", "Upper-middle", "Near Right", "Lower-middle", "Near Left", "Upper Far Right", "Lower Far Right", "Lower Far Left", "Upper Far Left"])
+        return getIndexedDescription(SonyType1MakernoteDirectory.TAG_AF_POINT_SELECTED, ["Auto", "Center", "Top", "Upper-right", "Right", "Lower-right", "Bottom", "Lower-left", "Left", "Upper-left	  	", "Far Right", "Far Left", "Upper-middle", "Near Right", "Lower-middle", "Near Left", "Upper Far Right", "Lower Far Right", "Lower Far Left", "Upper Far Left"])
     }
 
     public func getSonyModelIdDescription(): ?String {
@@ -446,7 +447,7 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
             case 303 => return "SLT - A58"
             case 305 => return "NEX - 3N"
             case 306 => return "ILCE-7"
-            case 307 => return "NEX-5N"
+            case 307 => return "NEX-5T"
             case 308 => return "DSC-RX100M2"
             case 309 => return "DSC-RX10"
             case 310 => return "DSC-RX1R"
@@ -466,16 +467,16 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
             case 350 => return "ILCE-7SM2"
             case 353 => return "ILCA-68"
             case 354 => return "ILCA-99M2"
-            case 355 => return "DSC-RX100M5"
-            case 356 => return "DSC-RX100M5A"
+            case 355 => return "DSC-RX10M3"
+            case 356 => return "DSC-RX100M5"
             case 357 => return "ILCE-6300"
             case 358 => return "ILCE-9"
             case 360 => return "ILCE-6500"
             case 362 => return "ILCE-7RM3"
             case 363 => return "ILCE-7M3"
             case 364 => return "DSC-RX0"
-            case 365 => return "DSC-RX100M6"
-            case 366 => return "DSC-RX100M7"
+            case 365 => return "DSC-RX10M4"
+            case 366 => return "DSC-RX100M6"
             case 367 => return "DSC-HX99"
             case 369 => return "DSC-RX100M5A"
             case 371 => return "ILCE-6400"

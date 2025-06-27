@@ -187,7 +187,7 @@ public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDir
     }
 
     public func getBracketSettingsDescription(): ?String {
-        return getIndexedDescription(PanasonicMakernoteDirectory.TAG_BRACKET_SETTINGS, ["No Bracket", "3 Images, Sequence 0/-/+", "3 Images, Sequence -/0/+", "5 Images, Sequence 0/-/+ ", "5 Images, Sequence -/0/+", "7 Images, Sequence 0/-/+", "7 Images, Sequence -/0/+"])
+        return getIndexedDescription(PanasonicMakernoteDirectory.TAG_BRACKET_SETTINGS, ["No Bracket", "3 Images, Sequence 0/-/+", "3 Images, Sequence -/0/+", "5 Images, Sequence 0/-/+", "5 Images, Sequence -/0/+", "7 Images, Sequence 0/-/+", "7 Images, Sequence -/0/+"])
     }
 
     public func getFlashCurtainDescription(): ?String {
@@ -253,7 +253,7 @@ public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDir
 
     public func getPitchAngleDescription(): ?String {
         let value = _directory.getInteger(PanasonicMakernoteDirectory.TAG_PITCH_ANGLE) ?? return None
-        return OtherUtil.decimalFormat(Float64(value) / 10.0, "0.#")
+        return OtherUtil.decimalFormatMath(-Float64(value) / 10.0, "0.#")
     }
 
     public func getSweepPanoramaDirectionDescription(): ?String {
@@ -320,7 +320,7 @@ public class PanasonicMakernoteDescriptor <: TagDescriptor<PanasonicMakernoteDir
 
     public func getUptimeDescription(): ?String {
         let value = _directory.getInteger(PanasonicMakernoteDirectory.TAG_UPTIME) ?? return None
-        return "${Float64(value) / 100.0}" + " s"
+        return "${OtherUtil.decimalFormatMath(Float64(value) / 100.0,"0.##")}" + " s"
     }
 
     public func getBurstModeDescription(): ?String {

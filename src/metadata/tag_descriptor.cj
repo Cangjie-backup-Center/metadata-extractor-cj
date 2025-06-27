@@ -128,7 +128,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
 
     protected func getFormattedInt(tagType: Int32, format: String): ?String {
         if(let Some(value) <- _directory.getInteger(tagType)){
-            return value.format(format)
+            return "${value} EV"
         }
         return None
     }
@@ -156,12 +156,13 @@ public open class TagDescriptor<T> <: ITagDescriptor {
 
     protected func getBitFlagDescription(tagType: Int32, labels: Array<Any>): ?String {
         if(let Some(value) <- _directory.getInteger(tagType)){
+            var tmpValue = value
             let parts = ArrayList<String>()
             var bitIndex = 0
             while (labels.size > bitIndex) {
                 let labelObj = Some(labels[bitIndex])
                 if (let Some(v) <- labelObj) {
-                    let isBitSet = (value & 1) == 1
+                    let isBitSet = (tmpValue & 1) == 1
                     if (v is Array<String>) {
                         let labelPair = (v as Array<String>)??[]
                         if (!(labelPair.size == 2)) {
@@ -169,11 +170,11 @@ public open class TagDescriptor<T> <: ITagDescriptor {
                         }
                         parts.add(labelPair[if (isBitSet) { 1 } else { 0 }])
                     } 
-                    if(isBitSet){
+                    if(isBitSet && v is String){
                         parts.add((v as String)??"")
                     }
                 }
-                var value = value >> 1
+                tmpValue = tmpValue >> 1
                 bitIndex++
             }
             return StringUtil.join(parts,", ")
@@ -217,20 +218,20 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected static func getFStopDescription(fStop: Float64): String {
-        return "f/" +  OtherUtil.decimalFormat(fStop,"0.0")
+        return "f/" +  OtherUtil.decimalFormatMath(fStop,"0.0")
     }
 
     protected static func getFocalLengthDescription(mm: Float64): String {
-        return OtherUtil.decimalFormat(mm,"0.#") + " mm"
+        return OtherUtil.decimalFormatMath(mm,"0.#") + " mm"
     }
 
     protected func getLensSpecificationDescription(tag: Int32): ?String {
         if(let Some(values) <- _directory.getRationalArray(tag)){
             if (Int64(values.size) != 4 || (values[0].isZero() && values[2].isZero())) {
-                return ""
+                return None
             }
             let sb = StringBuilder()
-            if (refEq(values[0], values[1])) {
+            if (values[0].equals(values[1])) {
                 sb.append(values[0].toSimpleString(true))
                 sb.append("mm")
             } else {
@@ -241,13 +242,13 @@ public open class TagDescriptor<T> <: ITagDescriptor {
             }
             if (!values[2].isZero()) {
                 sb.append(r' ')
-                if (refEq(values[2], values[3])) {
+                if (values[2].equals(values[3])) {
                     sb.append(getFStopDescription(values[2].doubleValue()))
                 } else {
                     sb.append("f/")
-                    sb.append(OtherUtil.decimalFormat(values[2].doubleValue(),"0.0"))
+                    sb.append(OtherUtil.decimalFormatMath(values[2].doubleValue(),"0.0"))
                     sb.append(r'-')
-                    sb.append(OtherUtil.decimalFormat(values[3].doubleValue(),"0.0"))
+                    sb.append(OtherUtil.decimalFormatMath(values[3].doubleValue(),"0.0"))
                 }
             }
             return sb.toString()
@@ -260,8 +261,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getShutterSpeedDescription(tag: Int32): ?String {
-        if(let Some(v) <- _directory.getRational(tag)){
-            var apexValue =  v.floatValue()
+        if(let Some(apexValue) <- _directory.getFloatObject(tag)){
             if (apexValue <= 1.0) {
                 let apexPower = Float64(1.0 / (exp(apexValue * Float32(log(2.0)))))
                 let apexPower10 = round(Float64(apexPower) * 10.0)
@@ -278,7 +278,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     protected func getEncodedTextDescription(tagType: Int32): ?String {
         if(let Some(commentBytes) <- _directory.getByteArray(tagType)){
             if (Int64(commentBytes.size) == 0) {
-                return None
+                return ""
             }
             let encodingMap: Map<String, String> = HashMap<String, String>()
             encodingMap.add("ASCII", "UTF-8")

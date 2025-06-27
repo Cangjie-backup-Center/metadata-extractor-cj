@@ -18,19 +18,19 @@ public class OlympusEquipmentMakernoteDescriptor <: TagDescriptor<OlympusEquipme
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 1 => return getEquipmentVersionDescription()
-            case 2 => return getCameraType2Description()
-            case 3 => return getFocalPlaneDiagonalDescription()
-            case 4 => return getBodyFirmwareVersionDescription()
-            case 5 => return getLensTypeDescription()
-            case 6 => return getLensFirmwareVersionDescription()
-            case 7 => return getMaxApertureAtMinFocalDescription()
-            case 8 => return getMaxApertureAtMaxFocalDescription()
-            case 9 => return getMaxApertureDescription()
-            case 10 => return getLensPropertiesDescription()
-            case 11 => return getExtenderDescription()
-            case 12 => return getFlashTypeDescription()
-            case 13 => return getFlashModelDescription()
+            case 0x0000 => return getEquipmentVersionDescription()
+            case 0x0100 => return getCameraType2Description()
+            case 0x0103 => return getFocalPlaneDiagonalDescription()
+            case 0x0104 => return getBodyFirmwareVersionDescription()
+            case 0x0201 => return getLensTypeDescription()
+            case 0x0204 => return getLensFirmwareVersionDescription()
+            case 0x0205 => return getMaxApertureAtMinFocalDescription()
+            case 0x0206 => return getMaxApertureAtMaxFocalDescription()
+            case 0x020A => return getMaxApertureDescription()
+            case 0x020B => return getLensPropertiesDescription()
+            case 0x0301 => return getExtenderDescription()
+            case 0x1000 => return getFlashTypeDescription()
+            case 0x1001 => return getFlashModelDescription()
             case _ => return super.getDescription(tagType)
         }
     }

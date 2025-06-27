@@ -154,6 +154,6 @@ public class JpegSegmentType{
 
     
     public func toString() :String{
-        return "name: ${_enum_name}, value: ${_enum_ordinal}, byteValue: ${byteValue}, canContainMetadata: ${canContainMetadata}"
+        return "${_enum_name}"
     }
 }

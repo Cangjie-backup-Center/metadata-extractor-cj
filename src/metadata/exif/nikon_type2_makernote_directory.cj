@@ -348,7 +348,7 @@ public class NikonType2MakernoteDirectory <: Directory {
         var datas = getIntArray(tagType)
         var serials = getInteger(TAG_CAMERA_SERIAL_NUMBER)
         var counts = getInteger(TAG_EXPOSURE_SEQUENCE_NUMBER)
-
+        
         if (datas.isNone() || serials.isNone() || counts.isNone()) {
             return None
         }

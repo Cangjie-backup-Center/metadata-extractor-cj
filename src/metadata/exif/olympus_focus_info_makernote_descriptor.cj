@@ -18,17 +18,17 @@ public class OlympusFocusInfoMakernoteDescriptor <: TagDescriptor<OlympusFocusIn
 
     public override func getDescription(tagType: Int32): ?String {
         match (tagType) {
-            case 1 => return getFocusInfoVersionDescription()
-            case 2 => return getAutoFocusDescription()
-            case 3 => return getFocusDistanceDescription()
-            case 4 => return getAfPointDescription()
-            case 5 => return getExternalFlashDescription()
-            case 6 => return getExternalFlashBounceDescription()
-            case 7 => return getExternalFlashZoomDescription()
-            case 8 => return getManualFlashDescription()
-            case 9 => return getMacroLedDescription()
-            case 10 => return getSensorTemperatureDescription()
-            case 11 => return getImageStabilizationDescription()
+            case 0x0000 => return getFocusInfoVersionDescription()
+            case 0x0209 => return getAutoFocusDescription()
+            case 0x0305 => return getFocusDistanceDescription()
+            case 0x0308 => return getAfPointDescription()
+            case 0x1201 => return getExternalFlashDescription()
+            case 0x1204 => return getExternalFlashBounceDescription()
+            case 0x1205 => return getExternalFlashZoomDescription()
+            case 0x1209 => return getManualFlashDescription()
+            case 0x120A => return getMacroLedDescription()
+            case 0x1500 => return getSensorTemperatureDescription()
+            case 0x1600 => return getImageStabilizationDescription()
             case _ => return super.getDescription(tagType)
         }
     }
