@@ -86,7 +86,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
     }
 
     public func getExposureModeDescription(): ?String {
-        return getIndexedDescription(OlympusCameraSettingsMakernoteDirectory.TagExposureMode, 1, ["Program", "Aperture-priority AE", "Shutter speed priority", "Program-shift"])
+        return getIndexedDescription(OlympusCameraSettingsMakernoteDirectory.TagExposureMode, 1, ["Manual", "Program", "Aperture-priority AE", "Shutter speed priority", "Program-shift"])
     }
 
     public func getAeLockDescription(): ?String {
@@ -170,11 +170,10 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
                 if (((value1 >> 8) & 1) > 0) {
                     sb.append("AF sensor, ")
                 }
-                //todo
-                //sb.setLength(Int64(Int64(sb.size) - 2))
+                return String.fromUtf8(sb.toString().toArray()[..sb.size - 2])
             }
         }
-        return sb.toString()
+        return None
     }
 
     public func getFocusProcessDescription(): ?String {
@@ -261,7 +260,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
             }
             return "(${p1}%%,${p2}%%) (${p3}%%,${p4}%%)"
         }
-        return None
+        return "n/a"
     }
 
     public func getAfFineTuneDescription(): ?String {
@@ -884,7 +883,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
 
     public func getManometerPressureDescription(): ?String {
         if(let Some(value) <- _directory.getInteger(OlympusCameraSettingsMakernoteDirectory.TagManometerPressure)){
-            return "${OtherUtil.decimalFormat(Float64(value / 10),"0.##")} kPa"
+            return "${OtherUtil.decimalFormat(Float64(value) / 10.0,"0.#")} kPa"
         }
         return None
     }
@@ -894,7 +893,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
             if (values.size < 2) {
                 return None
             }
-            return "${OtherUtil.decimalFormat(Float64(values[0]/ 10),"0.##")} m, ${OtherUtil.decimalFormat(Float64(values[1]/ 10),"0.##")} ft"
+            return "${OtherUtil.decimalFormat(Float64(values[0])/ 10.0,"0.#")} m, ${OtherUtil.decimalFormat(Float64(values[1])/ 10.0,"0.#")} ft"
         }
         return None
     }
@@ -910,7 +909,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
             }
             var ret: String = ""
             if (values[0] != 0) { 
-                ret = "-${Float64(values[0]) / 10.0}"
+                ret = "-${(Float64(values[0]) / 10.0).format(".1")}"
             } else { 
                 ret = "n/a" 
             }
@@ -926,7 +925,7 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
             }
             var ret: String = ""
             if (values[0] != 0) { 
-                ret = "-${Float64(values[0]) / 10.0}"
+                ret = "${(Float64(values[0]) / 10.0).format(".1")}"
             } else { 
                 ret = "n/a" 
             }

@@ -47,11 +47,11 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
         if(let Some(values) <- _directory.getIntArray(OlympusRawInfoMakernoteDirectory.TagYCbCrCoefficients)){
             let ret = ArrayList<Rational>(values.size/2)
             for (i in 0..values.size/2) {
-                ret[i] = Rational(Int64(values[2 * i]), Int64(values[2 * i + 1]))
+                ret.add(Rational(Int64(values[2 * i]), Int64(values[2 * i + 1])))
             }
             let sb = StringBuilder()
             for (i in 0..ret.size) {
-                sb.append(ret[i].doubleValue())
+                sb.append(ret[i].doubleValue().format(".1"))
                 if (i < ret.size - 1) {
                     sb.append(" ")
                 }
