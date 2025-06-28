@@ -55,7 +55,7 @@ public class OlympusEquipmentMakernoteDescriptor <: TagDescriptor<OlympusEquipme
 
     public func getBodyFirmwareVersionDescription(): ?String {
         if(let Some(value) <- _directory.getInteger(OlympusEquipmentMakernoteDirectory.TAG_BODY_FIRMWARE_VERSION)){
-            let hex = "${value}"
+            let hex = "${value.format("#4X").replace("X","0")}"
             return "${hex[0..hex.size-3]}.${hex[hex.size-3..]}"
         }
         return None

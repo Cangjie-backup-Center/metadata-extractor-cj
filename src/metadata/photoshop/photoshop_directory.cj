@@ -221,10 +221,7 @@ public class PhotoshopDirectory <: Directory {
         if (storedBytes.isNone()) {
             return None
         }
-        if(let Some(v) <- storedBytes && v.size <= 28){
-            if(v.size <= 28){
-                return None
-            }
+        if(let Some(v) <- storedBytes && v.size > 28){
             let thumbSize = v.size - 28
             var thumbBytes = Array<UInt8>(thumbSize) { _ => 0 }
             v.copyTo(thumbBytes, 28, 0, thumbSize)
