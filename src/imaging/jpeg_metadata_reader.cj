@@ -18,7 +18,8 @@ public class JpegMetadataReader {
         IccReader(),
         PhotoshopReader(),
         DuckyReader(),
-        IptcReader()
+        IptcReader(),
+        AdobeJpegReader()
         ]
 
     public static func readMetadata(byteBuffer: ByteBuffer,readers: Array<JpegSegmentMetadataReader>): Metadata {
