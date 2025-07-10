@@ -51,7 +51,7 @@ public class SonyType1MakernoteDescriptor <: TagDescriptor<SonyType1MakernoteDir
     }
 
     public func getFlashExposureCompensationDescription(): ?String {
-        return getFormattedInt(SonyType1MakernoteDirectory.TAG_FLASH_EXPOSURE_COMP, "%d EV")
+        return getFormattedInt(SonyType1MakernoteDirectory.TAG_FLASH_EXPOSURE_COMP, " EV")
     }
 
     public func getTeleconverterDescription(): ?String {
