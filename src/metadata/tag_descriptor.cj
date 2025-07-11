@@ -128,7 +128,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
 
     protected func getFormattedInt(tagType: Int32, format: String): ?String {
         if(let Some(value) <- _directory.getInteger(tagType)){
-            return "${value} EV"
+            return "${value}"+format
         }
         return None
     }
