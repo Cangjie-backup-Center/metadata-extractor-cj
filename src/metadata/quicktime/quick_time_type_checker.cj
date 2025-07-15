@@ -1,12 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.mp4
-import metadata_extractor4cj.metadata.FileType
-import metadata_extractor4cj.metadata.TypeChecker
-import std.collection.*
-
-
+package metadata_extractor4cj.metadata.quicktime
 
 public class QuickTimeTypeChecker <: TypeChecker {
 
@@ -55,15 +50,18 @@ public class QuickTimeTypeChecker <: TypeChecker {
         _ftypMap.add("crx ", FileType.Crx)
     }
 
-    public override func getByteCount(): Int64 {
+    public func getByteCount(): Int64 {
         return 12
     }
 
     public override func checkType(bytes: Array<UInt8>): FileType {
-        if (Int64(bytes[4]) == 102 && Int64(bytes[5]) == 116 && Int64(bytes[6]) == 121 && Int64(bytes[7]) == 112) {
+        if (bytes[4] == b'f' && 
+            bytes[5] == b't' && 
+            bytes[6] == b'y' && 
+            bytes[7] == b'p') {
             let fourCC = String.fromUtf8(bytes[8..12])
-            if (let Some(v) <- _ftypMap.get(fourCC)) {
-                return v
+            if(let Some(t) <- _ftypMap.get(fourCC)){
+                return t
             }
             return FileType.QuickTime
         }

@@ -28,14 +28,15 @@ public class PhotoshopTiffHandler <: ExifTiffHandler {
 
     private static let TAG_T_ANNOTATIONS = 0xC44F
 
-    public init(metadata: Metadata, parentDirectory: Directory) {
+    public init(metadata: Metadata, parentDirectory: ?Directory) {
         super(metadata, parentDirectory, 0)
     }
 
     public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
         match (tagId) {
-            case 0x8649 => PhotoshopReader().extract(SequentialByteArrayReader(reader.getBytes(tagOffset,(tagOffset + byteCount))), Int64(byteCount), _metadata)
-            case 34777 => IccReader().extract(ByteArrayReader(reader.getBytes(tagOffset,(tagOffset + byteCount))), _metadata)
+            case 0x8649 => PhotoshopReader().extract(SequentialByteArrayReader(reader.getBytes(tagOffset,byteCount)), Int64(byteCount), _metadata)
+            case 0x8773 => IccReader().extract(ByteArrayReader(reader.getBytes(tagOffset,byteCount)), _metadata)
+            case 0x02BC => ()//XmpReader().extract(reader.getBytes(tagOffset, byteCount), _metadata)
             case _ => return super.customProcessTag(tagOffset, processedIfdOffsets, tiffHeaderOffset, reader, tagId, byteCount)
         }
         return true

@@ -41,7 +41,7 @@ public class TiffReader {
     }
 
     public static func processIfd(handler: TiffHandler, reader: RandomAccessReader, processedIfdOffsets: Set<Int32>, ifdOffset: Int32, tiffHeaderOffset: Int32): Unit {
-        // println("${(handler as DirectoryTiffHandler).getOrThrow()._currentDirectory.getOrThrow().getClassName()}")
+        println("${(handler as DirectoryTiffHandler).getOrThrow()._currentDirectory.getOrThrow().getClassName()}")
         var resetByteOrder: ?Bool = None
         try {
             if (processedIfdOffsets.contains(ifdOffset)) {
@@ -116,7 +116,7 @@ public class TiffReader {
                 if (!isIfdPointer && 
                     let Some(v) <- handler.customProcessTag(Int32(tagValueOffset), processedIfdOffsets, tiffHeaderOffset, reader, tagId, Int32(byteCount)) &&
                     !v) {
-                    // println("tagId: ${tagId} tagValueOffset: ${tagValueOffset}  componentCount: ${componentCount}  formatCode: ${formatCode}")
+                    println("tagId: ${tagId} tagValueOffset: ${tagValueOffset}  componentCount: ${componentCount}  formatCode: ${formatCode}")
                     processTag(handler, tagId, Int32(tagValueOffset), Int32(componentCount), formatCode, reader)
                 }
             }

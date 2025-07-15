@@ -120,6 +120,7 @@ public abstract class SequentialReader {
      * @return the 16 bit int value, between 0x0000 and 0xFFFF
      * @throws IOException the buffer does not contain enough bytes to service the request
      */
+    @OverflowWrapping
     public func getInt16(): Int16 {
         if (_isMotorolaByteOrder) {
             return Int16(((Int64(getByte()) << 8 & 65280) | (Int64(getByte()) & 255)))
@@ -136,9 +137,15 @@ public abstract class SequentialReader {
      */
     public func getUInt32(): Int64 {
         if (_isMotorolaByteOrder) {
-            return (Int64(getByte()) << 24 & -16777216) | (Int64(getByte()) << 16 & 16711680) | (Int64(getByte()) << 8 & 65280) | (Int64(getByte()) & 255)
+            return Int64(getByte()) << 24 & 0xFF000000 | 
+                Int64(getByte()) << 16 & 0xFF0000 | 
+                Int64(getByte()) << 8 & 0xFF00 | 
+                Int64(getByte()) & 0xFF
         } else {
-            return (Int64(getByte()) & 255) | (Int64(getByte()) << 8 & 65280) | (Int64(getByte()) << 16 & 16711680) | (Int64(getByte()) << 24 & -16777216)
+            return Int64(getByte()) & 0xFF | 
+            Int64(getByte()) << 8 & 0xFF00 | 
+            Int64(getByte()) << 16 & 0xFF0000 | 
+            Int64(getByte()) << 24 & 0xFF000000
         }
     }
 

@@ -71,6 +71,9 @@ public class ImageMetadataReader {
             case "PCX" => return PcxMetadataReader.readMetadata(byteBuffer)
             case "WebP" => return WebpMetadataReader.readMetadata(byteBuffer)
             case "ICO" => return IcoMetadataReader.readMetadata(byteBuffer)
+            case "Psd" => return PsdMetadataReader.readMetadata(byteBuffer)
+            case "EPS" => return EpsMetadataReader.readMetadata(byteBuffer)
+            case "MOV" => return QuickTimeMetadataReader.readMetadata(byteBuffer)
             case "Unknown" => throw ImageProcessingException("File format could not be determined")
             case _ => return Metadata()
         }
