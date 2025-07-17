@@ -34,6 +34,7 @@ public class FileTypeDetector {
         _root.addPath(FileType.Eps, "%!PS".toArray())
         _root.addPath(FileType.Eps, [0xC5, 0xD0, 0xD3, 0xC6])
         _root.addPath(FileType.Psd, "8BPS".toArray())
+        _root.addPath(FileType.Raf, "FUJIFILMCCD-RAW".toArray())
 
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {

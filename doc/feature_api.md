@@ -19,11 +19,12 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 9. 支持WEBP元数据提取
 10. 支持PCX元数据提取
 11. 支持PSD元数据提取
+12. 支持QuickTime元数据提取
+13. 支持Heif元数据提取
 
 约束：
 1. 全部类型不支持xmp元数据
-2. JPEG类型不支持exif和jiff元数据
-3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
+2. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
 
 性能： NA 
   
@@ -4988,6 +4989,836 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
      * 返回值 ?String
      */
     public func getOlympusLightSourceDescription(): ?String
+}
+/*
+ * 类名 - ReconyxHyperFireMakernoteDescriptor 
+ * 功能 - ReconyxHyperFireMakernoteDescriptor
+ */
+public class ReconyxHyperFireMakernoteDescriptor <: TagDescriptor<ReconyxHyperFireMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 ReconyxHyperFireMakernoteDirectory
+    */
+    public init(directory: ReconyxHyperFireMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public func getDescription(tagType: Int32): ?String
+}
+/*
+* 类名 - ReconyxHyperFireMakernoteDirectory 
+* 功能 - ReconyxHyperFireMakernoteDirectory
+*/
+public class ReconyxHyperFireMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+ * 类名 - ReconyxHyperFire2MakernoteDescriptor 
+ * 功能 - ReconyxHyperFire2MakernoteDescriptor
+ */
+public class ReconyxHyperFire2MakernoteDescriptor <: TagDescriptor<ReconyxHyperFire2MakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 ReconyxHyperFireMakernoteDirectory
+    */
+    public init(directory: ReconyxHyperFire2MakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public func getDescription(tagType: Int32): ?String
+}
+/*
+* 类名 - ReconyxHyperFire2MakernoteDirectory 
+* 功能 - ReconyxHyperFire2MakernoteDirectory
+*/
+public class ReconyxHyperFire2MakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - ReconyxUltraFireMakernoteDescriptor 
+* 功能 - ReconyxUltraFireMakernoteDescriptor
+*/
+public class ReconyxUltraFireMakernoteDescriptor <: TagDescriptor<ReconyxUltraFireMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 ReconyxUltraFireMakernoteDirectory
+    */
+    public init(directory: ReconyxUltraFireMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public func getDescription(tagType: Int32): ?String  
+}
+/*
+* 类名 - ReconyxUltraFireMakernoteDirectory 
+* 功能 - ReconyxUltraFireMakernoteDirectory
+*/
+public class ReconyxUltraFireMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - LeicaMakernoteDescriptor 
+* 功能 - LeicaMakernoteDescriptor
+*/
+public class LeicaMakernoteDescriptor <: TagDescriptor<LeicaMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 LeicaMakernoteDirectory
+    */
+    public init(directory: LeicaMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+  
+}
+/*
+* 类名 - LeicaMakernoteDirectory 
+* 功能 - LeicaMakernoteDirectory
+*/
+public class LeicaMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+* 类名 - LeicaType5MakernoteDescriptor 
+* 功能 - LeicaType5MakernoteDescriptor
+*/
+public class LeicaType5MakernoteDescriptor <: TagDescriptor<LeicaType5MakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 LeicaType5MakernoteDirectory
+    */
+    public init(directory: LeicaType5MakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取ExposureMode
+     * 返回值：?String 
+     */
+    public func getExposureModeDescription(): ?String
+}
+/*
+* 类名 - LeicaType5MakernoteDirectory 
+* 功能 - LeicaType5MakernoteDirectory
+*/
+public class LeicaType5MakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+* 类名 - PentaxMakernoteDescriptor 
+* 功能 - PentaxMakernoteDescriptor
+*/
+public class PentaxMakernoteDescriptor <: TagDescriptor<PentaxMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 PentaxMakernoteDirectory
+    */
+    public init(directory: PentaxMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取Colour
+     * 返回值：?String 
+     */
+    public func getColourDescription(): ?String
+    /**
+     * 功能：获取IsoSpeed
+     * 返回值：?String 
+     */
+    public func getIsoSpeedDescription(): ?String
+    /**
+     * 功能：获取Saturation
+     * 返回值：?String 
+     */
+    public func getSaturationDescription(): ?String
+    /**
+     * 功能：获取Contrast
+     * 返回值：?String 
+     */
+    public func getContrastDescription(): ?String
+    /**
+     * 功能：获取Sharpness
+     * 返回值：?String 
+     */
+    public func getSharpnessDescription(): ?String
+    /**
+     * 功能：获取DigitalZoom
+     * 返回值：?String 
+     */
+    public func getDigitalZoomDescription(): ?String
+    /**
+     * 功能：获取WhiteBalance
+     * 返回值：?String 
+     */
+    public func getWhiteBalanceDescription(): ?String
+    /**
+     * 功能：获取FlashMode
+     * 返回值：?String 
+     */
+    public func getFlashModeDescription(): ?String
+    /**
+     * 功能：获取FocusMode
+     * 返回值：?String 
+     */
+    public func getFocusModeDescription(): ?String
+    /**
+     * 功能：获取QualityLevel
+     * 返回值：?String 
+     */
+    public func getQualityLevelDescription(): ?String
+    /**
+     * 功能：获取CaptureMode
+     * 返回值：?String 
+     */
+    public func getCaptureModeDescription(): ?String
+}
+/*
+* 类名 - PentaxMakernoteDirectory 
+* 功能 - PentaxMakernoteDirectory
+*/
+public class PentaxMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+* 类名 - RicohMakernoteDescriptor 
+* 功能 - RicohMakernoteDescriptor
+*/
+public class RicohMakernoteDescriptor <: TagDescriptor<RicohMakernoteDirectory>{
+    /**
+    * 构造方法
+    * 参数 RicohMakernoteDirectory
+    */
+    public init(directory: RicohMakernoteDirectory) 
+}
+/*
+* 类名 - RicohMakernoteDirectory 
+* 功能 - RicohMakernoteDirectory
+*/
+public class RicohMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+
+public class SigmaMakernoteDescriptor <: TagDescriptor<SigmaMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 SigmaMakernoteDirectory
+    */
+    public init(directory: SigmaMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+}
+/*
+* 类名 - SigmaMakernoteDirectory 
+* 功能 - SigmaMakernoteDirectory
+*/
+public class SigmaMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+* 类名 - SamsungType2MakernoteDescriptor 
+* 功能 - SamsungType2MakernoteDescriptor
+*/
+public class SamsungType2MakernoteDescriptor <: TagDescriptor<SamsungType2MakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 SamsungType2MakernoteDirectory
+    */
+    public init(directory: SamsungType2MakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取MakernoteVersion
+     * 返回值：?String 
+     */
+    public func getMakernoteVersionDescription(): ?String
+    /**
+     * 功能：获取DeviceType
+     * 返回值：?String 
+     */
+    public func getDeviceTypeDescription(): ?String
+    /**
+     * 功能：获取SamsungModelId
+     * 返回值：?String 
+     */
+    public func getSamsungModelIdDescription(): ?String
+    /**
+     * 功能：获取RawDataByteOrder
+     * 返回值：?String 
+     */
+    public func getRawDataByteOrderDescription(): ?String
+    /**
+     * 功能：获取WhiteBalanceSetup
+     * 返回值：?String 
+     */
+    public func getWhiteBalanceSetupDescription(): ?String
+    /**
+     * 功能：获取CameraTemperature
+     * 返回值：?String 
+     */
+    public func getCameraTemperatureDescription(): ?String
+    /**
+     * 功能：获取RawDataCFAPattern
+     * 返回值：?String 
+     */
+    public func getRawDataCFAPatternDescription(): ?String
+    /**
+     * 功能：获取FaceDetect
+     * 返回值：?String 
+     */
+    public func getFaceDetectDescription(): ?String
+    /**
+     * 功能：获取FaceRecognition
+     * 返回值：?String 
+     */
+    public func getFaceRecognitionDescription(): ?String
+    /**
+     * 功能：获取LensType
+     * 返回值：?String 
+     */
+    public func getLensTypeDescription(): ?String
+    /**
+     * 功能：获取ColorSpace
+     * 返回值：?String 
+     */
+    public func getColorSpaceDescription(): ?String
+    /**
+     * 功能：获取SmartRange
+     * 返回值：?String 
+     */
+    public func getSmartRangeDescription(): ?String 
+}
+
+/*
+* 类名 - SamsungType2MakernoteDirectory 
+* 功能 - SamsungType2MakernoteDirectory
+*/
+public class SamsungType2MakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+* 类名 - SanyoMakernoteDescriptor 
+* 功能 - SanyoMakernoteDescriptor
+*/
+public class SanyoMakernoteDescriptor <: TagDescriptor<SanyoMakernoteDirectory> {
+    /**
+    * 构造方法
+    * 参数 SanyoMakernoteDirectory
+    */
+    public init(directory: SanyoMakernoteDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取SanyoQuality
+     * 返回值：?String 
+     */
+    public func getSanyoQualityDescription(): ?String
+}
+/*
+* 类名 - SanyoMakernoteDirectory 
+* 功能 - SanyoMakernoteDirectory
+*/
+public class SanyoMakernoteDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String  
+}
+/*
+ * 类名 - EpsMetadataReader 
+ * 功能 - EPS元数据读取入口
+ */
+public class EpsMetadataReader {
+    /**
+     * 从EPS文件获取元数据
+     * 参数 EPS文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从EPS文件获取元数据
+     * 参数 EPS输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: InputStream): Metadata 
+}
+/*
+ * 类名 - EpsReader 
+ * 功能 - EPS元数据读取
+ */
+public class EpsReader {
+    /**
+    * 从EPS输入流元数据读取
+    * 参数 inputStream:输入码流  metadata:元数据模型
+    * 返回值 Unit
+    */
+   public func extract(inputStream: InputStream, metadata: Metadata): Unit 
+}
+
+/*
+ * 类名 - EpsDescriptor 
+ * 功能 - EpsDescriptor
+ */
+public class EpsDescriptor <: TagDescriptor<EpsDirectory> {
+    /**
+     * 构造方法
+     * 参数 EpsDirectory
+     */
+    public init(directory: EpsDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+    * 功能：获取Pixel
+    * 参数：tagType - Int32类型
+    * 返回值：?String
+    */
+    public func getPixelDescription(tagType: Int32): ?String
+    /**
+    * 功能：获取ByteSize
+    * 参数：tagType - Int32类型
+    * 返回值：?String
+    */
+    public func getByteSizeDescription(tagType: Int32): ?String
+    /**
+    * 功能：获取ColorType
+    * 返回值：?String
+    */
+    public func getColorTypeDescription(): ?String
+}
+/*
+ * 类名 - EpsDirectory 
+ * 功能 - EpsDirectory
+ */
+public class EpsDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+    /**
+     * 功能：获取类名
+     */
+    public override func getClassName(): String
+}
+/*
+ * 类名 - RafMetadataReader 
+ * 功能 - Obtains metadata from RAF (Fujifilm camera raw) image files
+ */
+public class RafMetadataReader {
+    /**
+     * 从raf文件获取元数据
+     * 参数 raf文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata 
+    /**
+     * 从raf文件获取元数据
+     * 参数 raf输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: ByteBuffer): Metadata
+
+}
+/*
+ * 类名 - JfifReader 
+ * 功能 - 读取存储在JFIF文件格式数据中的元数据
+ */
+public class JfifReader <: JpegSegmentMetadataReader & MetadataReade{
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType> 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：reader: 输入码流;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
+}
+/*
+ * 类名 - JfifDescriptor 
+ * 功能 - JfifDescriptor
+ */
+public class JfifDescriptor <: TagDescriptor<JfifDirectory>{
+    /**
+    * 构造方法
+    * 参数 HeifDirectory
+    */
+    public init(directory: HeifDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取ImageVersion
+     * 返回值：?String
+     */
+    public func getImageVersionDescription(): ?String
+    /**
+     * 功能：获取ImageResY
+     * 返回值：?String
+     */
+    public func getImageResYDescription(): ?String
+    /**
+     * 功能：获取ImageResX
+     * 返回值：?String
+     */
+    public func getImageResXDescription(): ?String
+    /**
+     * 功能：获取ImageResUnits
+     * 返回值：?String
+     */
+    public func getImageResUnitsDescription(): ?String
+}
+/*
+ * 类名 - JfifDirectory 
+ * 功能 - JfifDirectory
+ */
+public class JfifDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    * 返回值：String
+    */
+    public override func getClassName(): String
+    /**
+    * 功能：获取Version
+    * 返回值：?Int32
+    */
+    public func getVersion(): ?Int32
+    /**
+    * 功能：获取ResUnits
+    * 返回值：?Int32
+    */
+    public func getResUnits(): ?Int32
+    /**
+    * 功能：获取ImageWidth
+    * 返回值：?Int32
+    */
+    public func getImageWidth(): ?Int32
+    /**
+    * 功能：获取ResY
+    * 返回值：?Int32
+    */
+    public func getResY(): ?Int32
+    /**
+    * 功能：获取ImageHeight
+    * 返回值：?Int32
+    */
+    public func getImageHeight(): ?Int32
+    /**
+    * 功能：获取ResX
+    * 返回值：?Int32
+    */
+    public func getResX(): ?Int32
+}
+ * 类名 - JfxxReader 
+ * 功能 - 读取存储在JFxx文件格式(JFIF扩展)数据中的元数据
+ */
+public class JfxxReader <: JpegSegmentMetadataReader & MetadataReader{
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType>
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：reader: 输入码流;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
+}
+/*
+ * 类名 - JfxxDescriptor 
+ * 功能 - JfxxDescriptor
+ */
+public class JfxxDescriptor <: TagDescriptor<JfxxDirectory>{
+    /**
+    * 构造方法
+    * 参数 JfxxDirectory
+    */
+    public init(directory: JfxxDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取ExtensionCode
+     * 返回值：?String
+     */
+    public func getExtensionCodeDescription(): ?String
+
+}
+/*
+ * 类名 - JfxxDirectory 
+ * 功能 - JfxxDirectory
+ */
+public class JfxxDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+    /**
+    * 功能：获取ExtensionCode
+    */
+    public func getExtensionCode(): ?Int32
+}
+/*
+ * 类名 - AdobeJpegReader 
+ * 功能 - Adobe元数据读取入口
+ */
+public class AdobeJpegReader <: JpegSegmentMetadataReader {
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType>
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：reader: 输入码流;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit
+}
+
+/*
+ * 类名 - AdobeJpegDescriptor 
+ * 功能 - AdobeJpegDescriptor
+ */
+public class AdobeJpegDescriptor <: TagDescriptor<AdobeJpegDirectory>{
+    /**
+    * 构造方法
+    * 参数 AdobeJpegDirectory
+    */
+    public init(directory: AdobeJpegDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+
+}
+/*
+* 类名 - AdobeJpegDirectory 
+* 功能 - AdobeJpegDirectory
+*/
+public class AdobeJpegDirectory <: Directory{
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
 ```
 
 #### 1.1.2 示例
@@ -7742,7 +8573,7 @@ public class Subpath {
     public func getType(): String 
 }
 ```
-#### 1.12.2 示例
+#### 1.11.2 示例
 
 ```cangjie
 import std.fs.*
@@ -7818,3 +8649,1203 @@ main () {
 [File] File Size - 13260 bytes
 [File] File Modified Date - 星期五 六月 13 17:05:48 +08:00 2025
 ```
+### 1.12 支持QuickTime数据提取
+
+#### 1.11.1 主要接口
+
+```cangjie
+/*
+ * 类名 - QuickTimeMetadataReader 
+ * 功能 - MOV元数据读取入口
+ */
+public class QuickTimeMetadataReader {
+    /**
+     * 从MOV文件读取元数据
+     * 参数 MOV文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从MOV输入流元数据读取
+     * 参数 MOV输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: InputStream): Metadata
+
+}
+/*
+ * 类名 - QuickTimeReader 
+ * 功能 - 读取存储在MOV文件格式数据中的元数据
+ */
+public class QuickTimeReader {
+    /**
+     * 从PSD输入流元数据读取
+     * 参数 inputStream:输入码流  handler:IQuickTimeHandler处理器
+     * 返回值 Unit
+     */
+    public static func extract(inputStream: InputStream, handler: IQuickTimeHandler): Unit 
+}
+/*
+ * 类名 - IQuickTimeHandler 
+ * 功能 - IQuickTimeHandler接口
+ */
+public interface IQuickTimeHandler{
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */    
+    func shouldAcceptAtom(atom: Atom): Bool
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */    
+    func processAtom(atom: Atom, payload: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler
+    /**
+    * 功能：处理Atom码流
+    * 参数：box Atom对象，reader 输入码流
+    * 返回值：Unit
+    */
+    func processContainer(atom: Atom, context: QuickTimeContext): IQuickTimeHandler {
+        return processAtom(atom, None, context)
+    }
+    /**
+    * 功能：error信息保存在directory
+    * 参数：message 异常信息
+    * 返回值：Unit
+    */
+    func addError(message: String): Unit
+    /**
+    * 功能：获取类名
+    * 返回值：String
+    */
+    func getClassName(): String
+}
+/*
+ * 类名 - QuickTimeHandler 
+ * 功能 - QuickTimeHandler
+ */
+public abstract class QuickTimeHandler<T> <: IQuickTimeHandler  where T <: QuickTimeDirectory{
+    /**
+    * 功能：构造方法
+    * 参数：metadata
+    */
+    public init(metadata: Metadata) 
+    /**
+    * 功能：addDirectoryToMetadata
+    * 参数：directory
+    */
+    public func addDirectoryToMetadata(directory: T): Unit
+    /**
+    * 功能：error信息保存在directory
+    * 参数：message 异常信息
+    * 返回值：Unit
+    */
+    public func addError(message: String): Unit
+}
+/*
+ * 类名 - QuickTimeAtomHandler 
+ * 功能 - QuickTimeAtomHandler
+ */
+public class QuickTimeAtomHandler <: QuickTimeHandler<QuickTimeDirectory>{
+    /**
+    * 功能：构造方法
+    * 参数：metadata
+    */
+    public init(metadata: Metadata)
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */  
+    public override func shouldAcceptAtom(atom: Atom): Bool 
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */
+    public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, contextIn: ?QuickTimeContext): IQuickTimeHandler
+}
+/*
+ * 类名 - QuickTimeMediaHandler 
+ * 功能 - QuickTimeMediaHandler
+ */
+public abstract class QuickTimeMediaHandler<T> <: QuickTimeHandler<T> where T <: QuickTimeDirectory{
+    /**
+    * 功能：构造方法
+    * 参数：metadata
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */ 
+    public override func shouldAcceptAtom(atom: Atom): Bool
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */    
+    public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler
+
+}
+/*
+ * 类名 - QuickTimeMusicHandler 
+ * 功能 - QuickTimeMusicHandler
+ */
+public class QuickTimeMusicHandler <: QuickTimeMediaHandler<QuickTimeMusicDirectory> {
+    /**
+    * 功能：构造方法
+    * 参数：metadata
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+}
+/*
+ * 类名 - QuickTimeSoundHandler 
+ * 功能 - QuickTimeSoundHandler
+ */
+public class QuickTimeSoundHandler <: QuickTimeMediaHandler<QuickTimeSoundDirectory> {
+    /**
+    * 功能：构造方法
+    * 参数：metadata
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+
+    public override func processSampleDescription(reader: SequentialReader, atom: Atom): Unit 
+
+    public override func processMediaInformation(reader: SequentialReader, atom: Atom): Unit 
+
+}
+
+/*
+ * 类名 - QuickTimeSubtitleHandler 
+ * 功能 - QuickTimeSubtitleHandler
+ */
+public class QuickTimeSubtitleHandler <: QuickTimeMediaHandler<QuickTimeSubtitleDirectory>{
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+}
+/*
+ * 类名 - QuickTimeTextHandler 
+ * 功能 - QuickTimeTextHandler
+ */
+public class QuickTimeTextHandler <: QuickTimeMediaHandler<QuickTimeTextDirectory>{
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+}
+/*
+ * 类名 - QuickTimeTimecodeHandler 
+ * 功能 - QuickTimeTimecodeHandler
+ */
+public class QuickTimeTimecodeHandler <: QuickTimeMediaHandler<QuickTimeTimecodeDirectory> {
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata, context: QuickTimeContext)
+}
+/*
+ * 类名 - QuickTimeVideoHandler 
+ * 功能 - QuickTimeVideoHandler
+ */
+public class QuickTimeVideoHandler <: QuickTimeMediaHandler<QuickTimeVideoDirectory>{
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata, context: QuickTimeContext) 
+}
+/*
+ * 类名 - QuickTimeMetadataHandler 
+ * 功能 - QuickTimeMetadataHandler
+ */
+public abstract class QuickTimeMetadataHandler <: QuickTimeHandler<QuickTimeMetadataDirectory> {
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata)
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */ 
+    public override func shouldAcceptAtom(atom: Atom): Bool
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */    
+    public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler
+}
+/*
+ * 类名 - QuickTimeDataHandler 
+ * 功能 - QuickTimeDataHandler
+ */
+public class QuickTimeDataHandler <: QuickTimeMetadataHandler{
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata)
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */ 
+    public override func shouldAcceptAtom(atom: Atom): Bool
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */    
+    public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler
+}
+/*
+ * 类名 - QuickTimeDirectoryHandler 
+ * 功能 - QuickTimeDirectoryHandler
+ */
+public class QuickTimeDirectoryHandler <: QuickTimeMetadataHandler{
+    /**
+    * 功能：构造方法
+    * 参数：metadata context
+    */
+    public init(metadata: Metadata)
+    /**
+    * 功能：判断Atom是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */ 
+    public override func shouldAcceptAtom(atom: Atom): Bool
+    /**
+    * 功能：判断Containter(包含其他Atom的Atom)是否由此handler处理器处理
+    * 参数：Atom对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(atom: Atom): Bool
+    /**
+    * 功能：处理Atom码流，返回相对应Atom的处理器
+    * 参数：box Atom对象，payload 输入码流
+    * 返回值：IQuickTimeHandler
+    */    
+    public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler
+}
+/*
+ * 类名 - QuickTimeContext 
+ * 功能 - QuickTime上下文
+ */
+public class QuickTimeContext {
+
+    public var creationTime: ?Int64 = None
+
+    public var modificationTime: ?Int64 = None
+
+    public var timeScale: ?Int64 = None
+
+    public var duration: ?Int64 = None
+}
+/*
+ * 类名 - Atom 
+ * 功能 - Atom基类
+ */
+public open class Atom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+    /**
+    * 功能：构造方法
+    * 参数：Atom
+    */
+    public init(atom: Atom)
+}
+/*
+ * 类名 - CanonThumbnailAtom 
+ * 功能 - CanonThumbnailAtom
+ */
+public class CanonThumbnailAtom <: Atom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeDirectory
+    */
+    public func addMetadata(directory: QuickTimeDirectory): Unit
+}
+/*
+ * 类名 - FileTypeCompatibilityAtom 
+ * 功能 - FileTypeCompatibilityAtom
+ */
+public class FileTypeCompatibilityAtom <: Atom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom) 
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeDirectory
+    */
+    public func addMetadata(directory: QuickTimeDirectory): Unit
+}
+/*
+ * 类名 - FullAtom 
+ * 功能 - FullAtom
+ */
+public open class FullAtom <: Atom{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+}
+/*
+ * 类名 - TrackHeaderAtom 
+ * 功能 - TrackHeaderAtom
+ */
+public class TrackHeaderAtom <: FullAtom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeDirectory
+    */
+    public func addMetadata(directory: QuickTimeDirectory): Unit
+}
+/*
+ * 类名 - HandlerReferenceAtom 
+ * 功能 - HandlerReferenceAtom
+ */
+public class HandlerReferenceAtom <: FullAtom{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+
+    public func getComponentType(): ?String
+}
+/*
+ * 类名 - MediaHeaderAtom 
+ * 功能 - MediaHeaderAtom
+ */
+public class MediaHeaderAtom <: FullAtom{
+
+    public init(reader: SequentialReader, atom: Atom, context: QuickTimeContext)
+}
+/*
+ * 类名 - MovieHeaderAtom 
+ * 功能 - MovieHeaderAtom
+ */
+public class MovieHeaderAtom <: FullAtom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeDirectory
+    */
+    public func addMetadata(directory: QuickTimeDirectory): Unit
+}
+/*
+ * 类名 - SoundInformationMediaHeaderAtom 
+ * 功能 - SoundInformationMediaHeaderAtom
+ */
+public class SoundInformationMediaHeaderAtom <: FullAtom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeSoundDirectory
+    */    
+    public func addMetadata(directory: QuickTimeSoundDirectory): Unit
+}
+/*
+ * 类名 - TimeToSampleAtom 
+ * 功能 - TimeToSampleAtom
+ */
+public class TimeToSampleAtom <: FullAtom{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeVideoDirectory,context QuickTimeContext
+    */
+    public func addMetadata(directory: QuickTimeVideoDirectory, context: QuickTimeContext): Unit 
+}
+/*
+ * 类名 - TimecodeInformationMediaAtom 
+ * 功能 - TimecodeInformationMediaAtom
+ */
+public class TimecodeInformationMediaAtom <: FullAtom{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom) 
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeTimecodeDirectory
+    */
+    public func addMetadata(directory: QuickTimeTimecodeDirectory): Unit 
+}
+/*
+ * 类名 - VideoInformationMediaHeaderAtom 
+ * 功能 - VideoInformationMediaHeaderAtom
+ */
+public class VideoInformationMediaHeaderAtom <: FullAtom {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeVideoDirectory
+    */
+    public func addMetadata(directory: QuickTimeVideoDirectory): Unit
+}
+/*
+ * 类名 - SampleDescriptionAtom 
+ * 功能 - SampleDescriptionAtom
+ */
+public abstract class SampleDescriptionAtom<T> <: FullAtom where T <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+
+    public func addSampleDescription(t:T): Unit
+
+    public func getSampleDescription(reader: SequentialReader): T
+}
+/*
+ * 类名 - MusicSampleDescriptionAtom 
+ * 功能 - MusicSampleDescriptionAtom
+ */
+public class MusicSampleDescriptionAtom <: SampleDescriptionAtom<MusicSampleDescriptionAtom_MusicSampleDescription> {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+
+    public override func getSampleDescription(reader: SequentialReader): MusicSampleDescriptionAtom_MusicSampleDescription
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeMusicDirectory
+    */
+    public func addMetadata(directory: QuickTimeMusicDirectory): Unit
+}
+/*
+ * 类名 - MusicSampleDescriptionAtom_MusicSampleDescription 
+ * 功能 - MusicSampleDescriptionAtom_MusicSampleDescription
+ */
+public class MusicSampleDescriptionAtom_MusicSampleDescription <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+}
+/*
+ * 类名 - SoundSampleDescriptionAtom 
+ * 功能 - SoundSampleDescriptionAtom
+ */
+public class SoundSampleDescriptionAtom <: SampleDescriptionAtom<SoundSampleDescriptionAtom_SoundSampleDescription> {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    public override func getSampleDescription(reader: SequentialReader): SoundSampleDescriptionAtom_SoundSampleDescription 
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeSoundDirectory
+    */
+    public func addMetadata(directory: QuickTimeSoundDirectory): Unit
+}
+/*
+ * 类名 - SoundSampleDescriptionAtom_SoundSampleDescription 
+ * 功能 - SoundSampleDescriptionAtom_SoundSampleDescription
+ */
+public class SoundSampleDescriptionAtom_SoundSampleDescription <: SampleDescription {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */    
+    public init(reader: SequentialReader)
+}
+/*
+ * 类名 - SubtitleSampleDescriptionAtom 
+ * 功能 - SubtitleSampleDescriptionAtom
+ */
+public class SubtitleSampleDescriptionAtom <: SampleDescriptionAtom<SubtitleSampleDescriptionAtom_SubtitleSampleDescription> {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    public override func getSampleDescription(reader: SequentialReader): SubtitleSampleDescriptionAtom_SubtitleSampleDescription
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeSubtitleDirectory
+    */ 
+    public func addMetadata(directory: QuickTimeSubtitleDirectory): Uni
+}
+/*
+ * 类名 - SubtitleSampleDescriptionAtom_SubtitleSampleDescription 
+ * 功能 - SubtitleSampleDescriptionAtom_SubtitleSampleDescription
+ */
+public class SubtitleSampleDescriptionAtom_SubtitleSampleDescription <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+}
+/*
+ * 类名 - TextSampleDescriptionAtom 
+ * 功能 - TextSampleDescriptionAtom
+ */
+public class TextSampleDescriptionAtom <: SampleDescriptionAtom<TextSampleDescriptionAtom_TextSampleDescription> {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+    public override func getSampleDescription(reader: SequentialReader): TextSampleDescriptionAtom_TextSampleDescription
+    public func addMetadata(directory: QuickTimeTextDirectory): Unit
+}
+/*
+ * 类名 - TextSampleDescriptionAtom_TextSampleDescription 
+ * 功能 - TextSampleDescriptionAtom_TextSampleDescription
+ */
+public class TextSampleDescriptionAtom_TextSampleDescription <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+}
+/*
+ * 类名 - TimecodeSampleDescriptionAtom 
+ * 功能 - TimecodeSampleDescriptionAtom
+ */
+public class TimecodeSampleDescriptionAtom <: SampleDescriptionAtom<TimecodeSampleDescriptionAtom_TimecodeSampleDescription>{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+
+    public override func getSampleDescription(reader: SequentialReader): TimecodeSampleDescriptionAtom_TimecodeSampleDescription
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeTimecodeDirectory
+    */ 
+    public func addMetadata(directory: QuickTimeTimecodeDirectory): Unit
+}
+/*
+ * 类名 - TimecodeSampleDescriptionAtom_TimecodeSampleDescription 
+ * 功能 - TimecodeSampleDescriptionAtom_TimecodeSampleDescription
+ */
+public class TimecodeSampleDescriptionAtom_TimecodeSampleDescription <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+}
+/*
+ * 类名 - VideoSampleDescriptionAtom 
+ * 功能 - VideoSampleDescriptionAtom
+ */
+public class VideoSampleDescriptionAtom <: SampleDescriptionAtom<VideoSampleDescriptionAtom_VideoSampleDescription> {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , atom Atom对象
+    */
+    public init(reader: SequentialReader, atom: Atom)
+
+    public override func getSampleDescription(reader: SequentialReader): VideoSampleDescriptionAtom_VideoSampleDescription
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory QuickTimeVideoDirectory
+    */ 
+    public func addMetadata(directory: QuickTimeVideoDirectory): Unit
+}
+/*
+ * 类名 - VideoSampleDescriptionAtom_VideoSampleDescription 
+ * 功能 - VideoSampleDescriptionAtom_VideoSampleDescription
+ */
+public class VideoSampleDescriptionAtom_VideoSampleDescription <: SampleDescription{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+}
+```
+#### 1.12.2 示例
+
+```cangjie
+import std.fs.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.lang.*
+import std.process.*
+
+main () {
+    var jpegPath:String = "./1666957294.mov"
+    var f = File(jpegPath,Read);
+    var medatadata = QuickTimeMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+执行结果如下：
+```cangjie
+[QuickTime] Major Brand - Apple QuickTime (.MOV/QT)
+[QuickTime] Minor Version - 0
+[QuickTime] Compatible Brands - [Apple QuickTime (.MOV/QT)]
+[QuickTime] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime] Duration - 42860
+[QuickTime] Media Time Scale - 15360
+[QuickTime] Duration in Seconds - 0:0:3
+[QuickTime] Preferred Rate - 1
+[QuickTime] Preferred Volume - 1
+[QuickTime] Preview Time - 0
+[QuickTime] Preview Duration - 0
+[QuickTime] Poster Time - 0
+[QuickTime] Selection Time - 0
+[QuickTime] Selection Duration - 0
+[QuickTime] Current Time - 0
+[QuickTime] Next Track ID - 3
+[QuickTime Sound] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime Sound] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime Sound] Balance - 0
+[QuickTime Sound] Format - MPEG-4, Advanced Audio Coding (AAC)
+[QuickTime Sound] Number of Channels - 2
+[QuickTime Sound] Sample Size - 16
+[QuickTime Sound] Sample Rate - 48000
+[QuickTime Video] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime Video] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime Video] Opcolor - 32768 32768 32768
+[QuickTime Video] Graphics Mode - Dither copy
+[QuickTime Video] Vendor - Unknown
+[QuickTime Video] Compression Type - H.264
+[QuickTime Video] Temporal Quality - 512
+[QuickTime Video] Spatial Quality - 512
+[QuickTime Video] Width - 1920 pixels
+[QuickTime Video] Height - 1080 pixels
+[QuickTime Video] Compressor Name - H.264
+[QuickTime Video] Depth - 24-bit color
+[QuickTime Video] Color Table - None
+[QuickTime Video] Horizontal Resolution - 72
+[QuickTime Video] Vertical Resolution - 72
+[QuickTime Video] Frame Rate - 128
+[QuickTime Metadata] Encoder - Lavf58.76.100
+```
+### 1.13 支持Heif元数据提取功能
+
+#### 1.13.1 主要接口
+```cangjie
+/*
+ * 类名 - HeifMetadataReader 
+ * 功能 - HEIF元数据读取入口
+ */
+public class HeifMetadataReader {
+    /**
+    * 功能：从HEIF码流获取元数据
+    * 参数：HEIF码流
+    * 返回值：Metadata
+    */
+    public static func readMetadata(inputStream: ByteBuffer): Metadata
+}
+/*
+ * 类名 - HeifReader 
+ * 功能 - HeifReader
+ */
+public class HeifReader {
+    /**
+    * 功能：从HEIF码流获取元数据
+    * 参数：inputStream HEIF码流，handler heif处理器
+    * 返回值：Metadata
+    */
+    public func extract(inputStream: ByteBuffer, handler: IheifHandler): Unit
+}
+/*
+ * 类名 - IheifHandler 
+ * 功能 - heifHandler接口
+ */
+public interface IheifHandler{
+    /**
+    * 功能：metadata属性
+    */
+    prop metadata:Metadata
+    /**
+    * 功能：判断Box是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    func shouldAcceptBox(box: CustomizeBox): Bool
+    /**
+    * 功能：判断Containter(包含其他box的box)是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    func shouldAcceptContainer(box: CustomizeBox): Bool
+    /**
+    * 功能：处理box码流，返回相对应box的处理器
+    * 参数：box box对象，payloadIn 输入码流
+    * 返回值：IheifHandler
+    */
+    func processBox(box: CustomizeBox, payload: ?Array<UInt8>): IheifHandler
+    /**
+    * 功能：处理box码流
+    * 参数：box box对象，reader 输入码流
+    * 返回值：Unit
+    */
+    func processContainer(box: CustomizeBox, reader: SequentialReader): Unit
+}
+/*
+ * 类名 - HeifHandler 
+ * 功能 - HeifHandler
+ */
+public abstract  class HeifHandler<T> <: IheifHandler where T <: HeifDirectory {
+    /**
+    * 功能：构造
+    * 参数：metadata
+    */
+    public init(metadata: Metadata)
+    /**
+    * 功能：获取metadata属性
+    */
+    public prop metadata:Metadata
+    /**
+    * 功能：directory对象加入到metadat模型中
+    * 参数：directory
+    * 返回值：Unit
+    */
+    public func addDirectoryToMetadata(directory: T): Unit
+
+}
+/*
+ * 类名 - HeifBoxHandler 
+ * 功能 - HeifBoxHandler
+ */
+public class HeifBoxHandler <: HeifHandler<HeifDirectory>{
+    /**
+    * 功能：构造方法
+    * 参数：metadata元数据模型
+    */
+    public init(metadata: Metadata) 
+    /**
+    * 功能：判断Box是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptBox(box: CustomizeBox): Bool 
+    /**
+    * 功能：判断Containter(包含其他box的box)是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(box: CustomizeBox): Bool 
+    /**
+    * 功能：处理box码流，返回相对应box的处理器
+    * 参数：box box对象，payloadIn 输入码流
+    * 返回值：IheifHandler
+    */
+    public override func processBox(box: CustomizeBox, payloadIn: ?Array<UInt8>): IheifHandler
+    /**
+    * 功能：处理box码流
+    * 参数：box box对象，reader 输入码流
+    * 返回值：Unit
+    */
+    public override func processContainer(box: CustomizeBox, reader: SequentialReader): Unit
+}
+/*
+ * 类名 - HeifPictureHandler 
+ * 功能 - HeifPictureHandler
+ */
+public class HeifPictureHandler <: HeifHandler<HeifDirectory>{
+      /**
+    * 功能：构造方法
+    * 参数：metadata元数据模型
+    */
+    public init(metadata: Metadata) 
+    /**
+    * 功能：判断Box是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptBox(box: CustomizeBox): Bool 
+    /**
+    * 功能：判断Containter(包含其他box的box)是否由此handler处理器处理
+    * 参数：box对象
+    * 返回值：Bool
+    */
+    public override func shouldAcceptContainer(box: CustomizeBox): Bool 
+    /**
+    * 功能：处理box码流，返回相对应box的处理器
+    * 参数：box box对象，payloadIn 输入码流
+    * 返回值：IheifHandler
+    */
+    public override func processBox(box: CustomizeBox, payloadIn: ?Array<UInt8>): IheifHandler
+    /**
+    * 功能：处理box码流
+    * 参数：box box对象，reader 输入码流
+    * 返回值：Unit
+    */
+    public override func processContainer(box: CustomizeBox, reader: SequentialReader): Unit  
+}
+/*
+ * 类名 - HeifDescriptor 
+ * 功能 - HeifDescriptor
+ */
+public class HeifDescriptor <: TagDescriptor<HeifDirectory> {
+    /**
+    * 构造方法
+    * 参数 HeifDirectory
+    */
+    public init(directory: HeifDirectory)
+    /**
+     * 功能：获取类名的字符串
+     * 返回值 字符串格式的ClassName
+     */
+    public override func getClassName():String
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取Pixel
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public func getPixelDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取Rotation
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public func getRotationDescription(): ?String
+}
+
+/*
+* 类名 - EpsDirectory 
+* 功能 - EpsDirectory
+*/
+public class EpsDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - CustomizeBox 
+* 功能 - box基类
+*/
+public open class CustomizeBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流
+    */
+    public init(reader: SequentialReader)
+    /**
+    * 功能：构造方法
+    * 参数：box
+    */
+    public init(box: CustomizeBox)
+    /**
+     * 功能：toString
+     * 返回值：String
+     */
+    public func toString(): String 
+}
+/*
+* 类名 - ColourInformationBox 
+* 功能 - ColourInformationBox
+*/
+public class ColourInformationBox <: CustomizeBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , box box对象,metadata 元数据模型
+    */
+    public init(reader: SequentialReader, box: CustomizeBox, metadata: Metadata)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory HeifDirectory
+    */
+    public func addMetadata(directory: HeifDirectory): Unit
+}
+/*
+* 类名 - FileTypeBox 
+* 功能 - FileTypeBox
+*/
+public class FileTypeBox <: CustomizeBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流 , box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory HeifDirectory
+    */
+    public func addMetadata(directory: HeifDirectory): Unit 
+
+    public func getCompatibleBrands(): ArrayList<String> 
+}
+/*
+* 类名 - FullBox 
+* 功能 - FullBox
+*/
+public open class FullBox <: CustomizeBox {
+    /**
+    * 功能：构造方法
+    * 参数：box box对象
+    */
+    public init(box: FullBox)
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox) 
+}
+/*
+* 类名 - ImageRotationBox 
+* 功能 - ImageRotationBox
+*/
+public class ImageRotationBox <: CustomizeBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    /**
+    * 功能：元数据模型增加Directory对象
+    * 参数：directory HeifDirectory
+    */
+    public func addMetadata(directory: HeifDirectory): Unit
+}
+/*
+* 类名 - ProtectionSchemeInfoBox 
+* 功能 - ProtectionSchemeInfoBox
+*/
+class ProtectionSchemeInfoBox <: CustomizeBox{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+}
+/*
+* 类名 - OriginalFormatBox 
+* 功能 - OriginalFormatBox
+*/
+class OriginalFormatBox <: CustomizeBox{
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+}
+/*
+* 类名 - AuxiliaryTypeProperty 
+* 功能 - AuxiliaryTypeProperty
+*/
+public class AuxiliaryTypeProperty <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+}
+/*
+* 类名 - HandlerBox 
+* 功能 - HandlerBox
+*/
+public class HandlerBox <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    public func getHandlerType(): String
+}
+/*
+* 类名 - ImageSpatialExtentsProperty 
+* 功能 - ImageSpatialExtentsProperty
+*/
+public class ImageSpatialExtentsProperty <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    public func addMetadata(directory: HeifDirectory): Unit
+}
+/*
+* 类名 - ItemInfoBox 
+* 功能 - ItemInfoBox
+*/
+public class ItemInfoBox <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    public func getEntry(id: Int64): ?ItemInfoEntry
+    public func addMetadata(directory:HeifDirectory): Unit
+}
+/*
+* 类名 - ItemInfoEntry 
+* 功能 - ItemInfoEntry
+*/
+public class ItemInfoEntry <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    public func getItemType(): String
+}
+/*
+* 类名 - ItemLocationBox 
+* 功能 - ItemLocationBox
+*/
+public class ItemLocationBox <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+    public func getIntFromUnknownByte(variable: Int32, reader: SequentialReader): ?Int64 
+    public func getExtents() : TreeSet<Extent>
+}
+/*
+* 类名 - Extent 
+* 功能 - Extent
+*/
+public class Extent <: Comparable<Extent> {
+    public init(itemId: Int64, index: ?Int64, offset: Int64, length: Int64) 
+    public func getOffset(): Int64 
+    public func getLength(): Int64 
+    public func getItemId(): Int64
+    public func compare(extent: Extent): Ordering
+}
+/*
+* 类名 - ItemProtectionBox 
+* 功能 - ItemProtectionBox
+*/
+public class ItemProtectionBox <: FullBox {
+    /**
+    * 功能：构造方法
+    * 参数：reader 输入码流，box box对象
+    */
+    public init(reader: SequentialReader, box: CustomizeBox)
+}
+```
+#### 1.12.2 示例
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./simple.heif"
+        var f = File(jpegPath,Read);
+        let dataArray:Array<Byte> = readToEnd(f)
+        let inputStream:ByteBuffer = ByteBuffer(dataArray)
+        var medatadata = HeifMetadataReader.readMetadata(inputStream);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下：
+```cangjie
+[HEIF] Major Brand - heic
+[HEIF] Minor Version - 0
+[HEIF] Compatible Brands - mif1 heic
+[HEIF] Width - 800 pixels
+[HEIF] Height - 600 pixels
+```
+

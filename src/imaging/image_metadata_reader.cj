@@ -74,6 +74,8 @@ public class ImageMetadataReader {
             case "Psd" => return PsdMetadataReader.readMetadata(byteBuffer)
             case "EPS" => return EpsMetadataReader.readMetadata(byteBuffer)
             case "MOV" => return QuickTimeMetadataReader.readMetadata(byteBuffer)
+            case "Raf" => return RafMetadataReader.readMetadata(byteBuffer)
+            case "HEIF" => return HeifMetadataReader.readMetadata(byteBuffer)
             case "Unknown" => throw ImageProcessingException("File format could not be determined")
             case _ => return Metadata()
         }
