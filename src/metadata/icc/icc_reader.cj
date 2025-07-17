@@ -80,7 +80,7 @@ public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
             let tagCount = reader.getInt32(IccDirectory.TAG_TAG_COUNT)
             directory.setInt(IccDirectory.TAG_TAG_COUNT, tagCount)
             for (i in 0..tagCount) {
-                let pos = IccDirectory.TAG_TAG_COUNT + 4 + i * 12
+                let pos = IccDirectory.TAG_TAG_COUNT + 4 + (i * 12)
                 let tagType = reader.getInt32(pos)
                 let tagPtr = reader.getInt32(pos + 4)
                 let tagLen = reader.getInt32(pos + 8)

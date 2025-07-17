@@ -12,12 +12,12 @@ import std.convert.*
  * 
  */
 public class StreamReader <: SequentialReader {
-    private let _stream: InputStream
+    public let _stream: InputStream
 
-    private var _pos: Int64 = 0
+    private var _pos = 0
 
     public override func getPosition(): Int64 {
-        return _pos
+        return this._pos
     }
 
     public init(stream: InputStream) {
@@ -29,7 +29,7 @@ public class StreamReader <: SequentialReader {
     public override func getByte(): UInt8 {
         let bytes = Array<UInt8>(1) { _ => 0 }
         let value = _stream.read(bytes)
-        if (value <= 0) {
+        if (value == -1) {
             throw EOFException("End of data reached.")
         }else{
             this._pos++
@@ -54,7 +54,7 @@ public class StreamReader <: SequentialReader {
             if (bytesRead <= 0) {
                 throw EOFException("End of data reached.")
             }
-            totalBytesRead += Int32(bytesRead)
+            totalBytesRead = totalBytesRead + Int32(bytesRead)
             if (!(totalBytesRead <= count)) {
                 throw Exception()
             }
@@ -100,7 +100,7 @@ public class StreamReader <: SequentialReader {
                 break
             }
         }
-        _pos += skippedTotal
+        this._pos += skippedTotal
         return skippedTotal
     }
 

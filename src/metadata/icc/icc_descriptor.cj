@@ -21,14 +21,12 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
             case 12 => return getProfileClassDescription()
             case 40 => return getPlatformDescription()
             case 64 => return getRenderingIntentDescription()
-            case _ => 
-                if (tagType > 0x20202020 && tagType < 0x7a7a7a7a) {
-                    return getTagDataString(tagType)
-                }else{
-                    return super.getDescription(tagType)
-                }
+            case _ => ()        
         }
-       
+        if (tagType > 0x20202020 && tagType < 0x7a7a7a7a) {
+            return getTagDataString(tagType)
+        }
+        return super.getDescription(tagType)  
     }
 
     private static let ICC_TAG_TYPE_TEXT:Int32 = 0x74657874
@@ -144,7 +142,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
                     }
                     return res.toString()
                 case 0x63757276 =>
-                    let num = reader.getInt64(8)
+                    let num = reader.getInt32(8)
                     let res = StringBuilder()
                     for (i in 0..num) {
                         if (i != 0) {
@@ -178,11 +176,11 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
         }
         intPart += rest
         let isNegative = ((value < 0.0) && (intPart != 0 || restKept != 0))
-        var str = "-"
+        var str = ""
         if (isNegative) {
-            str = ""
+            str = "-"
         }
-        return "${str} ${intPart.toString()} . ${res}"
+        return "${str} ${intPart.toString()}.${res}"
     }
 
     private func getRenderingIntentDescription(): ?String {

@@ -31,6 +31,10 @@ public class FileTypeDetector {
         _root.addPath(FileType.Pcx, [0x0A, 0x02, 0x01])
         _root.addPath(FileType.Pcx, [0x0A, 0x03, 0x01])
         _root.addPath(FileType.Pcx, [0x0A, 0x05, 0x01])
+        _root.addPath(FileType.Eps, "%!PS".toArray())
+        _root.addPath(FileType.Eps, [0xC5, 0xD0, 0xD3, 0xC6])
+        _root.addPath(FileType.Psd, "8BPS".toArray())
+
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {
             if (fixedChecker.getByteCount() > bytesNeeded) {

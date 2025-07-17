@@ -38,6 +38,10 @@ public class FileType {
 
     public static let Ico = FileType("Ico",15, "ICO", "Windows Icon", "image/x-icon", ["ico"])
 
+    public static let Eps = FileType("EPS",16, "EPS", "Encapsulated PostScript", "application/postscript", ["eps","epsf","epsi"])
+
+    public static let Psd = FileType("Psd",17, "Psd", "Photoshop Document", "image/vnd.adobe.photoshop", ["psd"])
+
     private let _name: String
 
     private let _longName: String
