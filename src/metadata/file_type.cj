@@ -42,6 +42,10 @@ public class FileType {
 
     public static let Psd = FileType("Psd",17, "Psd", "Photoshop Document", "image/vnd.adobe.photoshop", ["psd"])
 
+    public static let Raf = FileType("Raf",18, "Raf", "FujiFilm Camera Raw", "null", ["heif", "heic"])
+
+    public static let HEIF = FileType("HEIF",19, "HEIF", "High Efficiency Image File Format", "image/heif", ["raf"])
+
     private let _name: String
 
     private let _longName: String

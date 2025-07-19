@@ -23,6 +23,7 @@ internal import metadata_extractor4cj.metadata.jfif.*
 internal import metadata_extractor4cj.metadata.jfxx.*
 internal import metadata_extractor4cj.metadata.eps.*
 internal import metadata_extractor4cj.metadata.quicktime.*
+internal import metadata_extractor4cj.metadata.heif.*
 internal import metadata_extractor4cj.lang.*
 internal import std.fs.File
 internal import std.fs.Directory as stdFsDirectory

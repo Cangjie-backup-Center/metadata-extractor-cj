@@ -39,6 +39,10 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 
 - 🚀 支持PSD元数据提取功能
 
+- 🚀 支持QuickTime元数据提取功能
+
+- 🚀 支持Heif元数据提取功能
+
 
 ## 软件架构
 
@@ -688,6 +692,101 @@ main () {
 [File] File Name - withIptcPhotoshop6.jpg
 [File] File Size - 13260 bytes
 [File] File Modified Date - 星期五 六月 13 17:05:48 +08:00 2025
+```
+#### QuickTime元数据提取功能
+```cangjie
+import std.fs.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+import metadata_extractor4cj.lang.*
+import std.process.*
+
+main () {
+    var jpegPath:String = "./1666957294.mov"
+    var f = File(jpegPath,Read);
+    var medatadata = QuickTimeMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        for(tag in directory.getTags()){
+            println("${tag.toString()}")
+        } 
+    }
+}
+```
+执行结果如下： 
+```cangjie
+[QuickTime] Major Brand - Apple QuickTime (.MOV/QT)
+[QuickTime] Minor Version - 0
+[QuickTime] Compatible Brands - [Apple QuickTime (.MOV/QT)]
+[QuickTime] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime] Duration - 42860
+[QuickTime] Media Time Scale - 15360
+[QuickTime] Duration in Seconds - 0:0:3
+[QuickTime] Preferred Rate - 1
+[QuickTime] Preferred Volume - 1
+[QuickTime] Preview Time - 0
+[QuickTime] Preview Duration - 0
+[QuickTime] Poster Time - 0
+[QuickTime] Selection Time - 0
+[QuickTime] Selection Duration - 0
+[QuickTime] Current Time - 0
+[QuickTime] Next Track ID - 3
+[QuickTime Sound] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime Sound] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime Sound] Balance - 0
+[QuickTime Sound] Format - MPEG-4, Advanced Audio Coding (AAC)
+[QuickTime Sound] Number of Channels - 2
+[QuickTime Sound] Sample Size - 16
+[QuickTime Sound] Sample Rate - 48000
+[QuickTime Video] Creation Time - 星期五 十月 28 19:13:40 +08:00 2022
+[QuickTime Video] Modification Time - 星期五 十月 28 19:13:42 +08:00 2022
+[QuickTime Video] Opcolor - 32768 32768 32768
+[QuickTime Video] Graphics Mode - Dither copy
+[QuickTime Video] Vendor - Unknown
+[QuickTime Video] Compression Type - H.264
+[QuickTime Video] Temporal Quality - 512
+[QuickTime Video] Spatial Quality - 512
+[QuickTime Video] Width - 1920 pixels
+[QuickTime Video] Height - 1080 pixels
+[QuickTime Video] Compressor Name - H.264
+[QuickTime Video] Depth - 24-bit color
+[QuickTime Video] Color Table - None
+[QuickTime Video] Horizontal Resolution - 72
+[QuickTime Video] Vertical Resolution - 72
+[QuickTime Video] Frame Rate - 128
+[QuickTime Metadata] Encoder - Lavf58.76.100
+```
+
+#### Heif元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./simple.heif"
+        var f = File(jpegPath,Read);
+        let dataArray:Array<Byte> = readToEnd(f)
+        let inputStream:ByteBuffer = ByteBuffer(dataArray)
+        var medatadata = HeifMetadataReader.readMetadata(inputStream);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下： 
+```cangjie
+[HEIF] Major Brand - heic
+[HEIF] Minor Version - 0
+[HEIF] Compatible Brands - mif1 heic
+[HEIF] Width - 800 pixels
+[HEIF] Height - 600 pixels
 ```
 
 ## 开源协议
