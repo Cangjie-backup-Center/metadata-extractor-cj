@@ -54,11 +54,13 @@ public class PentaxMakernoteDescriptor <: TagDescriptor<PentaxMakernoteDirectory
     }
 
     public func getDigitalZoomDescription(): ?String {
-        let value = _directory.getFloatObject(PentaxMakernoteDirectory.TAG_DIGITAL_ZOOM) ?? return None
-        if (value == 0.0) {
-            return "Off"
+        if(let Some(value) <- _directory.getFloatObject(PentaxMakernoteDirectory.TAG_DIGITAL_ZOOM)){
+            if (value == 0.0) {
+                return "Off"
+            }
+            return "${OtherUtil.decimalFormatMath(Float64(value),"0.#")}"
         }
-        return "${value}"
+        return None
     }
 
     public func getWhiteBalanceDescription(): ?String {

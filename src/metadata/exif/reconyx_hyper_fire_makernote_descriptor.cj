@@ -17,11 +17,15 @@ public class ReconyxHyperFireMakernoteDescriptor <: TagDescriptor<ReconyxHyperFi
                 return "${src}"
             case 2 | 12 | 86 => return _directory.getString(tagType)
             case 14 => 
-                let sequence = _directory.getIntArray(tagType) ?? return None
-                return "${sequence[0]}/${sequence[1]}"
+                if(let Some(sequence) <- _directory.getIntArray(tagType)){
+                    return "${sequence[0]}/${sequence[1]}"
+                }
+                return None
             case 84 => 
-                let value = _directory.getDoubleObject(tagType) ?? return None
-                return OtherUtil.decimalFormat(value,"0.###")
+                if(let Some(value) <- _directory.getDoubleObject(tagType)){
+                    return OtherUtil.decimalFormatMath(value,"0.###")
+                }
+                return None                
             case 22 =>
                 let date = _directory.getString(tagType) ?? return None
                 try {

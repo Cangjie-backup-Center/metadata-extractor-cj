@@ -27,7 +27,7 @@ public class RandomAccessStreamReader <: RandomAccessReader {
         this(stream, chunkLength, -1)
     }
 
-    init(stream: InputStream, chunkLength: Int32, streamLength: Int64) {
+    public init(stream: InputStream, chunkLength: Int32, streamLength: Int64) {
         super()
         if (chunkLength <= 0) {
             throw IllegalArgumentException("chunkLength must be greater than zero")

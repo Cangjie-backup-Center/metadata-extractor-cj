@@ -76,6 +76,9 @@ public class ImageMetadataReader {
             case "MOV" => return QuickTimeMetadataReader.readMetadata(byteBuffer)
             case "Raf" => return RafMetadataReader.readMetadata(byteBuffer)
             case "HEIF" => return HeifMetadataReader.readMetadata(byteBuffer)
+            case "Tiff" | "Arw" | "Cr2" | "Nef" | "Orf" | "Rw2"
+                => TiffMetadataReader.readMetadata(RandomAccessStreamReader(byteBuffer, RandomAccessStreamReader.DEFAULT_CHUNK_LENGTH, streamLength))
+            case "Wav" => return WavMetadataReader.readMetadata(byteBuffer)
             case "Unknown" => throw ImageProcessingException("File format could not be determined")
             case _ => return Metadata()
         }

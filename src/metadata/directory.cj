@@ -589,7 +589,17 @@ public abstract class Directory{
     }
 
     public open func getRational(tagType:Int32):?Rational{
-        return (getObject(tagType) as Rational)
+        var o = getObject(tagType)
+        match(o){
+            case _:Unit => return None
+            case rational:Rational => return rational
+            case number:Int32  
+                => return Rational(Int64(number),1)
+            case number:Int64 
+                => return Rational(number,1)
+            case _ => return None
+        }
+        return None
     }
 
     public open func getRationalArray(tagType:Int32):?Array<Rational>{ 

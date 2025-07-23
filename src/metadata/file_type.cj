@@ -28,7 +28,7 @@ public class FileType {
 
     public static let Riff = FileType("Riff",10, "RIFF", "Resource Interchange File Format", "", [""])
 
-    public static let Wav = FileType("Wav",11, "WAV", "Waveform Audio File Format", "audio/vnd.wave", ["wav", "wave"])
+    public static let Wav = FileType("Wav",11, "Wav", "Waveform Audio File Format", "audio/vnd.wave", ["wav", "wave"])
 
     public static let Avi = FileType("Avi",12, "AVI", "Audio Video Interleaved", "video/vnd.avi", ["avi"])
 
@@ -45,6 +45,23 @@ public class FileType {
     public static let Raf = FileType("Raf",18, "Raf", "FujiFilm Camera Raw", "null", ["heif", "heic"])
 
     public static let HEIF = FileType("HEIF",19, "HEIF", "High Efficiency Image File Format", "image/heif", ["raf"])
+
+    public static let Tiff = FileType("Tiff",20, "Tiff", "Tagged Image File Format", "image/tiff", ["tiff","tif"])
+
+    public static let Arw = FileType("Arw",21, "Arw", "Sony Camera Raw", "null", ["arw"])
+
+    public static let Crw = FileType("Crw",22, "Crw", "Canon Camera Raw", "null", ["crw"])
+
+    public static let Cr2 = FileType("Cr2",23, "Cr2", "Canon Camera Raw", "null", ["cr2"])
+
+    public static let Orf = FileType("Orf",24, "Orf", "Olympus Camera Raw", "null", ["orf"])
+
+    public static let Nef = FileType("Nef",25, "Nef", "Nikon Camera Raw", "null", ["nef"])
+
+    public static let Rw2 = FileType("Rw2",26, "Rw2", "Panasonic Camera Raw", "null", ["rw2"])
+
+    public static let CRX = FileType("CRX",27, "CRX", "Canon Camera Raw", "null", ["cr3","crm"])
+
 
     private let _name: String
 

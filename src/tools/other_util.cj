@@ -64,6 +64,16 @@ public class OtherUtil{
         }
     }
 
+    public static func decimalPlacesToReservedDigits(decimalPlaces: Int32):String{
+        match(decimalPlaces){
+            case 1 => return "0.#"
+            case 2 => return "0.##" 
+            case 3 => return "0.###"
+            case 4 => return "0.####"
+            case _ =>  return "${decimalPlaces}"
+        }
+    }
+
     public static func formatDateTimeToChinese(dateTimeInput:DateTime):String{
         var str = StringBuilder() 
         var dateTime =dateTimeInput.inTimeZone(TimeZone.Local)

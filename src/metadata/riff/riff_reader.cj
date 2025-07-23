@@ -6,11 +6,10 @@ package metadata_extractor4cj.metadata.riff
 public class RiffReader {
 
     public func processRiff(reader: SequentialReader, handler: RiffHandler): Unit {
-
         reader.setMotorolaByteOrder(false)
         let fileFourCC: String = reader.getString(4)
 
-        if (fileFourCC != ("RIFF")) {
+        if (fileFourCC != "RIFF") {
             throw RiffProcessingException("Invalid RIFF header")
         }
         let fileSize: Int32 = reader.getInt32()
@@ -27,7 +26,6 @@ public class RiffReader {
     }
 
     private func processChunks(reader: SequentialReader, sectionSize: Int32, handler: RiffHandler): Unit {
-
         try {
             while (reader.getPosition() < Int64(sectionSize)) {
                 let fourCC: String = String.fromUtf8(reader.getBytes(4))

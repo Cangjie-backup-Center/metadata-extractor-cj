@@ -1,0 +1,31 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package metadata_extractor4cj.imaging
+
+
+/**
+ * Obtains metadata from WAV files.
+ *
+ */
+public class WavMetadataReader {
+
+    public static func readMetadata(file: File): Metadata {
+        let dataArray:Array<Byte> = readToEnd(file)
+        let inputStream:ByteBuffer = ByteBuffer(dataArray)
+        var metadata = Metadata()
+        try {
+            metadata = readMetadata(inputStream)
+        } finally {
+            file.close()
+        }
+        FileSystemMetadataReader().read(file, metadata)
+        return metadata
+    }
+
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
+        let metadata = Metadata()
+        RiffReader().processRiff(StreamReader(inputStream), WavRiffHandler(metadata))
+        return metadata
+    }
+}

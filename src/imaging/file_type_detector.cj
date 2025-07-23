@@ -35,6 +35,16 @@ public class FileTypeDetector {
         _root.addPath(FileType.Eps, [0xC5, 0xD0, 0xD3, 0xC6])
         _root.addPath(FileType.Psd, "8BPS".toArray())
         _root.addPath(FileType.Raf, "FUJIFILMCCD-RAW".toArray())
+        _root.addPath(FileType.Tiff, ["II".toArray(),[0x2a, 0x00]])
+        _root.addPath(FileType.Tiff, ["MM".toArray(),[0x00, 0x2a]])
+        _root.addPath(FileType.Arw, ["II".toArray(),[0x2a, 0x00, 0x08, 0x00]])
+        _root.addPath(FileType.Crw, ["II".toArray(),[0x1a, 0x00, 0x00, 0x00],"HEAPCCDR".toArray()])
+        _root.addPath(FileType.Cr2, ["II".toArray(),[0x2a, 0x00, 0x10, 0x00, 0x00, 0x00, 0x43, 0x52]])
+        _root.addPath(FileType.Orf, ["IIRO".toArray(),[0x08, 0x00]])
+        _root.addPath(FileType.Orf, ["MMOR".toArray(),[0x00, 0x00]])
+        _root.addPath(FileType.Orf, ["IIRS".toArray(),[0x08, 0x00]])
+        _root.addPath(FileType.Rw2, ["II".toArray(),[0x08, 0x00]])
+
 
         var bytesNeeded = _root.getMaxDepth()
         for (fixedChecker in _fixedCheckers) {

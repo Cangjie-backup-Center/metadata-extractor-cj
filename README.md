@@ -43,6 +43,9 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 
 - 🚀 支持Heif元数据提取功能
 
+- 🚀 支持WAV元数据提取功能
+
+- 🚀 支持TIFF元数据提取功能
 
 ## 软件架构
 
@@ -788,6 +791,87 @@ main () {
 [HEIF] Width - 800 pixels
 [HEIF] Height - 600 pixels
 ```
+#### WAV元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./ALARM.WAV"
+        var f = File(jpegPath,Read);
+        var medatadata = ImageMetadataReader.readMetadata(f);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下： 
+```cangjie
+[WAV] Bits Per Sample - 16
+[WAV] Format - Microsoft PCM
+[WAV] Channels - 1
+[WAV] Samples Per Second - 22050
+[WAV] Bytes Per Second - 44100
+[WAV] Block Alignment - 2
+[WAV] Duration - 00:00:01
+[File Type] Detected File Type Name - Wav
+[File Type] Detected File Type Long Name - Waveform Audio File Format
+[File Type] Detected MIME Type - audio/vnd.wave
+[File Type] Expected File Name Extension - wav
+[File] File Name - ALARM.WAV
+[File] File Size - 34016 bytes
+[File] File Modified Date - 星期三 七月 23 15:38:20 +08:00 2025
+```
+
+#### TIFF元数据提取功能
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./rgb.tiff"
+        var f = File(jpegPath,Read);
+        var medatadata = ImageMetadataReader.readMetadata(f);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下： 
+```cangjie
+[Exif IFD0] Image Width - 800 pixels
+[Exif IFD0] Image Height - 519 pixels
+[Exif IFD0] Bits Per Sample - 8 8 8 bits/component/pixel
+[Exif IFD0] Compression - LZW
+[Exif IFD0] Photometric Interpretation - RGB
+[Exif IFD0] Strip Offsets - 8
+[Exif IFD0] Orientation - Top, left side (Horizontal / normal)
+[Exif IFD0] Samples Per Pixel - 3 samples/pixel
+[Exif IFD0] Rows Per Strip - 519 rows/strip
+[Exif IFD0] Strip Byte Counts - 1451874 bytes
+[Exif IFD0] X Resolution - 1200 dots per inch
+[Exif IFD0] Y Resolution - 1200 dots per inch
+[Exif IFD0] Planar Configuration - Chunky (contiguous for each subsampling pixel)
+[Exif IFD0] Resolution Unit - Inch
+[File Type] Detected File Type Name - Tiff
+[File Type] Detected File Type Long Name - Tagged Image File Format
+[File Type] Detected MIME Type - image/tiff
+[File Type] Expected File Name Extension - tiff
+[File] File Name - rgb.tiff
+[File] File Size - 1452078 bytes
+[File] File Modified Date - 星期三 七月 23 16:17:52 +08:00 2025
+```
+
 
 ## 开源协议
 
