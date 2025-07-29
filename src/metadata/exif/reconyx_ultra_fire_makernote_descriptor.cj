@@ -12,8 +12,10 @@ public class ReconyxUltraFireMakernoteDescriptor <: TagDescriptor<ReconyxUltraFi
     public func getDescription(tagType: Int32): ?String {
         match (tagType) {
             case 10 | 18 => 
-                let sc = _directory.getInteger(tagType) ?? return None
-                return OtherUtil.hexadecimalFormat(sc,8)
+                if(let Some(sc) <- _directory.getInteger(tagType)){
+                    return OtherUtil.hexadecimalFormat(sc,8)
+                }
+                return None
             case 0 | 24 | 31 | 38 | 45 | 52 | 80 => 
                 return _directory.getString(tagType)
             case 53 => let sequence = _directory.getIntArray(tagType) ?? return None

@@ -121,7 +121,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
 
     protected func getDecimalRational(tagType: Int32, decimalPlaces: Int32): ?String {
         if(let Some(value) <- _directory.getRational(tagType)){
-            return value.toString()
+            return OtherUtil.decimalFormatMath(value.doubleValue(),OtherUtil.decimalPlacesToReservedDigits(decimalPlaces))
         }
         return None
     }

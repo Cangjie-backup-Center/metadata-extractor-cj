@@ -3,6 +3,8 @@
 - 支持JPEG-EXIF协议解析（爱普生，红外摄像机，适马相机，理光，莱卡，三星，三洋，宾得相机）
 - 支持JPEG元数据提起(EpsMetadataReader,HeifReader,QuickTimeReader,RafMetadataReader,JfifReader，JfxxReade)
 - 支持AdobeJpegReader
+- 支持WAV元数据提取
+- 支持TIFF元数据提取
 
 #### V0.0.5
 

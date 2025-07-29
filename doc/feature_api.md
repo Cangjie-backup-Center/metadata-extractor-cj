@@ -21,10 +21,13 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 11. 支持PSD元数据提取
 12. 支持QuickTime元数据提取
 13. 支持Heif元数据提取
+14. 支持WAV元数据提取
+15. 支持TIFF元数据提取
+
 
 约束：
 1. 全部类型不支持xmp元数据
-2. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
+3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
 
 性能： NA 
   
@@ -56,7 +59,7 @@ public class ImageMetadataReader {
      * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(in: ByteBuffer): Metadata    
 }
 /*
  * 类名 - Metadata
@@ -173,7 +176,7 @@ public class FileSystemDescriptor <: TagDescriptor<FileSystemDirectory> {
      * 参数 tagType - tagType类型
      * 返回值 String 
      */
-    public func getDescription(tagType: Int32): String
+    public func getDescription(tagType: Int32): ?String
 }
 /*
  * 类名 - FileSystemDirectory
@@ -254,7 +257,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
      * 参数 tagType - tagType类型
      * 返回值 String 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 
     /**
      * 将Float64格式化成字符串
@@ -283,574 +286,6 @@ public class IccDirectory <: Directory {
      * 返回值 String 
      */
     public override func getName(): String
-}
-/*
- * 类名 - IccReader
- * 功能 - Icc文件读取
- */
-public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
-    
-    /**
-     * 获取检测的类型标识
-     * 
-     * 返回值 Iterable<JpegSegmentType> 
-     */
-    public func getSegmentTypes(): Iterable<JpegSegmentType>
-
-    /**
-     * 读取Jpeg方法解析
-     * 
-     * 参数 segments - Iterable<Array<UInt8>>
-     * 参数 metadata - Metadata类型
-     * 参数 segmentType - JpegSegmentType类型
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-
-    /**
-     * 对元数据解析
-     * 参数 reader - RandomAccessReader对象
-     * 参数 metadata - Metadata类型
-     * 
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
-
-    /**
-     * 对元数据解析
-     * 参数 reader - RandomAccessReader对象
-     * 参数 metadata - Metadata类型
-     * 参数 parentDirectory - Directory类型
-     * 
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata, parentDirectory: Directory): Unit
-
-    /**
-     * 将32位整数转换为由4个字节组成的字符串
-     * 参数 d - Int32类型
-     * 
-     * 返回值 String
-     */
-    public static func getStringFromInt32(d: Int32): String
-}
-/*
- * 类名 - ExifReader
- * 功能 - Exchangeable Image File Format Reader（可交换图像文件解析器）
- */
-public class  ExifReader <: JpegSegmentMetadataReader {
-
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
-     * 
-     * 返回值：Unit
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-    /**
-     * 功能：判断输入流是否为JpegExif
-     * 参数：bytes: 输入流
-     * 
-     * 返回值：Bool
-     */
-    public static func startsWithJpegExifPreamble(bytes: Array<UInt8>): Bool
-    /**
-     * 功能：读取指定的TIFF格式的Exif数据
-     * 参数：reader: 输入码流, metadata: 元数据模型, readerOffset: 解析器偏移量
-     * 
-     * 返回值：Unit
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata, readerOffset: Int32): Unit
-    /**
-     * 功能：读取指定的TIFF格式的Exif数据
-     * 参数：reader: 输入码流, metadata: 元数据模型, readerOffset: 解析器偏移量, parentDirectory:父目录
-     * 
-     * 返回值：Unit
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata, readerOffset: Int32, parentDirectory: ?Directory): Unit
-}
-/*
- * 类名 - ExifTiffHandler
- * 功能 - ExifTiff处理器
- */
-public class  ExifTiffHandler <: DirectoryTiffHandler {
-    /**
-     * 功能：构造函数
-     * 参数：metadata: 元数据模型, parentDirectory: 父目录, exifStartOffset: 解析器偏移量
-     * 
-     * 返回值：ExifTiffHandler对象
-     */
-    public init(metadata: Metadata, parentDirectory: ?Directory, exifStartOffset: Int32)
-    /**
-     * 功能：根据不同的 TIFF 标记类型创建对应的目录（Directory）对象
-     * 参数：marker:  TIFF 标记类型
-     * 
-     * 返回值：Unit
-     */
-    public func setTiffMarker(marker: Int32): Unit 
-    /**
-     * 功能：根据TagId尝试进入子Image File Directory
-     * 参数：tagId: TagId
-     * 
-     * 返回值：Bool
-     */
-    public func tryEnterSubIfd(tagId: Int32): Bool 
-    /**
-     * 功能：判断是否有待处理Image File Directory
-     * 
-     * 返回值：Bool
-     */
-    public func hasFollowerIfd(): Bool
-    /**
-    * 功能：根据传入的格式代码（formatCode）和组件数量（componentCount）计算并返回一个整数值
-    * 参数：tagId: Int32, formatCode: 格式代码, componentCount: 组件数量
-    * 返回值：?Int64
-    */  
-    public func tryCustomProcessFormat(tagId: Int32, formatCode: Int32, componentCount: Int64): ?Int64
-}
-
-/*
- * 类名 - TiffReader
- * 功能 - Tiff处理器
- */
-public class  TiffReader {
-    /**
-    * 功能：处理TIFF数据序列
-    * 参数：reader: 输入流, handler: 接收和分发码流处理器, tiffHeaderOffset: TIFF标头开始的偏移量
-    * 返回值：Unit
-    */ 
-    public func processTiff(reader: RandomAccessReader, handler: TiffHandler, tiffHeaderOffset: Int32): Unit
-    /**
-    * 功能：处理TIFF IFD
-    * 参数：handler: 接收和分发码流处理器, reader: 输入流, processedIfdOffsets: 访问的IFD偏移集，可以避免在递归循环中重新访问同一IFD, ifdOffset: IFD偏移IFD数据开始的偏移量, tiffHeaderOffset: TIFF标头开始的偏移量
-    * 返回值：Unit
-    */ 
-    public static func processIfd(handler: TiffHandler, reader: RandomAccessReader, processedIfdOffsets: Set<Int32>, ifdOffset: Int32, tiffHeaderOffset: Int32): Unit
-}
-/*
- * 类名 - ExifDescriptorBase
- * 功能 - ExifDescriptor基类
- */
-public abstract class ExifDescriptorBase<Directory> <: TagDescriptor<Directory>{
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数 tagType - Int32类型
-     * 返回值 ?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getInteropIndexDescription():?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getInteropVersionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getNewSubfileTypeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSubfileTypeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getImageWidthDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getImageHeightDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getBitsPerSampleDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCompressionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getPhotometricInterpretationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getThresholdingDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFillOrderDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getOrientationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSamplesPerPixelDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getRowsPerStripDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getStripByteCountsDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getXResolutionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getYResolutionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getPlanarConfigurationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getResolutionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getJpegProcDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getYCbCrSubsamplingDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getYCbCrPositioningDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getReferenceBlackWhiteDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCfaPattern2Description(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExposureTimeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFNumberDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExposureProgramDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getIsoEquivalentDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSensitivityTypeRangeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExifVersionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getComponentConfigurationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCompressedAverageBitsPerPixelDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getShutterSpeedDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getApertureValueDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getBrightnessValueDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExposureBiasDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getMaxApertureValueDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSubjectDistanceDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getMeteringModeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWhiteBalanceDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFlashDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFocalLengthDescriptionDe():?String{
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFocalLengthDescriptionIn(mm:Float64): String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getUserCommentDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getTemperatureDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getHumidityDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getPressureDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWaterDepthDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getAccelerationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCameraElevationAngleDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWindowsTitleDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWindowsCommentDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWindowsAuthorDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWindowsKeywordsDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWindowsSubjectDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFlashPixVersionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getColorSpaceDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExifImageWidthDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExifImageHeightDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFocalPlaneXResolutionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFocalPlaneYResolutionDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFocalPlaneResolutionUnitDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSensingMethodDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getFileSourceDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSceneTypeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCfaPatternDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getCustomRenderedDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExposureModeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getWhiteBalanceModeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getDigitalZoomRatioDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func get35mmFilmEquivFocalLengthDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSceneCaptureTypeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getGainControlDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getContrastDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSaturationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSharpnessDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSubjectDistanceRangeDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getLensSpecificationDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getExtraSamplesDescription(): ?String
-    /**
-     * 功能：获取指定的Descriptor对象
-     * 返回值 ?String
-     */
-    public func getSampleFormatDescription(): ?String
-}
-/*
- * 类名 - ExifIFD0Descriptor
- * 功能 - ExifIFD0Descriptor
- */
-public class ExifIFD0Descriptor <: ExifDescriptorBase<ExifIFD0Directory>{
-      /**
-     * 构造方法
-     * 参数 ExifIFD0Directory
-     */
-    public init(directory: ExifIFD0Directory)
-    /**
-     * 功能：获取类名的字符串
-     * 返回值 字符串格式的ClassName
-     */
-    public override func getClassName():String
 }
 /*
  * 类名 - ExifImageDescriptor
@@ -4990,838 +4425,581 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
      */
     public func getOlympusLightSourceDescription(): ?String
 }
+```
+#### 1.1.2 其他接口
+
+```cangjie
 /*
- * 类名 - ReconyxHyperFireMakernoteDescriptor 
- * 功能 - ReconyxHyperFireMakernoteDescriptor
+ * 类名 - IccReader
+ * 功能 - Icc文件读取
  */
-public class ReconyxHyperFireMakernoteDescriptor <: TagDescriptor<ReconyxHyperFireMakernoteDirectory> {
+public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
+    
     /**
-    * 构造方法
-    * 参数 ReconyxHyperFireMakernoteDirectory
-    */
-    public init(directory: ReconyxHyperFireMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 获取检测的类型标识
+     * 
+     * 返回值 Iterable<JpegSegmentType> 
      */
-    public func getDescription(tagType: Int32): ?String
+    public func getSegmentTypes(): Iterable<JpegSegmentType>
+
+    /**
+     * 读取Jpeg方法解析
+     * 
+     * 参数 segments - Iterable<Array<UInt8>>
+     * 参数 metadata - Metadata类型
+     * 参数 segmentType - JpegSegmentType类型
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+
+    /**
+     * 对元数据解析
+     * 参数 reader - RandomAccessReader对象
+     * 参数 metadata - Metadata类型
+     * 
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
+
+    /**
+     * 对元数据解析
+     * 参数 reader - RandomAccessReader对象
+     * 参数 metadata - Metadata类型
+     * 参数 parentDirectory - Directory类型
+     * 
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata, parentDirectory: Directory): Unit
+
+    /**
+     * 将32位整数转换为由4个字节组成的字符串
+     * 参数 d - Int32类型
+     * 
+     * 返回值 String
+     */
+    public static func getStringFromInt32(d: Int32): String
 }
 /*
-* 类名 - ReconyxHyperFireMakernoteDirectory 
-* 功能 - ReconyxHyperFireMakernoteDirectory
-*/
-public class ReconyxHyperFireMakernoteDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
-}
-/*
- * 类名 - ReconyxHyperFire2MakernoteDescriptor 
- * 功能 - ReconyxHyperFire2MakernoteDescriptor
+ * 类名 - ExifReader
+ * 功能 - Exchangeable Image File Format Reader（可交换图像文件解析器）
  */
-public class ReconyxHyperFire2MakernoteDescriptor <: TagDescriptor<ReconyxHyperFire2MakernoteDirectory> {
+public class  ExifReader <: JpegSegmentMetadataReader {
+
     /**
-    * 构造方法
-    * 参数 ReconyxHyperFireMakernoteDirectory
-    */
-    public init(directory: ReconyxHyperFire2MakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 
+     * 返回值：Unit
      */
-    public func getDescription(tagType: Int32): ?String
-}
-/*
-* 类名 - ReconyxHyperFire2MakernoteDirectory 
-* 功能 - ReconyxHyperFire2MakernoteDirectory
-*/
-public class ReconyxHyperFire2MakernoteDirectory <: Directory {
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
-}
-/*
-* 类名 - ReconyxUltraFireMakernoteDescriptor 
-* 功能 - ReconyxUltraFireMakernoteDescriptor
-*/
-public class ReconyxUltraFireMakernoteDescriptor <: TagDescriptor<ReconyxUltraFireMakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 ReconyxUltraFireMakernoteDirectory
-    */
-    public init(directory: ReconyxUltraFireMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：判断输入流是否为JpegExif
+     * 参数：bytes: 输入流
+     * 
+     * 返回值：Bool
      */
-    public func getDescription(tagType: Int32): ?String  
-}
-/*
-* 类名 - ReconyxUltraFireMakernoteDirectory 
-* 功能 - ReconyxUltraFireMakernoteDirectory
-*/
-public class ReconyxUltraFireMakernoteDirectory <: Directory {
+    public static func startsWithJpegExifPreamble(bytes: Array<UInt8>): Bool
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
-}
-/*
-* 类名 - LeicaMakernoteDescriptor 
-* 功能 - LeicaMakernoteDescriptor
-*/
-public class LeicaMakernoteDescriptor <: TagDescriptor<LeicaMakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 LeicaMakernoteDirectory
-    */
-    public init(directory: LeicaMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：读取指定的TIFF格式的Exif数据
+     * 参数：reader: 输入码流, metadata: 元数据模型, readerOffset: 解析器偏移量
+     * 
+     * 返回值：Unit
      */
-    public override func getDescription(tagType: Int32): ?String
-  
+    public func extract(reader: RandomAccessReader, metadata: Metadata, readerOffset: Int32): Unit
+    /**
+     * 功能：读取指定的TIFF格式的Exif数据
+     * 参数：reader: 输入码流, metadata: 元数据模型, readerOffset: 解析器偏移量, parentDirectory:父目录
+     * 
+     * 返回值：Unit
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata, readerOffset: Int32, parentDirectory: ?Directory): Unit
 }
 /*
-* 类名 - LeicaMakernoteDirectory 
-* 功能 - LeicaMakernoteDirectory
-*/
-public class LeicaMakernoteDirectory <: Directory {
+ * 类名 - ExifTiffHandler
+ * 功能 - ExifTiff处理器
+ */
+public class  ExifTiffHandler <: DirectoryTiffHandler {
     /**
-    * 功能：构造方法
-    */
-    public init()
+     * 功能：构造函数
+     * 参数：metadata: 元数据模型, parentDirectory: 父目录, exifStartOffset: 解析器偏移量
+     * 
+     * 返回值：ExifTiffHandler对象
+     */
+    public init(metadata: Metadata, parentDirectory: ?Directory, exifStartOffset: Int32)
     /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
+     * 功能：根据不同的 TIFF 标记类型创建对应的目录（Directory）对象
+     * 参数：marker:  TIFF 标记类型
+     * 
+     * 返回值：Unit
+     */
+    public func setTiffMarker(marker: Int32): Unit 
     /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
+     * 功能：根据TagId尝试进入子Image File Directory
+     * 参数：tagId: TagId
+     * 
+     * 返回值：Bool
+     */
+    public func tryEnterSubIfd(tagId: Int32): Bool 
+    /**
+     * 功能：判断是否有待处理Image File Directory
+     * 
+     * 返回值：Bool
+     */
+    public func hasFollowerIfd(): Bool
+    /**
+    * 功能：根据传入的格式代码（formatCode）和组件数量（componentCount）计算并返回一个整数值
+    * 参数：tagId: Int32, formatCode: 格式代码, componentCount: 组件数量
+    * 返回值：?Int64
+    */  
+    public func tryCustomProcessFormat(tagId: Int32, formatCode: Int32, componentCount: Int64): ?Int64
+}
+
+/*
+ * 类名 - TiffReader
+ * 功能 - Tiff处理器
+ */
+public class  TiffReader {
+    /**
+    * 功能：处理TIFF数据序列
+    * 参数：reader: 输入流, handler: 接收和分发码流处理器, tiffHeaderOffset: TIFF标头开始的偏移量
+    * 返回值：Unit
+    */ 
+    public func processTiff(reader: RandomAccessReader, handler: TiffHandler, tiffHeaderOffset: Int32): Unit
+    /**
+    * 功能：处理TIFF IFD
+    * 参数：handler: 接收和分发码流处理器, reader: 输入流, processedIfdOffsets: 访问的IFD偏移集，可以避免在递归循环中重新访问同一IFD, ifdOffset: IFD偏移IFD数据开始的偏移量, tiffHeaderOffset: TIFF标头开始的偏移量
+    * 返回值：Unit
+    */ 
+    public static func processIfd(handler: TiffHandler, reader: RandomAccessReader, processedIfdOffsets: Set<Int32>, ifdOffset: Int32, tiffHeaderOffset: Int32): Unit
 }
 /*
-* 类名 - LeicaType5MakernoteDescriptor 
-* 功能 - LeicaType5MakernoteDescriptor
-*/
-public class LeicaType5MakernoteDescriptor <: TagDescriptor<LeicaType5MakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 LeicaType5MakernoteDirectory
-    */
-    public init(directory: LeicaType5MakernoteDirectory)
+ * 类名 - ExifDescriptorBase
+ * 功能 - ExifDescriptor基类
+ */
+public abstract class ExifDescriptorBase<Directory> <: TagDescriptor<Directory>{
     /**
      * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象
      */
     public override func getDescription(tagType: Int32): ?String
     /**
-     * 功能：获取ExposureMode
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getExposureModeDescription(): ?String
-}
-/*
-* 类名 - LeicaType5MakernoteDirectory 
-* 功能 - LeicaType5MakernoteDirectory
-*/
-public class LeicaType5MakernoteDirectory <: Directory {
+    public func getInteropIndexDescription():?String
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-/*
-* 类名 - PentaxMakernoteDescriptor 
-* 功能 - PentaxMakernoteDescriptor
-*/
-public class PentaxMakernoteDescriptor <: TagDescriptor<PentaxMakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 PentaxMakernoteDirectory
-    */
-    public init(directory: PentaxMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public override func getDescription(tagType: Int32): ?String
+    public func getInteropVersionDescription(): ?String
     /**
-     * 功能：获取Colour
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getColourDescription(): ?String
+    public func getNewSubfileTypeDescription(): ?String
     /**
-     * 功能：获取IsoSpeed
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getIsoSpeedDescription(): ?String
+    public func getSubfileTypeDescription(): ?String
     /**
-     * 功能：获取Saturation
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getSaturationDescription(): ?String
+    public func getImageWidthDescription(): ?String
     /**
-     * 功能：获取Contrast
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getContrastDescription(): ?String
+    public func getImageHeightDescription(): ?String
     /**
-     * 功能：获取Sharpness
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getSharpnessDescription(): ?String
+    public func getBitsPerSampleDescription(): ?String
     /**
-     * 功能：获取DigitalZoom
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getDigitalZoomDescription(): ?String
+    public func getCompressionDescription(): ?String
     /**
-     * 功能：获取WhiteBalance
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getPhotometricInterpretationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getThresholdingDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getFillOrderDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getOrientationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSamplesPerPixelDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getRowsPerStripDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getStripByteCountsDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getXResolutionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getYResolutionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getPlanarConfigurationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getResolutionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getJpegProcDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getYCbCrSubsamplingDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getYCbCrPositioningDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getReferenceBlackWhiteDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getCfaPattern2Description(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExposureTimeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getFNumberDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExposureProgramDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getIsoEquivalentDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSensitivityTypeRangeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExifVersionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getComponentConfigurationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getCompressedAverageBitsPerPixelDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getShutterSpeedDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getApertureValueDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getBrightnessValueDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExposureBiasDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getMaxApertureValueDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSubjectDistanceDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getMeteringModeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
     public func getWhiteBalanceDescription(): ?String
     /**
-     * 功能：获取FlashMode
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getFlashModeDescription(): ?String
+    public func getFlashDescription(): ?String
     /**
-     * 功能：获取FocusMode
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getFocusModeDescription(): ?String
+    public func getFocalLengthDescriptionDe():?String{
     /**
-     * 功能：获取QualityLevel
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getQualityLevelDescription(): ?String
+    public func getFocalLengthDescriptionIn(mm:Float64): String
     /**
-     * 功能：获取CaptureMode
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getCaptureModeDescription(): ?String
-}
-/*
-* 类名 - PentaxMakernoteDirectory 
-* 功能 - PentaxMakernoteDirectory
-*/
-public class PentaxMakernoteDirectory <: Directory {
+    public func getUserCommentDescription(): ?String
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-/*
-* 类名 - RicohMakernoteDescriptor 
-* 功能 - RicohMakernoteDescriptor
-*/
-public class RicohMakernoteDescriptor <: TagDescriptor<RicohMakernoteDirectory>{
-    /**
-    * 构造方法
-    * 参数 RicohMakernoteDirectory
-    */
-    public init(directory: RicohMakernoteDirectory) 
-}
-/*
-* 类名 - RicohMakernoteDirectory 
-* 功能 - RicohMakernoteDirectory
-*/
-public class RicohMakernoteDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-
-public class SigmaMakernoteDescriptor <: TagDescriptor<SigmaMakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 SigmaMakernoteDirectory
-    */
-    public init(directory: SigmaMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public override func getDescription(tagType: Int32): ?String
-}
-/*
-* 类名 - SigmaMakernoteDirectory 
-* 功能 - SigmaMakernoteDirectory
-*/
-public class SigmaMakernoteDirectory <: Directory {
+    public func getTemperatureDescription(): ?String
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-/*
-* 类名 - SamsungType2MakernoteDescriptor 
-* 功能 - SamsungType2MakernoteDescriptor
-*/
-public class SamsungType2MakernoteDescriptor <: TagDescriptor<SamsungType2MakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 SamsungType2MakernoteDirectory
-    */
-    public init(directory: SamsungType2MakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public override func getDescription(tagType: Int32): ?String
+    public func getHumidityDescription(): ?String
     /**
-     * 功能：获取MakernoteVersion
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getMakernoteVersionDescription(): ?String
+    public func getPressureDescription(): ?String
     /**
-     * 功能：获取DeviceType
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getDeviceTypeDescription(): ?String
+    public func getWaterDepthDescription(): ?String
     /**
-     * 功能：获取SamsungModelId
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getSamsungModelIdDescription(): ?String
+    public func getAccelerationDescription(): ?String
     /**
-     * 功能：获取RawDataByteOrder
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getRawDataByteOrderDescription(): ?String
+    public func getCameraElevationAngleDescription(): ?String
     /**
-     * 功能：获取WhiteBalanceSetup
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getWhiteBalanceSetupDescription(): ?String
+    public func getWindowsTitleDescription(): ?String
     /**
-     * 功能：获取CameraTemperature
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getCameraTemperatureDescription(): ?String
+    public func getWindowsCommentDescription(): ?String
     /**
-     * 功能：获取RawDataCFAPattern
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getRawDataCFAPatternDescription(): ?String
+    public func getWindowsAuthorDescription(): ?String
     /**
-     * 功能：获取FaceDetect
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getFaceDetectDescription(): ?String
+    public func getWindowsKeywordsDescription(): ?String
     /**
-     * 功能：获取FaceRecognition
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getFaceRecognitionDescription(): ?String
+    public func getWindowsSubjectDescription(): ?String
     /**
-     * 功能：获取LensType
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getLensTypeDescription(): ?String
+    public func getFlashPixVersionDescription(): ?String
     /**
-     * 功能：获取ColorSpace
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
     public func getColorSpaceDescription(): ?String
     /**
-     * 功能：获取SmartRange
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getSmartRangeDescription(): ?String 
-}
-
-/*
-* 类名 - SamsungType2MakernoteDirectory 
-* 功能 - SamsungType2MakernoteDirectory
-*/
-public class SamsungType2MakernoteDirectory <: Directory {
+    public func getExifImageWidthDescription(): ?String
     /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-/*
-* 类名 - SanyoMakernoteDescriptor 
-* 功能 - SanyoMakernoteDescriptor
-*/
-public class SanyoMakernoteDescriptor <: TagDescriptor<SanyoMakernoteDirectory> {
-    /**
-    * 构造方法
-    * 参数 SanyoMakernoteDirectory
-    */
-    public init(directory: SanyoMakernoteDirectory)
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public override func getDescription(tagType: Int32): ?String
+    public func getExifImageHeightDescription(): ?String
     /**
-     * 功能：获取SanyoQuality
-     * 返回值：?String 
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
      */
-    public func getSanyoQualityDescription(): ?String
+    public func getFocalPlaneXResolutionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getFocalPlaneYResolutionDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getFocalPlaneResolutionUnitDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSensingMethodDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getFileSourceDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSceneTypeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getCfaPatternDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getCustomRenderedDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExposureModeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getWhiteBalanceModeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getDigitalZoomRatioDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func get35mmFilmEquivFocalLengthDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSceneCaptureTypeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getGainControlDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getContrastDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSaturationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSharpnessDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSubjectDistanceRangeDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getLensSpecificationDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getExtraSamplesDescription(): ?String
+    /**
+     * 功能：获取指定的Descriptor对象
+     * 返回值 ?String
+     */
+    public func getSampleFormatDescription(): ?String
 }
 /*
-* 类名 - SanyoMakernoteDirectory 
-* 功能 - SanyoMakernoteDirectory
-*/
-public class SanyoMakernoteDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String  
-}
-/*
- * 类名 - EpsMetadataReader 
- * 功能 - EPS元数据读取入口
+ * 类名 - ExifIFD0Descriptor
+ * 功能 - ExifIFD0Descriptor
  */
-public class EpsMetadataReader {
-    /**
-     * 从EPS文件获取元数据
-     * 参数 EPS文件对象
-     * 返回值 Metadata
-     */
-    public static func readMetadata(file: File): Metadata
-    /**
-     * 从EPS文件获取元数据
-     * 参数 EPS输入流
-     * 返回值 Metadata
-     */
-    public static func readMetadata(inputStream: InputStream): Metadata 
-}
-/*
- * 类名 - EpsReader 
- * 功能 - EPS元数据读取
- */
-public class EpsReader {
-    /**
-    * 从EPS输入流元数据读取
-    * 参数 inputStream:输入码流  metadata:元数据模型
-    * 返回值 Unit
-    */
-   public func extract(inputStream: InputStream, metadata: Metadata): Unit 
-}
-
-/*
- * 类名 - EpsDescriptor 
- * 功能 - EpsDescriptor
- */
-public class EpsDescriptor <: TagDescriptor<EpsDirectory> {
-    /**
+public class ExifIFD0Descriptor <: ExifDescriptorBase<ExifIFD0Directory>{
+      /**
      * 构造方法
-     * 参数 EpsDirectory
+     * 参数 ExifIFD0Directory
      */
-    public init(directory: EpsDirectory)
+    public init(directory: ExifIFD0Directory)
     /**
      * 功能：获取类名的字符串
      * 返回值 字符串格式的ClassName
      */
     public override func getClassName():String
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-    /**
-    * 功能：获取Pixel
-    * 参数：tagType - Int32类型
-    * 返回值：?String
-    */
-    public func getPixelDescription(tagType: Int32): ?String
-    /**
-    * 功能：获取ByteSize
-    * 参数：tagType - Int32类型
-    * 返回值：?String
-    */
-    public func getByteSizeDescription(tagType: Int32): ?String
-    /**
-    * 功能：获取ColorType
-    * 返回值：?String
-    */
-    public func getColorTypeDescription(): ?String
-}
-/*
- * 类名 - EpsDirectory 
- * 功能 - EpsDirectory
- */
-public class EpsDirectory <: Directory {
-    /**
-     * 功能：构造方法
-     */
-    public init()
-    /**
-     * 功能：获取tag名称
-     */
-    public override func getName(): String
-    /**
-     * 功能：获取类名
-     */
-    public override func getClassName(): String
-}
-/*
- * 类名 - RafMetadataReader 
- * 功能 - Obtains metadata from RAF (Fujifilm camera raw) image files
- */
-public class RafMetadataReader {
-    /**
-     * 从raf文件获取元数据
-     * 参数 raf文件对象
-     * 返回值 Metadata
-     */
-    public static func readMetadata(file: File): Metadata 
-    /**
-     * 从raf文件获取元数据
-     * 参数 raf输入流
-     * 返回值 Metadata
-     */
-    public static func readMetadata(inputStream: ByteBuffer): Metadata
-
-}
-/*
- * 类名 - JfifReader 
- * 功能 - 读取存储在JFIF文件格式数据中的元数据
- */
-public class JfifReader <: JpegSegmentMetadataReader & MetadataReade{
-    /**
-     * 获取段类型
-     * 参数 
-     * 返回值 Iterable<JpegSegmentType>
-     */
-    public func getSegmentTypes(): Iterable<JpegSegmentType> 
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
-     * 返回值：Unit
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：reader: 输入码流;metadata: 元数据模型
-     * 返回值：Unit
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
-}
-/*
- * 类名 - JfifDescriptor 
- * 功能 - JfifDescriptor
- */
-public class JfifDescriptor <: TagDescriptor<JfifDirectory>{
-    /**
-    * 构造方法
-    * 参数 HeifDirectory
-    */
-    public init(directory: HeifDirectory)
-    /**
-     * 功能：获取类名的字符串
-     * 返回值 字符串格式的ClassName
-     */
-    public override func getClassName():String
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-    /**
-     * 功能：获取ImageVersion
-     * 返回值：?String
-     */
-    public func getImageVersionDescription(): ?String
-    /**
-     * 功能：获取ImageResY
-     * 返回值：?String
-     */
-    public func getImageResYDescription(): ?String
-    /**
-     * 功能：获取ImageResX
-     * 返回值：?String
-     */
-    public func getImageResXDescription(): ?String
-    /**
-     * 功能：获取ImageResUnits
-     * 返回值：?String
-     */
-    public func getImageResUnitsDescription(): ?String
-}
-/*
- * 类名 - JfifDirectory 
- * 功能 - JfifDirectory
- */
-public class JfifDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    * 返回值：String
-    */
-    public override func getClassName(): String
-    /**
-    * 功能：获取Version
-    * 返回值：?Int32
-    */
-    public func getVersion(): ?Int32
-    /**
-    * 功能：获取ResUnits
-    * 返回值：?Int32
-    */
-    public func getResUnits(): ?Int32
-    /**
-    * 功能：获取ImageWidth
-    * 返回值：?Int32
-    */
-    public func getImageWidth(): ?Int32
-    /**
-    * 功能：获取ResY
-    * 返回值：?Int32
-    */
-    public func getResY(): ?Int32
-    /**
-    * 功能：获取ImageHeight
-    * 返回值：?Int32
-    */
-    public func getImageHeight(): ?Int32
-    /**
-    * 功能：获取ResX
-    * 返回值：?Int32
-    */
-    public func getResX(): ?Int32
-}
- * 类名 - JfxxReader 
- * 功能 - 读取存储在JFxx文件格式(JFIF扩展)数据中的元数据
- */
-public class JfxxReader <: JpegSegmentMetadataReader & MetadataReader{
-    /**
-     * 获取段类型
-     * 参数 
-     * 返回值 Iterable<JpegSegmentType>
-     */
-    public func getSegmentTypes(): Iterable<JpegSegmentType>
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
-     * 返回值：Unit
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：reader: 输入码流;metadata: 元数据模型
-     * 返回值：Unit
-     */
-    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
-}
-/*
- * 类名 - JfxxDescriptor 
- * 功能 - JfxxDescriptor
- */
-public class JfxxDescriptor <: TagDescriptor<JfxxDirectory>{
-    /**
-    * 构造方法
-    * 参数 JfxxDirectory
-    */
-    public init(directory: JfxxDirectory)
-    /**
-     * 功能：获取类名的字符串
-     * 返回值 字符串格式的ClassName
-     */
-    public override func getClassName():String
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-    /**
-     * 功能：获取ExtensionCode
-     * 返回值：?String
-     */
-    public func getExtensionCodeDescription(): ?String
-
-}
-/*
- * 类名 - JfxxDirectory 
- * 功能 - JfxxDirectory
- */
-public class JfxxDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
-    /**
-    * 功能：获取ExtensionCode
-    */
-    public func getExtensionCode(): ?Int32
-}
-/*
- * 类名 - AdobeJpegReader 
- * 功能 - Adobe元数据读取入口
- */
-public class AdobeJpegReader <: JpegSegmentMetadataReader {
-    /**
-     * 获取段类型
-     * 参数 
-     * 返回值 Iterable<JpegSegmentType>
-     */
-    public func getSegmentTypes(): Iterable<JpegSegmentType>
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
-     * 返回值：Unit
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：reader: 输入码流;metadata: 元数据模型
-     * 返回值：Unit
-     */
-    public func extract(reader: SequentialReader, metadata: Metadata): Unit
-}
-
-/*
- * 类名 - AdobeJpegDescriptor 
- * 功能 - AdobeJpegDescriptor
- */
-public class AdobeJpegDescriptor <: TagDescriptor<AdobeJpegDirectory>{
-    /**
-    * 构造方法
-    * 参数 AdobeJpegDirectory
-    */
-    public init(directory: AdobeJpegDirectory)
-    /**
-     * 功能：获取类名的字符串
-     * 返回值 字符串格式的ClassName
-     */
-    public override func getClassName():String
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-
-}
-/*
-* 类名 - AdobeJpegDirectory 
-* 功能 - AdobeJpegDirectory
-*/
-public class AdobeJpegDirectory <: Directory{
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
 }
 ```
 
-#### 1.1.2 示例
+#### 1.1.3 示例
 
 ```cangjie
 import std.fs.*
@@ -5907,8 +5085,28 @@ main () {
 ### 1.2 支持PNG元数据提取功能
 
 #### 1.2.1 主要接口
-
+/*
+ * 类名 - PngChromaticitiesDirectory
+ * 功能 - png格式数据的颜色目录
+ */
 ```cangjie
+public class PngMetadataReader {
+    /**
+     * 从File对象读取元数据。
+     *
+     * 参数 file - 可以从中读取图像数据的文件。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(file: File): Metadata
+
+    /**
+     * 从InputStream读取元数据。
+     *
+     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
+     */
+    public static func readMetadata(in: InputStream): Metadata  
+}
 /*
  * 类名 - PngChromaticitiesDirectory
  * 功能 - png格式数据的颜色目录
@@ -5952,7 +5150,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
      * 参数 tagType - Int32类型
      * 返回值 String - 获取TagType对应的Descriptor对象 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 
     /**
      * 获取ColorType对应的Descriptor对象
@@ -6044,7 +5242,9 @@ public class PngDirectory <: Directory {
      */
     public override func getName(): String
 }
-
+```
+#### 1.2.2 其他接口
+```cangjie
 /*
  * 类名 - PngChunkReader
  * 功能 - PngChunk读取器
@@ -6178,44 +5378,8 @@ public class PngProcessingException <: Exception {
      */
     public init(message: String)
 }
-/*
- * 类名 - TagDescriptor
- * 功能 - Tag的数据内容
- */
-public open class TagDescriptor<T> <: ITagDescriptor {
-
-    /**
-     * TagDescriptor 构造器
-     * 参数 directory - T类型
-     */
-    public init(directory: T)
-
-    /**
-     * 获取TagType对应的数据内容
-     * 参数 tagType - Int32类型
-     * 返回值 String
-     */
-    public open func getDescription(tagType: Int32): String
-}
-/*
- * 类名 - Directory
- * 功能 - Directory的基础类型
- */
-public abstract class Directory{
-
-    /**
-     * Directory 构造器
-     */
-    public init()
-
-    /**
-     * 获取解析出来Tag类型的数据
-     * 返回值 ArrayList<Tag>
-     */
-    public open func getTags():ArrayList<Tag>
-}
 ```
-#### 1.2.2 示例
+#### 1.2.3 示例
 
 ```cangjie
 import std.fs.*
@@ -6284,207 +5448,6 @@ public class Mp4MetadataReader {
     public static func readMetadata(inputStream: InputStream): Metadata 
 }
 /*
- * 类名 - Mp4BoxHandler
- * 功能 - Mp4Box处理器基类
- */
-public class Mp4BoxHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata
-     */
-    public init(metadata: Metadata) 
-     /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"ftyp"，"mvhd"，"hdlr"，"mdhd"，"tkhd"，"udta"，"uuid"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中（"trak"，"meta"，"moov"，"mdia"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool 
-       /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler
-}
-/*
- * 类名 - Mp4HintHandler
- * 功能 - Mp4Hint处理器
- */
-public class Mp4HintHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata Mp4Context
-     */
-    public init(metadata: Metadata, context: Mp4Context)
-      /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"hmhd"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool
-     /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler      
-}
-/*
- * 类名 - Mp4SoundHandler
- * 功能 - Mp4Sound处理器
- */
-public class Mp4SoundHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata Mp4Context
-     */
-   public init(metadata: Metadata, context: Mp4Context)
-      /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"smhd"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool
-     /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler     
-}
-/*
- * 类名 - Mp4TextHandler
- * 功能 - Mp4Text处理器
- */
-public class Mp4TextHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata Mp4Context
-     */
-   public init(metadata: Metadata, context: Mp4Context)
-      /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"text"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool
-     /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
-}
-/*
- * 类名 - Mp4UuidBoxHandler
- * 功能 -Mp4UuidBox处理器
- */
-public class Mp4UuidBoxHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata Mp4Context
-     */
-   public init(metadata: Metadata, context: Mp4Context)
-      /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"uuid"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool
-     /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
-
-}
-/*
- * 类名 - Mp4VideoHandler
- * 功能 - Mp4Video处理器
- */
-public class Mp4VideoHandler{
-      /**
-     * 构造方法
-     * 参数 Metadata Mp4Context
-     */
-   public init(metadata: Metadata, context: Mp4Context)
-      /**
-     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"vmhd"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptBox(Type: String): Bool
-     /**
-     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
-     * 参数 String
-     * 返回值 Bool
-     */
-    public override func shouldAcceptContainer(Type: String): Bool
-     /**
-     * 根据box类型，处理业务逻辑，返回对应的处理器
-     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
-     * 返回值 Mp4Box处理器
-     */
-   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
-}
-/*
- * 类名 - Mp4Context 
- * 功能 - Mp4Context 默认值
- */
-public class Mp4Context {
-     /**
-     * 创建时间
-     */
-    public var creationTime: ?Int64 = 0
-     /**
-     * 修改时间
-     */
-    public var modificationTime: ?Int64 = 0
-     /**
-     * 时刻
-     */
-    public var timeScale: ?Int64 = 0
-     /**
-     * 时长
-     */
-    public var duration:?Int64 = 0
-     /**
-     * 语言
-     */
-    public var language: ?String = ""
-}
-/*
  * 类名 - Mp4Descriptor
  * 功能 - Mp4描述基类
  */
@@ -6504,7 +5467,7 @@ public class Mp4Descriptor{
      * 参数 tagType
      * 返回值 String
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 }
 /*
  * 类名 - Mp4HintDescriptor 
@@ -6709,9 +5672,213 @@ public class Mp4VideoDirectory<: Mp4MediaDirectory{
      */
     public override func getClassName():String
 }
-
 ```
-#### 1.3.2 示例
+#### 1.3.1 其他接口
+
+```cangjie
+/*
+ * 类名 - Mp4BoxHandler
+ * 功能 - Mp4Box处理器基类
+ */
+public class Mp4BoxHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata
+     */
+    public init(metadata: Metadata) 
+     /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"ftyp"，"mvhd"，"hdlr"，"mdhd"，"tkhd"，"udta"，"uuid"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"trak"，"meta"，"moov"，"mdia"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool 
+       /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler
+}
+/*
+ * 类名 - Mp4HintHandler
+ * 功能 - Mp4Hint处理器
+ */
+public class Mp4HintHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+    public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"hmhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler      
+}
+/*
+ * 类名 - Mp4SoundHandler
+ * 功能 - Mp4Sound处理器
+ */
+public class Mp4SoundHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"smhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler     
+}
+/*
+ * 类名 - Mp4TextHandler
+ * 功能 - Mp4Text处理器
+ */
+public class Mp4TextHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"text"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+}
+/*
+ * 类名 - Mp4UuidBoxHandler
+ * 功能 -Mp4UuidBox处理器
+ */
+public class Mp4UuidBoxHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"uuid"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+
+}
+/*
+ * 类名 - Mp4VideoHandler
+ * 功能 - Mp4Video处理器
+ */
+public class Mp4VideoHandler{
+      /**
+     * 构造方法
+     * 参数 Metadata Mp4Context
+     */
+   public init(metadata: Metadata, context: Mp4Context)
+      /**
+     * 判断类型是否在Mp4BoxTypes预置类型中（"stsd"，"stts"，"vmhd"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptBox(Type: String): Bool
+     /**
+     * 判断类型是否在Mp4ContainerTypes预置类型中（"stbl"，"minf"）
+     * 参数 String
+     * 返回值 Bool
+     */
+    public override func shouldAcceptContainer(Type: String): Bool
+     /**
+     * 根据box类型，处理业务逻辑，返回对应的处理器
+     * 参数 Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context
+     * 返回值 Mp4Box处理器
+     */
+   public override func processBox(Type: String, payload: ?Array<UInt8>, boxSize: ?Int64, context: Mp4Context): IMp4Handler   
+}
+/*
+ * 类名 - Mp4Context 
+ * 功能 - Mp4Context 默认值
+ */
+public class Mp4Context {
+     /**
+     * 创建时间
+     */
+    public var creationTime: ?Int64 = 0
+     /**
+     * 修改时间
+     */
+    public var modificationTime: ?Int64 = 0
+     /**
+     * 时刻
+     */
+    public var timeScale: ?Int64 = 0
+     /**
+     * 时长
+     */
+    public var duration:?Int64 = 0
+     /**
+     * 语言
+     */
+    public var language: ?String = ""
+}
+```
+#### 1.3.3 示例
 
 ```cangjie
 import std.fs.*
@@ -6854,7 +6021,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
      * 参数 tagType - Int32类型
      * 返回值 String - 获取TagType对应的Descriptor对象 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 
     /**
      * 获取BitmapType对应的Descriptor对象
@@ -7000,6 +6167,10 @@ public class BmpHeaderDirectory <: Directory {
     public func getRenderingIntent(): ?RenderingIntent
     
 }
+```
+#### 1.4.2 主要接口
+
+```cangjie
 public class BitmapType {
 
     /** "BM" - Windows or OS/2 bitmap */
@@ -7125,7 +6296,7 @@ public class RenderingIntent {
     public func toString(): String
 }
 ```
-#### 1.4.2 示例
+#### 1.4.3 示例
 
 ```cangjie
 import std.fs.*
@@ -7238,7 +6409,7 @@ public class AviDescriptor <: TagDescriptor<AviDirectory> {
      * 参数 tagType - Int32类型
      * 返回值 String - 获取TagType对应的Descriptor对象 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 
     /**
      * 获取TagType对应的数据大小字符串
@@ -7357,7 +6528,7 @@ public class Mp3Descriptor <: TagDescriptor<Mp3Directory> {
      * 参数 tagType - Int32类型
      * 返回值 String - 获取TagType对应的Descriptor对象 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 }
 ```
 #### 1.6.2 示例
@@ -7470,7 +6641,7 @@ public class GifAnimationDescriptor <: TagDescriptor<GifAnimationDirectory> {
      * 参数 tagType - Int32类型
      * 返回值 String - 获取TagType对应的Descriptor对象 
      */
-    public override func getDescription(tagType: Int32): String
+    public override func getDescription(tagType: Int32): ?String
 }
 /*
  * 类名 - GifCommentDescriptor
@@ -7563,26 +6734,6 @@ public class GifControlDirectory <: Directory {
     public func isTransparent(): Bool 
 }
 /*
- * 类名 - DisposalMethod
- * 功能 - Gif的文件处理方法
- */
-public class DisposalMethod {
-
-    /**
-     * 获取TagType对应的DisposalMethod对象
-     * 参数 value - Int32类型
-     * 返回值 String - 获取TagType对应的DisposalMethod对象 
-     */
-    public static func typeOf(value: Int32): DisposalMethod
-
-    /**
-     * 获取DisposalMethod对应的字符串
-     * 
-     * 返回值 String - 获取DisposalMethod对应的字符串
-     */
-    public func toString(): String 
-}
-/*
  * 类名 - GifHeaderDescriptor
  * 功能 - Gif的文件格式‌的元数据
  */
@@ -7659,8 +6810,32 @@ public class GifImageDirectory <: Directory {
     public override func getClassName():String
 }
 ```
+#### 1.7.2 主要接口
 
-#### 1.7.2 示例
+```cangjie
+/*
+ * 类名 - DisposalMethod
+ * 功能 - Gif的文件处理方法
+ */
+public class DisposalMethod {
+
+    /**
+     * 获取TagType对应的DisposalMethod对象
+     * 参数 value - Int32类型
+     * 返回值 String - 获取TagType对应的DisposalMethod对象 
+     */
+    public static func typeOf(value: Int32): DisposalMethod
+
+    /**
+     * 获取DisposalMethod对应的字符串
+     * 
+     * 返回值 String - 获取DisposalMethod对应的字符串
+     */
+    public func toString(): String 
+}
+```
+
+#### 1.7.3 示例
 
 ```cangjie
 import std.fs.*
@@ -7736,7 +6911,7 @@ public class IcoMetadataReader {
      * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(in: ByteBuffer): Metadata    
 }
 /*
  * 类名 - IcoDescriptor
@@ -7811,6 +6986,10 @@ public class IcoDirectory <: Directory {
     public override func getClassName():String
     
 }
+```
+#### 1.8.2 其他接口
+
+```cangjie
 /*
  * 类名 - IcoReader
  * 功能 - Reads ICO (Windows Icon) file metadata.（可交换图像文件解析器）
@@ -7825,7 +7004,7 @@ public class IcoReader {
     public func extract(reader: SequentialReader, metadata: Metadata): Unit
 }
 ```
-#### 1.8.2 示例
+#### 1.8.3 示例
 
 ```cangjie
 import std.fs.*
@@ -7961,7 +7140,7 @@ public class WebpMetadataReader {
      * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(in:ByteBuffer): Metadata    
 }
 /*
  * 类名 - WebpDescriptor
@@ -8009,6 +7188,10 @@ public class WebpDirectory <: Directory {
     public override func getClassName():String
     
 }
+```
+#### 1.9.2 其他接口
+
+```cangjie
 /*
  * 类名 - WebpRiffHandler
  * 功能 - WebpRiff处理器
@@ -8058,7 +7241,7 @@ public class WebpRiffHandler <: RiffHandler {
     public override func addError(message: String): Unit
 }
 ```
-#### 1.9.2 示例
+#### 1.9.3 示例
 
 ```cangjie
 import std.fs.*
@@ -8123,7 +7306,7 @@ public class PcxMetadataReader {
      * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(in:ByteBuffer): Metadata    
 }
 /*
  * 类名 - PcxDescriptor
@@ -8192,6 +7375,10 @@ public class PcxDirectory <: Directory {
     public override func getClassName():String
     
 }
+```
+#### 1.10.2 其他接口
+
+```cangjie
 /*
  * 类名 - PcxReader
  * 功能 - Reads PCX image file metadata.
@@ -8206,7 +7393,7 @@ public class PcxReader {
     public func extract(reader: SequentialReader, metadata: Metadata): Unit
 }
 ```
-#### 1.10.2 示例
+#### 1.10.3 示例
 
 ```cangjie
 import std.fs.*
@@ -8267,65 +7454,6 @@ public class PsdMetadataReader {
      * 返回值 Metadata
      */
     public static func readMetadata(inputStream: InputStream): Metadata 
-}
-/*
- * 类名 - PsdReader 
- * 功能 - 读取存储在PSD文件格式数据中的元数据
- */
-public class PsdReader {
-    /**
-     * 从PSD输入流元数据读取
-     * 参数 reader:输入码流  metadata:元数据模型
-     * 返回值 Unit
-     */
-    public func extract(reader: SequentialReader, metadata: Metadata): Unit 
-}
-/*
- * 类名 - PsdReader 
- * 功能 - 读取存储在PSD文件格式数据中的元数据
- */
-public class PhotoshopReader <: JpegSegmentMetadataReader {
-    /**
-     * 获取段类型
-     * 参数 
-     * 返回值 Iterable<JpegSegmentType>
-     */
-    public func getSegmentTypes(): Iterable<JpegSegmentType> 
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
-     * 返回值：Unit
-     */
-    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型
-     * 返回值：Unit
-     */
-    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata): Unit
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型，parentDirectory：父类目录
-     * 返回值：Unit
-     */
-    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata, parentDirectory: ?Directory): Unit
-}
-/*
- * 类名 - PhotoshopTiffHandler 
- * 功能 - photoshop类型TIFF处理器
- */
-public class PhotoshopTiffHandler <: ExifTiffHandler{
-    /**
-     * 功能：构造方法
-     * 参数：metadata: 元数据模型，parentDirectory：父类目录
-     */
-    public init(metadata: Metadata, parentDirectory: Directory) 
-    /**
-     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
-     * 参数：tagOffset: tag索引, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: tiff头索引, reader: 输入流, tagId: tagId, byteCount: Int32
-     * 返回值：Unit
-     */
-    public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool
 }
 /*
  * 类名 - PhotoshopDescriptor 
@@ -8466,6 +7594,69 @@ public class PsdHeaderDirectory <: Directory {
      */
     public override func getName(): String
 }
+```
+#### 1.11.2 其他接口
+
+```cangjie
+/*
+ * 类名 - PsdReader 
+ * 功能 - 读取存储在PSD文件格式数据中的元数据
+ */
+public class PsdReader {
+    /**
+     * 从PSD输入流元数据读取
+     * 参数 reader:输入码流  metadata:元数据模型
+     * 返回值 Unit
+     */
+    public func extract(reader: SequentialReader, metadata: Metadata): Unit 
+}
+/*
+ * 类名 - PsdReader 
+ * 功能 - 读取存储在PSD文件格式数据中的元数据
+ */
+public class PhotoshopReader <: JpegSegmentMetadataReader {
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType> 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;length: 输入流长度 ;metadata: 元数据模型，parentDirectory：父类目录
+     * 返回值：Unit
+     */
+    public func extract(reader: SequentialReader, length: Int64, metadata: Metadata, parentDirectory: ?Directory): Unit
+}
+/*
+ * 类名 - PhotoshopTiffHandler 
+ * 功能 - photoshop类型TIFF处理器
+ */
+public class PhotoshopTiffHandler <: ExifTiffHandler{
+    /**
+     * 功能：构造方法
+     * 参数：metadata: 元数据模型，parentDirectory：父类目录
+     */
+    public init(metadata: Metadata, parentDirectory: Directory) 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：tagOffset: tag索引, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: tiff头索引, reader: 输入流, tagId: tagId, byteCount: Int32
+     * 返回值：Unit
+     */
+    public func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool
+}
 /*
  * 类名 - DuckyReader 
  * 功能 - DuckyReader
@@ -8573,7 +7764,7 @@ public class Subpath {
     public func getType(): String 
 }
 ```
-#### 1.11.2 示例
+#### 1.11.3 示例
 
 ```cangjie
 import std.fs.*
@@ -8651,7 +7842,7 @@ main () {
 ```
 ### 1.12 支持QuickTime数据提取
 
-#### 1.11.1 主要接口
+#### 1.12.1 主要接口
 
 ```cangjie
 /*
@@ -8670,9 +7861,265 @@ public class QuickTimeMetadataReader {
      * 参数 MOV输入流
      * 返回值 Metadata
      */
-    public static func readMetadata(inputStream: InputStream): Metadata
-
+    public static func readMetadata(inputStream: ByteBuffer): Metadata
 }
+/*
+* 类名 - QuickTimeDirectory 
+* 功能 - QuickTimeDirectory
+*/
+public open class QuickTimeDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeMetadataDirectory 
+* 功能 - QuickTimeMetadataDirectory
+*/
+public class QuickTimeMetadataDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeMusicDirectory 
+* 功能 - QuickTimeMusicDirectory
+*/
+public class QuickTimeMusicDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeSoundDirectory 
+* 功能 - QuickTimeSoundDirectory
+*/
+public class QuickTimeSoundDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeSubtitleDirectory 
+* 功能 - QuickTimeSubtitleDirectory
+*/
+public class QuickTimeSubtitleDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeTextDirectory 
+* 功能 - QuickTimeTextDirectory
+*/
+public class QuickTimeTextDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeTimecodeDirectory 
+* 功能 - QuickTimeTimecodeDirectory
+*/
+public class QuickTimeTimecodeDirectory <: QuickTimeDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+* 类名 - QuickTimeVideoDirectory 
+* 功能 - QuickTimeVideoDirectory
+*/
+public class QuickTimeVideoDirectory <: QuickTimeMediaDirectory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+ * 类名 - QuickTimeDescriptor 
+ * 功能 - QuickTimeDescriptor
+ */
+public open class QuickTimeDescriptor <: TagDescriptor<QuickTimeDirectory>{
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+}
+/*
+ * 类名 - QuickTimeMetadataDescriptor 
+ * 功能 - QuickTimeMetadataDescriptor
+ */
+public class QuickTimeMetadataDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+}
+/*
+ * 类名 - QuickTimeMusicDescriptor 
+ * 功能 - QuickTimeMusicDescriptor
+ */
+public class QuickTimeMusicDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+}
+/*
+ * 类名 - QuickTimeSoundDescriptor 
+ * 功能 - QuickTimeSoundDescriptor
+ */
+public class QuickTimeSoundDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+}
+/*
+ * 类名 - QuickTimeSubtitleDescriptor 
+ * 功能 - QuickTimeSubtitleDescriptor
+ */
+public class QuickTimeSubtitleDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+}
+/*
+ * 类名 - QuickTimeTextDescriptor 
+ * 功能 - QuickTimeTextDescriptor
+ */
+public class QuickTimeTextDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+}
+/*
+ * 类名 - QuickTimeTimecodeDescriptor 
+ * 功能 - QuickTimeTimecodeDescriptor
+ */
+public class QuickTimeTimecodeDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+}
+/*
+ * 类名 - QuickTimeVideoDescriptor 
+ * 功能 - QuickTimeVideoDescriptor
+ */
+public class QuickTimeVideoDescriptor <: QuickTimeDescriptor {
+    /**
+    * 构造方法
+    * 参数 QuickTimeDirectory
+    */
+    public init(directory: QuickTimeDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor
+     */
+    public override func getDescription(tagType: Int32): ?String
+}
+
+
+
+```
+#### 1.12.2 其他接口
+
+```cangjie
 /*
  * 类名 - QuickTimeReader 
  * 功能 - 读取存储在MOV文件格式数据中的元数据
@@ -8683,7 +8130,7 @@ public class QuickTimeReader {
      * 参数 inputStream:输入码流  handler:IQuickTimeHandler处理器
      * 返回值 Unit
      */
-    public static func extract(inputStream: InputStream, handler: IQuickTimeHandler): Unit 
+    public static func extract(inputStream: ByteBuffer, handler: IQuickTimeHandler): Unit 
 }
 /*
  * 类名 - IQuickTimeHandler 
@@ -8836,7 +8283,6 @@ public class QuickTimeSoundHandler <: QuickTimeMediaHandler<QuickTimeSoundDirect
     public override func processMediaInformation(reader: SequentialReader, atom: Atom): Unit 
 
 }
-
 /*
  * 类名 - QuickTimeSubtitleHandler 
  * 功能 - QuickTimeSubtitleHandler
@@ -9341,7 +8787,7 @@ public class VideoSampleDescriptionAtom_VideoSampleDescription <: SampleDescript
     public init(reader: SequentialReader)
 }
 ```
-#### 1.12.2 示例
+#### 1.12.3 示例
 
 ```cangjie
 import std.fs.*
@@ -9423,6 +8869,58 @@ public class HeifMetadataReader {
     */
     public static func readMetadata(inputStream: ByteBuffer): Metadata
 }
+/*
+ * 类名 - HeifDescriptor 
+ * 功能 - HeifDescriptor
+ */
+public class HeifDescriptor <: TagDescriptor<HeifDirectory> {
+    /**
+    * 构造方法
+    * 参数 HeifDirectory
+    */
+    public init(directory: HeifDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor
+     */
+    public override func getDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取Pixel
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor
+     */
+    public func getPixelDescription(tagType: Int32): ?String
+    /**
+     * 功能：获取Rotation
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor
+     */
+    public func getRotationDescription(): ?String
+}
+
+/*
+* 类名 - HeifDirectory 
+* 功能 - HeifDirectory
+*/
+public class HeifDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+```
+#### 1.13.2 其他接口
+
+```cangjie
 /*
  * 类名 - HeifReader 
  * 功能 - HeifReader
@@ -9560,59 +9058,6 @@ public class HeifPictureHandler <: HeifHandler<HeifDirectory>{
     * 返回值：Unit
     */
     public override func processContainer(box: CustomizeBox, reader: SequentialReader): Unit  
-}
-/*
- * 类名 - HeifDescriptor 
- * 功能 - HeifDescriptor
- */
-public class HeifDescriptor <: TagDescriptor<HeifDirectory> {
-    /**
-    * 构造方法
-    * 参数 HeifDirectory
-    */
-    public init(directory: HeifDirectory)
-    /**
-     * 功能：获取类名的字符串
-     * 返回值 字符串格式的ClassName
-     */
-    public override func getClassName():String
-    /**
-     * 功能：获取TagType对应的Descriptor对象
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public override func getDescription(tagType: Int32): ?String
-    /**
-     * 功能：获取Pixel
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public func getPixelDescription(tagType: Int32): ?String
-    /**
-     * 功能：获取Rotation
-     * 参数：tagType - Int32类型
-     * 返回值：?String - 获取TagType对应的Descriptor对象
-     */
-    public func getRotationDescription(): ?String
-}
-
-/*
-* 类名 - EpsDirectory 
-* 功能 - EpsDirectory
-*/
-public class EpsDirectory <: Directory {
-    /**
-    * 功能：构造方法
-    */
-    public init()
-    /**
-    * 功能：获取tag名称
-    */
-    public override func getName(): String
-    /**
-    * 功能：获取类名
-    */
-    public override func getClassName(): String
 }
 /*
 * 类名 - CustomizeBox 
@@ -9819,7 +9264,7 @@ public class ItemProtectionBox <: FullBox {
     public init(reader: SequentialReader, box: CustomizeBox)
 }
 ```
-#### 1.12.2 示例
+#### 1.13.3 示例
 ```cangjie
 import std.fs.*
 import std.io.*
@@ -9848,4 +9293,212 @@ main () {
 [HEIF] Width - 800 pixels
 [HEIF] Height - 600 pixels
 ```
+### 1.14 支持WAV元数据提取功能
 
+#### 1.14.1 主要接口
+```cangjie
+/*
+ * 类名 - WavMetadataReader 
+ * 功能 - WAV元数据读取入口
+ */
+public class WavMetadataReader {
+    /**
+     * 从MOV文件读取元数据
+     * 参数 MOV文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从MOV输入流元数据读取
+     * 参数 MOV输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: ByteBuffer): Metadata
+}
+/*
+* 类名 - WavDirectory 
+* 功能 - WavDirectory
+*/
+public class WavDirectory <: Directory {
+    /**
+    * 功能：构造方法
+    */
+    public init()
+    /**
+    * 功能：获取tag名称
+    */
+    public override func getName(): String
+    /**
+    * 功能：获取类名
+    */
+    public override func getClassName(): String
+}
+/*
+ * 类名 - WavDescriptor 
+ * 功能 - WavDescriptor
+ */
+public class WavDescriptor <: TagDescriptor<HeifDirectory> {
+    /**
+    * 构造方法
+    * 参数 WavDirectory
+    */
+    public init(directory: WavDirectory)
+    /**
+     * 功能：获取TagType对应的Descriptor对象
+     * 参数：tagType - Int32类型
+     * 返回值：?String - 获取TagType对应的Descriptor对象
+     */
+    public override func getDescription(tagType: Int32): ?String
+}
+```
+#### 1.14.2 其他接口
+```cangjie
+/*
+ * 类名 - WavRiffHandler 
+ * 功能 - WavRiffHandler处理器
+ */
+public class WavRiffHandler <: RiffHandler {
+     /**
+    * 构造方法
+    * 参数 metadata
+    */
+     public init(metadata: Metadata)
+    /**
+     * 功能：判断是否接受 RIFF 格式标识符
+     * 参数：identifier - String
+     * 返回值：Bool
+     */
+    public func shouldAcceptRiffIdentifier(identifier: String): Bool
+    /**
+     * 功能：判断是否处理该数据块
+     * 参数：fourCC - String
+     * 返回值：Bool
+     */
+    public func shouldAcceptChunk(fourCC: String): Bool
+    /**
+     * 功能：判断是否处理该数据块
+     * 参数：fourCC - String
+     * 返回值：Bool
+     */
+    public override func shouldAcceptList(fourCC: String): Bool
+    /**
+     * 功能：处理带有 fourCC 标识的数据块
+     * 参数：fourCC - String payload - Array<UInt8>
+     * 返回值：Unit
+     */
+    public func processChunk(fourCC: String, payload: Array<UInt8>): Unit
+    /**
+     * 功能：异常信息转储
+     * 参数：message - String
+     * 返回值：Unit
+     */
+    public override func addError(message: String): Unit 
+}
+
+```
+#### 1.14.3 示例
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./ALARM.WAV"
+        var f = File(jpegPath,Read);
+        var medatadata = ImageMetadataReader.readMetadata(f);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下：
+```cangjie
+[WAV] Bits Per Sample - 16
+[WAV] Format - Microsoft PCM
+[WAV] Channels - 1
+[WAV] Samples Per Second - 22050
+[WAV] Bytes Per Second - 44100
+[WAV] Block Alignment - 2
+[WAV] Duration - 00:00:01
+[File Type] Detected File Type Name - Wav
+[File Type] Detected File Type Long Name - Waveform Audio File Format
+[File Type] Detected MIME Type - audio/vnd.wave
+[File Type] Expected File Name Extension - wav
+[File] File Name - ALARM.WAV
+[File] File Size - 34016 bytes
+[File] File Modified Date - 星期三 七月 23 15:38:20 +08:00 2025
+```
+### 1.15 支持TIFF元数据提取功能
+
+#### 1.15.1 主要接口
+```cangjie
+/*
+ * 类名 - TiffMetadataReader 
+ * 功能 - TIFF元数据读取入口,包含（Canon (CRW, CR2), Nikon (NEF), Olympus (ORF)，Panasonic (RW2)）
+ */
+public class TiffMetadataReader {
+    /**
+     * 从TIFF文件读取元数据
+     * 参数 TIFF文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    /**
+     * 从MOV输入流元数据读取
+     * 参数 MOV输入流
+     * 返回值 Metadata
+     */
+    public static func readMetadata(inputStream: ByteBuffer): Metadata
+}
+```
+#### 1.15.2 其他接口
+```cangjie
+
+```
+#### 1.14.3 示例
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+
+main () {
+        var jpegPath:String = "./rgb.tiff"
+        var f = File(jpegPath,Read);
+        var medatadata = ImageMetadataReader.readMetadata(f);
+        var directories = medatadata.getDirectories()
+        println(f.info.path)
+        for(directory in directories){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+}
+```
+执行结果如下：
+```cangjie
+[Exif IFD0] Image Width - 800 pixels
+[Exif IFD0] Image Height - 519 pixels
+[Exif IFD0] Bits Per Sample - 8 8 8 bits/component/pixel
+[Exif IFD0] Compression - LZW
+[Exif IFD0] Photometric Interpretation - RGB
+[Exif IFD0] Strip Offsets - 8
+[Exif IFD0] Orientation - Top, left side (Horizontal / normal)
+[Exif IFD0] Samples Per Pixel - 3 samples/pixel
+[Exif IFD0] Rows Per Strip - 519 rows/strip
+[Exif IFD0] Strip Byte Counts - 1451874 bytes
+[Exif IFD0] X Resolution - 1200 dots per inch
+[Exif IFD0] Y Resolution - 1200 dots per inch
+[Exif IFD0] Planar Configuration - Chunky (contiguous for each subsampling pixel)
+[Exif IFD0] Resolution Unit - Inch
+[File Type] Detected File Type Name - Tiff
+[File Type] Detected File Type Long Name - Tagged Image File Format
+[File Type] Detected MIME Type - image/tiff
+[File Type] Expected File Name Extension - tiff
+[File] File Name - rgb.tiff
+[File] File Size - 1452078 bytes
+[File] File Modified Date - 星期三 七月 23 16:17:52 +08:00 2025
+```
