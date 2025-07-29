@@ -34,7 +34,7 @@ public class QuickTimeSubtitleDirectory <: QuickTimeDirectory {
 
     private static let _tagNameMap = HashMap<Int32, String>()
 
-    static func add(): Unit {
+    static init() {
         QuickTimeMediaDirectory.addQuickTimeMediaTags(_tagNameMap)
         _tagNameMap.add(TAG_VERTICAL_PLACEMENT, "Vertical Placement")
         _tagNameMap.add(TAG_SOME_SAMPLES_FORCED, "Some Samples Forced")

@@ -5,7 +5,7 @@ package metadata_extractor4cj.metadata.wav
 
 public class WavDirectory <: Directory {
 
-    private static let _class_Name = "QuickTimeDirectory"
+    private static let _class_Name = "WavDirectory"
 
     public override func getClassName():String {
         return _class_Name

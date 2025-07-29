@@ -351,6 +351,10 @@ public abstract class Directory{
             var bytes = str.toArray()
             return bytes
         }
+        if(let Some(str) <- (obj as Int32)){
+            var bytes = UInt8(str)
+            return [bytes]
+        }
         return None
     }
 
@@ -426,6 +430,9 @@ public abstract class Directory{
         }
         if(let Some(value) <- (obj as Float32)){
             return obj as Float32
+        }
+        if(let Some(value) <- (obj as Rational)){
+            return value.floatValue()
         }
         return None
     }

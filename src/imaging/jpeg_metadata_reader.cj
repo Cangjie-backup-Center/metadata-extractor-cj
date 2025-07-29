@@ -12,16 +12,16 @@ public class JpegMetadataReader {
     public static let ALL_READERS:Array<JpegSegmentMetadataReader> = [
         JpegReader(), 
         JpegCommentReader(),
-        JpegDhtReader(),
-        JpegDnlReader(),
+        JfifReader(),
+        JfxxReader(),
         ExifReader(),
         IccReader(),
         PhotoshopReader(),
         DuckyReader(),
         IptcReader(),
         AdobeJpegReader(),
-        JfifReader(),
-        JfxxReader()
+        JpegDhtReader(),
+        JpegDnlReader()
         ]
 
     public static func readMetadata(byteBuffer: ByteBuffer,readers: Array<JpegSegmentMetadataReader>): Metadata {

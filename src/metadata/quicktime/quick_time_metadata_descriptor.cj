@@ -24,6 +24,6 @@ public class QuickTimeMetadataDescriptor <: QuickTimeDescriptor {
     }
 
     public func getLocationRoleDescription(): ?String {
-        return getIndexedDescription(6, 0, ["Shooting location", "Real location", "Fictional location"])
+        return getIndexedDescription(QuickTimeMetadataDirectory.TAG_LOCATION_ROLE, 0, ["Shooting location", "Real location", "Fictional location"])
     }
 }

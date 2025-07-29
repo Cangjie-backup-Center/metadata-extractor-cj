@@ -9,4 +9,5 @@ internal import std.collection.*
 internal import std.math.*
 internal import std.io.*
 internal import std.unicode.*
+internal import metadata_extractor4cj.tools.*
 

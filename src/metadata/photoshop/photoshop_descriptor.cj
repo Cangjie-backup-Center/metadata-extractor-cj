@@ -69,7 +69,7 @@ public class PhotoshopDescriptor <: TagDescriptor<PhotoshopDirectory> {
                 }else{
                     scans = "Unknown ${f.format("#4x")}"
                 }
-                return "${q1} (${quality}), ${format} format,  ${scans} scans"
+                return "${q1} (${quality}), ${format} format, ${scans} scans"
                 }
             return  return _directory.getString(PhotoshopDirectory.TAG_JPEG_QUALITY)
         } catch (e: IOException) {

@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.3%25-brightgreen" style="display: inline-block;" />
@@ -12,7 +12,7 @@
 
 ## 介绍
 
-metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理多种文件格式，如 JPEG、TIFF、GIF、BMP 和 RAW（CRW/CR2/NEF/RW2/ORF）等，并提取这些文件中包含的各种元数据信息
+metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理多种文件格式，如 JPEG、TIFF、GIF、BMP等，并提取这些文件中包含的各种元数据信息
 
 
 ### 特性
@@ -32,8 +32,6 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 - 🚀 支持GIF元数据提取功能
 
 - 🚀 支持ICO元数据提取功能
-
-- 🚀 支持WEBP元数据提取功能
 
 - 🚀 支持PCX元数据提取功能
 
@@ -542,45 +540,6 @@ main () {
 [File] File Modified Date - 星期五 六月 13 10:38:50 +08:00 2025
 ```
 
-#### WEBP元数据提取功能
-```cangjie
-import std.fs.*
-import std.io.*
-import metadata_extractor4cj.imaging.*
-import metadata_extractor4cj.metadata.webp.*
-
-main () {
-    var fpath:String = "./withIptcExifGps.webp"
-    var f = File(fpath,Read);
-    var medatadata = WebpMetadataReader.readMetadata(f);
-    var directories = medatadata.getDirectories()
-    for(directory in directories){
-        for(tag in directory.getTags()){
-            println("${tag.toString()}")
-        }
-    }
-}
-```
-
-执行结果如下： 
-```cangjie
-[JPEG] Compression Type - Progressive, Huffman
-[JPEG] Data Precision - 8 bits
-[JPEG] Image Height - 400 pixels
-[JPEG] Image Width - 600 pixels
-[JPEG] Number of Components - 3
-[JPEG] Component 1 - Y component: Quantization table 0, Sampling factors 1 horiz/1 vert
-[JPEG] Component 2 - Cb component: Quantization table 1, Sampling factors 1 horiz/1 vert
-[JPEG] Component 3 - Cr component: Quantization table 1, Sampling factors 1 horiz/1 vert
-[Huffman] Number of Tables - 1 Huffman table
-[File Type] Detected File Type Name - JPEG
-[File Type] Detected File Type Long Name - Joint Photographic Experts Group
-[File Type] Detected MIME Type - image/jpeg
-[File Type] Expected File Name Extension - jpg
-[File] File Name - withIptcExifGps.webp
-[File] File Size - 38052 bytes
-[File] File Modified Date - 星期五 六月 13 10:51:34 +08:00 2025
-```
 
 #### PCX元数据提取功能
 ```cangjie

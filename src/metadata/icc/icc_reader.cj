@@ -123,7 +123,7 @@ public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
         let s = reader.getUInt16(tagType + 10)
         if (DateUtil.isValidDate(y, m - 1, d) && DateUtil.isValidTime(h, M, s)) {
 
-            let dateString = "${y}:${m}:${d} ${h}:${M}:${s}"
+            let dateString = "${y}:${OtherUtil.timeTo24Hour(Int64(m))}:${OtherUtil.timeTo24Hour(Int64(d))} ${OtherUtil.timeTo24Hour(Int64(h))}:${OtherUtil.timeTo24Hour(Int64(M))}:${OtherUtil.timeTo24Hour(Int64(s))}"
             directory.setString(tagType, dateString)
         } else {
             directory.addError("ICC data describes an invalid date/time: year=${y} month=${m} day=${d} hour=${h} minute=${m} second=${s}")

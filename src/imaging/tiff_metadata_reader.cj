@@ -12,10 +12,9 @@ import std.fs.*
 public class TiffMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        var inputStream: InputStream = file
         var metadata:Metadata
         try {
-            metadata = readMetadata(inputStream)
+            metadata = readMetadata(RandomAccessFileReader(file))
         } finally {
             file.close()
         }

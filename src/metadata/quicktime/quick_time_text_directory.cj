@@ -52,7 +52,7 @@ public class QuickTimeTextDirectory <: QuickTimeDirectory {
 
     private static let _tagNameMap = HashMap<Int32, String>()
 
-    static func add(): Unit {
+    static init() {
         QuickTimeMediaDirectory.addQuickTimeMediaTags(_tagNameMap)
         _tagNameMap.add(TAG_AUTO_SCALE, "Auto Scale")
         _tagNameMap.add(TAG_MOVIE_BACKGROUND_COLOR, "Use Background Color")

@@ -8,7 +8,7 @@ import metadata_extractor4cj.tools.*
 import charset4cj.charset.*
 import charset4cj.charset.encoding.*
 import std.math.*
-
+import std.convert.*
 
 public class IccDescriptor <: TagDescriptor<IccDirectory> {
     public init(directory: IccDirectory) {
@@ -53,10 +53,10 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
             match (iccTagType) {
                 case 0x74657874 =>
                     try {
-                        return OtherUtil.bytes2StringByChartSet(bytes[8..],Charsets.forName("UTF-8").getOrThrow())
+                        return OtherUtil.bytes2StringByChartSet(bytes[8..(bytes.size-1)],Charsets.forName("UTF-8").getOrThrow())
                     } catch (ex: UnsupportedEncodingException) {
                         println("ASCII error " + ex.message)
-                        return String.fromUtf8(bytes[8..])
+                        return String.fromUtf8(bytes[8..(bytes.size-1)])
                     }
                 case 0x64657363 =>
                     let stringLength = reader.getInt32(8)
@@ -99,7 +99,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
                         case _ => illuminantString = "Unknown ${illuminantType}"
                     }
                     let format = "0.###"
-                    return "${observerString} Observer, Backing (${OtherUtil.decimalFormat(Float64(x), format)}, ${OtherUtil.decimalFormat(Float64(y), format)},${OtherUtil.decimalFormat(Float64(z), format)}), Geometry ${geometryString}, Flare ${OtherUtil.decimalFormat(Float64(round(flare * 100.0)),"0.##")}%, Illuminant ${illuminantString}"
+                    return "${observerString} Observer, Backing (${OtherUtil.decimalFormat(Float64(x), format)}, ${OtherUtil.decimalFormat(Float64(y), format)}, ${OtherUtil.decimalFormat(Float64(z), format)}), Geometry ${geometryString}, Flare ${OtherUtil.decimalFormat(Float64(round(flare * 100.0)),"0.##")}%, Illuminant ${illuminantString}"
                 case 0x58595A20 =>
                     let count = (bytes.size - 8) / 12
                     let res = StringBuilder()
@@ -151,7 +151,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
                         res.append(formatDoubleAsString(Float64(Float32(reader.getUInt16(Int32(12 + i * 2)))) / 65535.0, 7, false))
                     }
                     return res.toString()
-                case _ => return "${IccReader.getStringFromInt32(iccTagType)} (${iccTagType}): ${bytes.size} bytes"
+                case _ => return "${IccReader.getStringFromInt32(iccTagType)} (${iccTagType.format("#x")}): ${bytes.size} bytes"
             }
         }
         return None
@@ -180,7 +180,7 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
         if (isNegative) {
             str = "-"
         }
-        return "${str} ${intPart.toString()}.${res}"
+        return "${str}${intPart.toString()}.${res}"
     }
 
     private func getRenderingIntentDescription(): ?String {
