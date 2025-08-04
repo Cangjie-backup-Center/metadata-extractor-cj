@@ -1,7 +1,7 @@
 #### V0.0.6
 
-- 支持JPEG-EXIF协议解析（爱普生，红外摄像机，适马相机，理光，莱卡，三星，三洋，宾得相机）
-- 支持JPEG元数据提起(EpsMetadataReader,HeifReader,QuickTimeReader,RafMetadataReader,JfifReader，JfxxReade)
+- 支持JPEG-EXIF协议解析
+- 支持JPEG元数据提取
 - 支持AdobeJpegReader
 - 支持WAV元数据提取
 - 支持TIFF元数据提取
@@ -12,16 +12,15 @@
 
 #### V0.0.4
 
-- 支持JPEG-EXIF协议解析（奥林巴斯相机，索尼，松下，GPS）
+- 支持JPEG-EXIF部分协议解析
 - 支持ico元数据提取
-- 支持webp元数据提取
 - 支持pcx元数据提取
 - 支持psd元数据提取
 
 #### V0.0.3
 
 - 支持JPEG-Exif&Tiff数据提取
-- 支持JPEG-EXIF协议解析（苹果，佳能，卡西欧，富士胶片，柯达，尼康）
+- 支持JPEG-EXIF部分协议解析
 
 #### V0.0.2
 

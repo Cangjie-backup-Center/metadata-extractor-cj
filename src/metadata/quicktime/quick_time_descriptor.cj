@@ -49,7 +49,7 @@ public open class QuickTimeDescriptor <: TagDescriptor<QuickTimeDirectory> {
             let hours: Int32 = Int32(value / (Float64(pow(60.0, 2))))
             let minutes: Int32 = Int32(value / (Float64(pow(60.0, 1))) - (Float64(hours) * 60.0))
             let seconds = Int32(ceil(value / (Float64(pow(60.0, 0))) - (Float64(minutes) * 60.0)))
-            return "${hours}:${minutes}:${seconds}"
+            return "${OtherUtil.decimalFormatInt32(hours,2)}:${OtherUtil.decimalFormatInt32(minutes,2)}:${OtherUtil.decimalFormatInt32(seconds,2)}"
         }
         return None
     }

@@ -72,7 +72,9 @@ public class PhotoshopReader <: JpegSegmentMetadataReader {
                             if (tagType == PhotoshopDirectory.TAG_EXIF_DATA_1 || tagType == PhotoshopDirectory.TAG_EXIF_DATA_3) {
                                 ExifReader().extract(ByteArrayReader(tagBytes), metadata, 0, directory)
                             } else {
-                                if (tagType >= 0x07D0 && tagType <= 0x0BB6) {
+                                if (tagType == 0x0424) { 
+
+                                }else if (tagType >= 0x07D0 && tagType <= 0x0BB6) {
                                     clippingPathCount++
                                     tagBytes.concat(Array<UInt8>(tagBytes.size+description.size+1,repeat:0))
                                     for (i in tagBytes.size - description.size..tagBytes.size) {

@@ -33,11 +33,11 @@ public class TrackHeaderAtom <: FullAtom {
     }
 
     public func addMetadata(directory: QuickTimeDirectory): Unit {
-        if (width != 0 && height != 0 && let Some(w) <- directory.getDoubleObject(Mp4Directory.TAG_ROTATION)){
+        if (width != 0 && height != 0 && directory.getDoubleObject(Mp4Directory.TAG_ROTATION).isNone()){
             let x = Float64(matrix[1] + matrix[4])
             let y = Float64(matrix[0] + matrix[3])
             let theta = atan(y / x)
-            let degree = theta - 45.0
+            let degree = (theta * 180.0)/ Float64.getPI() - 45.0
             directory.setDouble(QuickTimeDirectory.TAG_ROTATION, degree)
         }
     }

@@ -72,7 +72,7 @@ public class IccDirectory <: Directory {
 
     public static let TAG_TAG_chrm : Int32 = 0x6368726D
 
-    public static let TAG_TAG_cprt : Int32 = 1668313716
+    public static let TAG_TAG_cprt : Int32 = 0x63707274
 
     public static let TAG_TAG_crdi : Int32 = 0x63726469
 

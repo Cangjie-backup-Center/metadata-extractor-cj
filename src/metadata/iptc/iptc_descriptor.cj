@@ -148,7 +148,7 @@ public class IptcDescriptor <: TagDescriptor<IptcDirectory> {
 
     public func getKeywordsDescription(): ?String {
         if(let Some(keywords) <- _directory.getStringArray(IptcDirectory.TAG_KEYWORDS)){
-            var keywordsStr = keywords.toString()
+            var keywordsStr = keywords.toString().trimEnd("]").trimStart("[")
             keywordsStr.replace(",", ";")
             return keywordsStr
         }

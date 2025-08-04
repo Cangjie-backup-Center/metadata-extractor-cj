@@ -40,7 +40,14 @@ public class PngMetadataReader {
     ])
 
     public static func readMetadata(file: File): Metadata {
-        var metadata = readMetadata(file)
+        let dataArray:Array<Byte> = readToEnd(file)
+        let inputStream:ByteBuffer = ByteBuffer(dataArray)
+        var metadata = Metadata()
+        try {
+            metadata = readMetadata(inputStream)
+        } finally {
+            file.close()
+        }
         FileSystemMetadataReader().read(file, metadata)
         return metadata
     }

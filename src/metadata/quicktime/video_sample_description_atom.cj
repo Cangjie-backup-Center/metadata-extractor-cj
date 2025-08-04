@@ -30,7 +30,7 @@ public class VideoSampleDescriptionAtom <: SampleDescriptionAtom<VideoSampleDesc
         directory.setLong(QuickTimeVideoDirectory.TAG_SPATIAL_QUALITY, sampleDescription.spatialQuality)
         directory.setInt(QuickTimeVideoDirectory.TAG_WIDTH, sampleDescription.width)
         directory.setInt(QuickTimeVideoDirectory.TAG_HEIGHT, sampleDescription.height)
-        let compressorName = sampleDescription.compressorName.trimAscii()
+        let compressorName = sampleDescription.compressorName.trimStart([r'\u{0005}']).trimEnd([r'\u{0000}'])
         if (!compressorName.isEmpty()) {
             directory.setString(QuickTimeVideoDirectory.TAG_COMPRESSOR_NAME, compressorName)
         }

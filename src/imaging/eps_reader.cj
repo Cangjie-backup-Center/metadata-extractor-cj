@@ -96,7 +96,7 @@ public class EpsReader {
                 }
                 line.append(c)
             }
-            if (line.size != 0 && Rune(line.toString()[0]) != r'%') {
+            if (line.size != 0 && line.toString()[0] != b'%') {
                 break
             }
             var name: String = ""
@@ -108,18 +108,14 @@ public class EpsReader {
                     addToDirectory(directory, name, value)
                 } else {
                     name = lineStr.trimAscii()
-            }
+                }
             }
             if (name == "%BeginPhotoshop") {
                 extractPhotoshopData(metadata, reader)
-            } else {
-                if (name == "%%BeginICCProfile") {
-                    extractIccData(metadata, reader)
-                } else {
-                    if (name == "%begin_xml_packet") {
-                        extractXmpData(metadata, reader)
-                    }
-                }
+            } else if (name == "%%BeginICCProfile") {
+                extractIccData(metadata, reader)
+            } else if (name == "%begin_xml_packet"){
+                extractXmpData(metadata, reader) 
             }
         }
     }
@@ -263,36 +259,33 @@ public class EpsReader {
         var state = AwaitingPercent
         var carry : Int32  = 0
         var done : Bool  = false
-        var b : Rune = r' '
+        var b: UInt8 = 0
         while (!done) {
-            b = Rune(reader.getByte())
+            b = reader.getByte()
             match (state) {
                 case 0 =>
                     match (b) {
-                        case r'\r' | r'\n' | r' ' => break
-                        case r'%' => state = AwaitingSpace
+                        case b'\r' | b'\n' | b' ' => () 
+                        case b'%' => state = AwaitingSpace
                         case _ => return None
                     }
                 case 1 =>
                     match (b) {
-                        case r' ' => 
+                        case b' ' => 
                             state = AwaitingHex1
-                            break
                         case _ => 
-                            done = true
-                            break
+                            done = true    
                     }
                 case 2 =>
                     let i = tryHexToInt(b)
                     if (i != -1) {
                         carry = Int32(i * 16)
                         state = AwaitingHex2
-                    } else if (b.compare(r'\r') == Ordering.EQ ||b.compare(r'\n') == Ordering.EQ) {
+                    } else if (b == b'\r' || b== b'\n') {
                         state = AwaitingPercent
                     } else {
                         return None
                     }
-                    break
                 case 3 =>
                     let i = tryHexToInt(b)
                     if (i == -1) {
@@ -300,12 +293,11 @@ public class EpsReader {
                     }
                     bytes.write(UInt8(carry + Int32(i)))
                     state = AwaitingHex1
-                    break
                 case _ => ()
             }
         }
-        while (b.compare(r'\n') == Ordering.EQ) {
-            b = Rune(reader.getByte())
+        while (b != b'\n') {
+            b = reader.getByte()
         }
         return bytes.bytes()
     }
@@ -314,16 +306,15 @@ public class EpsReader {
      * Treats a byte as an ASCII character, and returns it's numerical value in hexadecimal.
      * If conversion is not possible, returns -1.
      */
-    private static func tryHexToInt(br: Rune): Int64 {
-        let b = br.position()
-        if (b >= 48 && b <= 57) {
-            return b - 48
+    private static func tryHexToInt(b: UInt8): Int64 {
+        if (b >= b'0' && b <= b'9') {
+            return Int64(b - b'0')
         }
-        if (b >= 65 && b <= 70) {
-            return b - 65 + 10
+        if (b >= b'A' && b <= b'F') {
+            return Int64(b - b'A' + 10)
         }
-        if (b >= 97 && b <= 102) {
-            return b - 97 + 10
+        if (b >= b'a' && b <= b'f') {
+            return Int64(b - b'a' + 10)
         }
         return -1
     }

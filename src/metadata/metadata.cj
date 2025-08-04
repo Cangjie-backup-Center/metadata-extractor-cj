@@ -82,4 +82,14 @@ public class Metadata {
         }
         return false
     }
+
+    public func toString(): String{
+        let count = getDirectoryCount();
+        let tmps = if (count == 1) {
+            "directory"
+        } else {
+            "directories"
+        }
+        return "Metadata (${count} ${tmps})"
+    }
 }

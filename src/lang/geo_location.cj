@@ -28,7 +28,7 @@ public class GeoLocation <: Equatable<GeoLocation> & ToString{
 
     public static func decimalToDegreesMinutesSecondsString(decimal: Float64): String {
         let dms = decimalToDegreesMinutesSeconds(decimal)
-        return "${OtherUtil.decimalFormat(dms[0],"0.##")}° ${OtherUtil.decimalFormat(dms[1],"0.##")}\' ${OtherUtil.decimalFormat(dms[2],"0.##")}\""  
+        return "${OtherUtil.decimalFormat(dms[0],"0.##")}° ${OtherUtil.decimalFormat(dms[1],"0.##")}\' ${OtherUtil.decimalFormatMath(dms[2],"0.##")}\""  
     }
 
     public static func decimalToDegreesMinutesSeconds(decimal: Float64): Array<Float64> {
