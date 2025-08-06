@@ -21,6 +21,27 @@ import std.collection.*
 
 public class ImageMetadataReader {
     /**
+     * Reads {@link Metadata} from a {@link File} object.
+     *
+     * @param file a file from which the image data may be read.
+     * @return a populated {@link Metadata} object containing directories of tags with values and any processing errors.
+     * @throws ImageProcessingException for general processing errors.
+     */
+    public static func readMetadata(file: File): Metadata {
+        let arr = Array<Byte>(file.length, repeat: 0)
+        file.read(arr)
+        let byteBuffer:ByteBuffer = ByteBuffer()
+        byteBuffer.write(arr)
+        let metadata: Metadata
+        try {
+            metadata = readMetadata(byteBuffer,file.length)
+        } finally {
+            file.close()
+        }
+        FileSystemMetadataReader().read(file, metadata)
+        return metadata
+    }
+    /**
      * Reads metadata from an {@link InputStream}.
      *
      * @param inputStream a stream from which the file data may be read.  The stream must be positioned at the
@@ -82,28 +103,6 @@ public class ImageMetadataReader {
             case "Unknown" => throw ImageProcessingException("File format could not be determined")
             case _ => return Metadata()
         }
-    }
-
-    /**
-     * Reads {@link Metadata} from a {@link File} object.
-     *
-     * @param file a file from which the image data may be read.
-     * @return a populated {@link Metadata} object containing directories of tags with values and any processing errors.
-     * @throws ImageProcessingException for general processing errors.
-     */
-    public static func readMetadata(file: File): Metadata {
-        let arr = Array<Byte>(file.length, repeat: 0)
-        file.read(arr)
-        let byteBuffer:ByteBuffer = ByteBuffer()
-        byteBuffer.write(arr)
-        let metadata: Metadata
-        try {
-            metadata = readMetadata(byteBuffer,file.length)
-        } finally {
-            file.close()
-        }
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
     }
 
     private init() {
