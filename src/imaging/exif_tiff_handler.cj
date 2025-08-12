@@ -254,7 +254,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     }
                 }
             }else{
-                // XmpReader().extract(reader.getNullTerminatedBytes(tagOffset, byteCount), _metadata, v)
+                XmpReader().extract(reader.getNullTerminatedBytes(tagOffset, byteCount), _metadata, v)
                 return true
             }
             return false

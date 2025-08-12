@@ -36,7 +36,7 @@ public class WebpRiffHandler <: RiffHandler {
                 IccReader().extract(ByteArrayReader(payload), _metadata)
             } else {
                 if (fourCC == WebpDirectory.CHUNK_XMP) {
-                    // XmpReader().extract(payload, _metadata)
+                    XmpReader().extract(payload, _metadata)
                 } else {
                     if (fourCC == WebpDirectory.CHUNK_VP8X && payload.size == 10) {
                         let reader = ByteArrayReader(payload)
