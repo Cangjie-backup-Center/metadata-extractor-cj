@@ -25,6 +25,7 @@ internal import metadata_extractor4cj.metadata.eps.*
 internal import metadata_extractor4cj.metadata.quicktime.*
 internal import metadata_extractor4cj.metadata.heif.*
 internal import metadata_extractor4cj.metadata.wav.*
+internal import metadata_extractor4cj.metadata.xmp.*
 internal import metadata_extractor4cj.lang.*
 internal import std.fs.File
 internal import std.fs.Directory as stdFsDirectory
@@ -33,3 +34,4 @@ internal import std.collection.*
 internal import std.math.*
 internal import charset4cj.charset.*
 internal import std.convert.*
+internal import metadata_extractor4cj.tools.*

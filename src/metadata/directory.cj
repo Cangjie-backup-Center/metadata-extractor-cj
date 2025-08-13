@@ -359,15 +359,15 @@ public abstract class Directory{
     }
 
     public open func getDouble(tagType:Int32) : ?Float64{
-        var obj = getObject(tagType)
-        if(!(obj is Unit)){
-            let op = obj as Float64
-            if(op.isSome()){
-                return op
+        if(let  Some(obj) <- getDoubleObject(tagType)){
+            return obj
+        }else{
+            if(getObject(tagType) is Unit){
+                throw MetadataException("Tag '${getTagName(tagType)}' has not been set -- check using containsTag() first")
+            }else{
+                throw MetadataException("tag '${tagType}' cannot be converted to a Float64.  It is of type  .")
             }
-            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Float64.  It is of type  .")
-        }
-        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
+        }  
     }    
     
     public open func getDoubleObject(tagType:Int32) : ?Float64{
@@ -438,15 +438,15 @@ public abstract class Directory{
     }
 
     public open func getLong(tagType:Int32) : ?Int64{
-        var obj = getLongObject(tagType)
-        if(let Some(v) <- obj ){
-            let op = v as Int64
-            if(op.isSome()){
-                return op
+        if(let  Some(obj) <- getLongObject(tagType)){
+            return obj
+        }else{
+            if(getObject(tagType) is Unit){
+                throw MetadataException("Tag '${getTagName(tagType)}' has not been set -- check using containsTag() first")
+            }else{
+                throw MetadataException("tag '${tagType}' cannot be converted to a Int64.  It is of type  .")
             }
-            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a Int64.  It is of type  .")
         }
-        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
     public open func getLongObject(tagType:Int32) : ?Int64{
@@ -464,15 +464,15 @@ public abstract class Directory{
     }
 
     public open func getBoolean(tagType:Int32):?Bool{
-        var obj = getBooleanObject(tagType)
-        if(let Some(v) <- obj ){
-            let op = v as Bool
-            if(op.isSome()){
-                return op
+        if(let  Some(obj) <- getBooleanObject(tagType)){
+            return obj
+        }else{
+            if(getObject(tagType) is Unit){
+                throw MetadataException("Tag '${getTagName(tagType)}' has not been set -- check using containsTag() first")
+            }else{
+                throw MetadataException("tag '${tagType}' cannot be converted to a boolean.")
             }
-            throw MetadataException("tag ${getTagName(tagType)} cannot be converted to a boolean.")
         }
-        throw MetadataException("Tag ${tagType}   has not been set -- check using containsTag() first")
     }
 
     public open func getBooleanObject(tagType:Int32):?Bool{

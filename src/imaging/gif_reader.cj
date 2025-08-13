@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.gif
+package metadata_extractor4cj.imaging
 
 import metadata_extractor4cj.metadata.bmp.BmpHeaderDescriptor
 import metadata_extractor4cj.metadata.icc.*
@@ -142,7 +142,7 @@ public class GifReader {
             let xmpBytes = gatherBytes(reader)
             let xmpLengh = xmpBytes.size - 257
             if (xmpLengh > 0) {
-                // XmpReader().extract(xmpBytes, 0, xmpBytes.size - 257, metadata, None)
+                XmpReader().extract(xmpBytes, 0, xmpBytes.size - 257, metadata, None)
             }
         } else {
             if (extensionType == "ICCRGBG1012") {

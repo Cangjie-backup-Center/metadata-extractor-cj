@@ -207,8 +207,7 @@ public class EpsReader {
     private static func extractXmpData(metadata: Metadata, reader: SequentialReader): Unit {
         let bytes = readUntil(reader, "<<?xpacket end=\"w\"?>>".toArray())
         let xmp = String.fromUtf8(bytes)
-        //todo
-        //XmpReader().extract(xmp, metadata)
+        XmpReader().extract(xmp, metadata)
     }
 
     /**

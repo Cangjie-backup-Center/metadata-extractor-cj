@@ -15,6 +15,7 @@ public class JpegMetadataReader {
         JfifReader(),
         JfxxReader(),
         ExifReader(),
+        XmpReader(),
         IccReader(),
         PhotoshopReader(),
         DuckyReader(),

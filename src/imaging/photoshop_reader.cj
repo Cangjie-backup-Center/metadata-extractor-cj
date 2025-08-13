@@ -65,35 +65,29 @@ public class PhotoshopReader <: JpegSegmentMetadataReader {
                 if (signature == "8BIM") {
                     if (tagType == PhotoshopDirectory.TAG_IPTC) {
                         IptcReader().extract(SequentialByteArrayReader(tagBytes), metadata, tagBytes.size, directory)
-                    } else {
-                        if (tagType == PhotoshopDirectory.TAG_ICC_PROFILE_BYTES) {
-                            IccReader().extract(ByteArrayReader(tagBytes), metadata, directory)
-                        } else {
-                            if (tagType == PhotoshopDirectory.TAG_EXIF_DATA_1 || tagType == PhotoshopDirectory.TAG_EXIF_DATA_3) {
-                                ExifReader().extract(ByteArrayReader(tagBytes), metadata, 0, directory)
+                    } else if (tagType == PhotoshopDirectory.TAG_ICC_PROFILE_BYTES) {
+                        IccReader().extract(ByteArrayReader(tagBytes), metadata, directory)
+                    } else if (tagType == PhotoshopDirectory.TAG_EXIF_DATA_1 || tagType == PhotoshopDirectory.TAG_EXIF_DATA_3) {
+                        ExifReader().extract(ByteArrayReader(tagBytes), metadata, 0, directory)
+                    } else if (tagType == 0x0424) { 
+                        XmpReader().extract(tagBytes, metadata, directory)
+                    }else if (tagType >= 0x07D0 && tagType <= 0x0BB6) {
+                        clippingPathCount++
+                        tagBytes = tagBytes.concat(Array<UInt8>(tagBytes.size+description.size+1,repeat:0))
+                        for (i in tagBytes.size - description.size..tagBytes.size) {
+                            if (i % (tagBytes.size - 1) == 0) {
+                                tagBytes[i] = UInt8(description.size)
                             } else {
-                                if (tagType == 0x0424) { 
-
-                                }else if (tagType >= 0x07D0 && tagType <= 0x0BB6) {
-                                    clippingPathCount++
-                                    tagBytes.concat(Array<UInt8>(tagBytes.size+description.size+1,repeat:0))
-                                    for (i in tagBytes.size - description.size..tagBytes.size) {
-                                        if (i % (tagBytes.size - description.size - 1 + description.size) == 0) {
-                                            tagBytes[i] = UInt8(description.size)
-                                        } else {
-                                            tagBytes[i] = description.toString()[i - (tagBytes.size - description.size - 1)]
-                                        }
-                                    }
-                                    PhotoshopDirectory._tagNameMap.add(Int32(0x07CF + clippingPathCount), "Path Info ${clippingPathCount}")
-                                    directory.setByteArray(Int32(0x07CF + clippingPathCount), tagBytes)
-                                } else {
-                                    directory.setByteArray(tagType, tagBytes)
-                                }
-                                if (tagType >= 0x0fa0 && tagType <= 0x1387) {
-                                    PhotoshopDirectory._tagNameMap.add(tagType, "Plug-in ${tagType - 0x0fa0 + 1} Data")
-                                }
+                                tagBytes[i] = description.toString()[i - (tagBytes.size - description.size - 1)]
                             }
                         }
+                        PhotoshopDirectory._tagNameMap.add(Int32(0x07CF + clippingPathCount), "Path Info ${clippingPathCount}")
+                        directory.setByteArray(Int32(0x07CF + clippingPathCount), tagBytes)
+                    } else {
+                        directory.setByteArray(tagType, tagBytes)
+                    }
+                    if (tagType >= 0x0fa0 && tagType <= 0x1387) {
+                        PhotoshopDirectory._tagNameMap.add(tagType, "Plug-in ${tagType - 0x0fa0 + 1} Data")
                     }
                 } else {
                     directory.setByteArray(tagType, tagBytes)

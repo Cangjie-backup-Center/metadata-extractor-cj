@@ -58,7 +58,7 @@ public class QuickTimeAtomHandler <: QuickTimeHandler<QuickTimeDirectory> {
                 let canonThumbnailAtom = CanonThumbnailAtom(reader)
                 canonThumbnailAtom.addMetadata(directory)
             } else if (atom.Type == QuickTimeAtomTypes.ATOM_ADOBE_XMP) {
-                // XmpReader().extract(payload, metadata, directory)
+                XmpReader().extract(payload, metadata, directory)
             } else if (atom.Type == QuickTimeAtomTypes.ATOM_TRACK_HEADER) {
                 let trackHeaderAtom = TrackHeaderAtom(reader, atom)
                 trackHeaderAtom.addMetadata(directory)

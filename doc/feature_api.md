@@ -4997,6 +4997,91 @@ public class ExifIFD0Descriptor <: ExifDescriptorBase<ExifIFD0Directory>{
      */
     public override func getClassName():String
 }
+/*
+ * 类名 - XmpReader 
+ * 功能 - 读取存储在XMP元数据
+ */
+public class XmpReader <: JpegSegmentMetadataReader{
+    /**
+     * 获取段类型
+     * 参数 
+     * 返回值 Iterable<JpegSegmentType>
+     */
+    public func getSegmentTypes(): Iterable<JpegSegmentType> 
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：segments: 输入码流;metadata: 元数据模型 ;segmentType: Jpeg段类型
+     * 返回值：Unit
+     */
+    public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit
+    /**
+     * 功能：从输入流中按照Jpeg段类型将元数据提取到Metadata模型
+     * 参数：reader: 输入码流;metadata: 元数据模型
+     * 返回值：Unit
+     */
+    public func extract(reader: RandomAccessReader, metadata: Metadata): Unit
+}
+/*
+ * 类名 - XmpDirectory 
+ * 功能 - XmpDirectory
+ */
+public class XmpDescriptor <: TagDescriptor<XmpDirectory> {
+    /**
+     * 构造方法
+     * 参数 XmpDirectory
+     */
+    public init(directory: XmpDirectory)
+}
+/*
+ * 类名 - XmpDirectory 
+ * 功能 - XmpDirectory
+ */
+public class XmpDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+    /**
+     * 功能：获取类名
+     */
+    public override func getClassName(): String
+    /**
+     * 设置xmpMeta
+     * 参数 xmpMeta: XMPMeta
+     */
+    public func setXMPMeta(xmpMeta: XMPMeta): Unit
+}
+/*
+ * 类名 - XMPMeta 
+ * 功能 - XMPMeta
+ */
+public class XMPMeta {
+     /**
+     * 功能：构造方法
+     * 参数：count
+     */   
+    public init(count:Int32)
+     /**
+     * 功能：获取xmp叶子节点个数
+     */ 
+    public func getXmpLeafCount():Int32
+}
+
+/*
+ * 类名 - XMPMetaFactory 
+ * 功能 - XMPMetaFactory
+ */
+public class XMPMetaFactory {
+     /**
+     * 功能：从byte数组中计算xmp叶子节点数量，返回XMPMeta
+     * 参数：buffer 输入码流
+     */    
+    public static func parseFromBuffer(buffer:Array<UInt8>):XMPMeta
+}
 ```
 
 #### 1.1.3 示例
@@ -5080,6 +5165,32 @@ main () {
 [File] File Name - withExif.jpg
 [File] File Size - 13535 bytes
 [File] File Modified Date - 星期五 四月 11 09:57:57 +08:00 2025
+```
+```cangjie
+import std.fs.*
+import std.io.*
+import metadata_extractor4cj.imaging.*
+import metadata_extractor4cj.metadata.*
+
+main () {
+    var jpegPath:String = "./10x12x16bit-CMYK.psd"
+    var f = File(jpegPath,Read);
+    var medatadata = ImageMetadataReader.readMetadata(f);
+    var directories = medatadata.getDirectories()
+    println(f.info.path)
+    for(directory in directories){
+        if(directory.getClassName() == "XmpDirectory"){
+            for(tag in directory.getTags()){
+                println("${tag.toString()}")
+            } 
+        }
+    }
+}
+```
+
+执行结果如下： 
+```cangjie
+[XMP] XMP Value Count - 14
 ```
 
 ### 1.2 支持PNG元数据提取功能
