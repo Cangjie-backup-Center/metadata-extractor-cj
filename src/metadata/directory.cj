@@ -625,6 +625,9 @@ public abstract class Directory{
         
         var string = StringBuilder()
         if (let Some(obj) <- (o as Array<Int32>)) {
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
             for (i in 0..obj.size) {
                 if (i != 0) {
                     string.append(r' ')
@@ -632,66 +635,95 @@ public abstract class Directory{
                 string.append(Int32(obj[i]))
             }
         } else if (let Some(obj) <- (o as Array<Int16>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(Int16(obj[i]))
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                string.append(Int16(obj[i]))
+            }
         } else if (let Some(obj) <- (o as Array<Int64>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(Int64(obj[i]))
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                string.append(Int64(obj[i]))
+            }
         } else if (let Some(obj) <- (o as Array<Float32>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    var s = OtherUtil.decimalFormat(Float64(obj[i]), _floatFormatPattern)
-                    if(s == "-0"){
-                        s = "0"
-                    }
-                    string.append(s)
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                var s = OtherUtil.decimalFormat(Float64(obj[i]), _floatFormatPattern)
+                if(s == "-0"){
+                    s = "0"
+                }
+                string.append(s.trimEnd('0'))
+            }
         } else if (let Some(obj) <- (o as Array<Float64>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    var s = OtherUtil.decimalFormat(Float64(obj[i]), _floatFormatPattern)
-                    if(s == "-0"){
-                        s = "0"
-                    }
-                    string.append(s)
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                var s = OtherUtil.decimalFormat(Float64(obj[i]), _floatFormatPattern)
+                if(s == "-0"){
+                    s = "0"
+                }
+                string.append(s.trimEnd('0'))
+            }
         } else if (let Some(obj) <- (o as Array<UInt8>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(UInt8(Int64(obj[i]) & 0xFF))
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                string.append(UInt8(Int64(obj[i]) & 0xFF))
+            }
         } else if (let Some(obj) <- (o as Array<StringValue>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(obj[i].toString())
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
+                string.append(obj[i].toString())
+            }
         } else if (let Some(obj) <- (o as Array<String>)) {
-                for (i in 0..obj.size) {
-                    if (i != 0) {
-                        string.append(r' ')
-                    }
-                    string.append(obj[i].toString())
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
                 }
-        }
-        
-        else {
-            // println("Unexpected array component type: ")
+                string.append(obj[i].toString())
+            }
+        } else if (let Some(obj) <- (o as Array<Rational>)){
+            if(OtherUtil.arrayLengthGT16(obj.size)){
+                return "[${obj.size} values]"
+            }
+            for (i in 0..obj.size) {
+                if (i != 0) {
+                    string.append(r' ')
+                }
+                string.append(obj[i].toString())
+            }
+        }else {
+            //println("Unexpected array component type: ")
         }
 
         if(let Some(obj) <- (o as Float64)){

@@ -266,6 +266,17 @@ public class OtherUtil{
         _filters.add(41, "Partial Color III")
     }
 
+    public static func arrayLengthGT16(length : Int64){
+        return length > 16
+    }
+
+    public static func decimalToDegrees(input:Float64):String{
+        if(input == 0.0){
+            return "0"
+        }
+        return decimalFormatMath(input,"0.##").trimEnd("0").trimEnd(".")
+    }
+
 }
 public class DisposalMethod {
 

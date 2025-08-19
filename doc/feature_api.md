@@ -4425,6 +4425,35 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
      */
     public func getOlympusLightSourceDescription(): ?String
 }
+/*
+ * 类名 - XmpDescriptor 
+ * 功能 - XmpDescriptor
+ */
+public class XmpDescriptor <: TagDescriptor<XmpDirectory> {
+    /**
+     * 构造方法
+     * 参数 XmpDirectory
+     */
+    public init(directory: XmpDirectory)
+}
+/*
+ * 类名 - XmpDirectory 
+ * 功能 - XmpDirectory
+ */
+public class XmpDirectory <: Directory {
+    /**
+     * 功能：构造方法
+     */
+    public init()
+    /**
+     * 功能：获取tag名称
+     */
+    public override func getName(): String
+    /**
+     * 功能：获取类名
+     */
+    public override func getClassName(): String
+}
 ```
 #### 1.1.2 其他接口
 
@@ -5025,29 +5054,7 @@ public class XmpReader <: JpegSegmentMetadataReader{
  * 类名 - XmpDirectory 
  * 功能 - XmpDirectory
  */
-public class XmpDescriptor <: TagDescriptor<XmpDirectory> {
-    /**
-     * 构造方法
-     * 参数 XmpDirectory
-     */
-    public init(directory: XmpDirectory)
-}
-/*
- * 类名 - XmpDirectory 
- * 功能 - XmpDirectory
- */
 public class XmpDirectory <: Directory {
-    /**
-     * 功能：构造方法
-     */
-    public init()
-    /**
-     * 功能：获取tag名称
-     */
-    public override func getName(): String
-    /**
-     * 功能：获取类名
-     */
     public override func getClassName(): String
     /**
      * 设置xmpMeta
