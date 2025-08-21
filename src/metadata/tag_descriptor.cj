@@ -32,13 +32,6 @@ public open class TagDescriptor<T> <: ITagDescriptor {
         if(object is Unit){
             return None
         }
-        if (let Some(opArr) <- (object as Array<UInt8>)) {
-            let length = opArr.size
-            if (length > 16) {
-                return "[${length} values]"
-            }
-        }
-
         if (let Some(opdate) <- (object as DateTime)) {
             return OtherUtil.formatDateTimeToChinese(opdate)
         }
@@ -106,7 +99,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
             if(bytes.size > 1){
                 return "(${bytes.size} bytes)"
             }else{
-                return "(1 byte)"
+                return "(${bytes.size} byte)"
             }
         }
         return None

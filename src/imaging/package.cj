@@ -35,3 +35,4 @@ internal import std.math.*
 internal import charset4cj.charset.*
 internal import std.convert.*
 internal import metadata_extractor4cj.tools.*
+internal import std.regex.*

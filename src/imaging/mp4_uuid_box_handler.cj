@@ -1,11 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.mp4
-import metadata_extractor4cj.metadata.*
-import metadata_extractor4cj.lang.*
-import metadata_extractor4cj.metadata.iptc.IptcReader
-
+package metadata_extractor4cj.imaging
 
 public class Mp4UuidBoxHandler <: Mp4Handler<Mp4UuidBoxDirectory> {
     private static let _uuidLookup: ByteTrie<UuidType>
@@ -43,13 +39,12 @@ public class Mp4UuidBoxHandler <: Mp4Handler<Mp4UuidBoxDirectory> {
         if (let Some(v) <- payload && v.size >= 16) {
             let uuidType = _uuidLookup.find(v)
             match (uuidType) {
-                //TODO 需要先写ExifReader PhotoshopReader 三个reader，4/21暂时不交付
-                // case UuidType.Exif =>
-                //     ExifReader().extract(ByteArrayReader(v, 16), metadata, 0, directory)
+                case UuidType.Exif =>
+                    ExifReader().extract(ByteArrayReader(v, 16), metadata, 0, directory)
                 case UuidType.IptcIim =>
                     IptcReader().extract(SequentialByteArrayReader(v, 16), metadata, Int64(v.size) - 16, directory)
-                // case UuidType.PhotoshopImageResources =>
-                //     PhotoshopReader().extract(SequentialByteArrayReader(v, 16), Int64(v.size) - 16, metadata, directory)
+                case UuidType.PhotoshopImageResources =>
+                    PhotoshopReader().extract(SequentialByteArrayReader(v, 16), Int64(v.size) - 16, metadata, directory)
                 case _ =>
                     let reader: SequentialReader = SequentialByteArrayReader(v)
                     let usertype = getUuid(reader.getBytes(16));
@@ -61,12 +56,31 @@ public class Mp4UuidBoxHandler <: Mp4Handler<Mp4UuidBoxDirectory> {
         return this
     }
 
-    //TODO  需引用三方库 https://gitcode.com/Cangjie-TPC/uuid4cj 和Mp4UuidBoxHandler
     private static func getUuid(bytes: Array<UInt8>): String {
-        // let bb = ByteBuffer.wrap(bytes)
-        // let uuid = UUID(bb.getLong(), bb.getLong())
-        // return toString(uuid)
-        return "d08a4f18-10f3-4a82-b6c8-32d8aba183d3"
+        let hexArray = "0123456789abcdef".toArray()
+        var hexBuilder:StringBuilder = StringBuilder()
+        for(value in bytes){
+            var unsignedValue = value & 0xFF
+            var high = Int64((unsignedValue >> 4) & 0x0F)
+            var low = Int64(unsignedValue & 0x0F)
+            var tmp = StringBuilder()
+            tmp.append(hexArray[high])
+            tmp.append(hexArray[low])
+            hexBuilder.append(tmp.toString())
+        }
+        let hexStr = hexBuilder.toString()
+        var hexRes = StringBuilder()
+        hexRes.append(hexStr[0..8])
+        hexRes.append("_")
+        hexRes.append(hexStr[8..12])
+        hexRes.append("_")
+        hexRes.append(hexStr[12..16])
+        hexRes.append("_")
+        hexRes.append(hexStr[16..20])
+        hexRes.append("_")
+        hexRes.append(hexStr[20..32])
+        hexRes.append("_")
+        return hexRes.toString()
     }
 }
 

@@ -1,7 +1,7 @@
-package metadata_extractor4cj.metadata.mp4
-import metadata_extractor4cj.lang.*
-import std.io.*
-
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+ */
+package metadata_extractor4cj.imaging
 /**
  *
  */
