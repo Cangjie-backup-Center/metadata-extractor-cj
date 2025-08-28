@@ -8,7 +8,7 @@ import metadata_extractor4cj.lang.*
 public abstract class Mp4MediaHandler<T> <: Mp4Handler<T> where T <: Mp4MediaDirectory {
     public init(metadata: Metadata, context: Mp4Context,mp4Handler:Mp4Handler<T>) {
         super(metadata)
-        mp4Handler.addDirectoryToMetadata(mp4Handler.getDirectory())
+        var directory = mp4Handler.getDirectory()
         if (let Some(v) <- context.creationTime) {
             directory.setDate(Mp4MediaDirectory.TAG_CREATION_TIME_MEDIA, DateUtil.get1Jan1904EpochDate(v))
         }
@@ -18,6 +18,7 @@ public abstract class Mp4MediaHandler<T> <: Mp4Handler<T> where T <: Mp4MediaDir
         if (let Some(v) <- context.language) {
             directory.setString(Mp4MediaDirectory.TAG_LANGUAGE_CODE_MEDIA, v)
         }
+        mp4Handler.addDirectoryToMetadata(directory)
     }
 
     public override func shouldAcceptBox(typeId: String): Bool {

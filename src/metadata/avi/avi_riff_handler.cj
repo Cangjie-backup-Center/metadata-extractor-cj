@@ -36,8 +36,8 @@ public class AviRiffHandler <: RiffHandler {
                 let fccType = String.fromUtf8(reader.getBytes(0, 4))
                 let fccHandler = String.fromUtf8(reader.getBytes(4, 4))
 
-                let dwScale = reader.getFloat32(20)
-                let dwRate = reader.getFloat32(24)
+                let dwScale = Float32(reader.getInt32(20))
+                let dwRate = Float32(reader.getInt32(24))
                 let dwLength = reader.getInt32(32)
 
                 if (fccType == "vids") {

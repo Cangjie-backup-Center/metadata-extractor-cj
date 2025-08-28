@@ -4,7 +4,7 @@ zlib4cj = {branch = "develop_formetadataextrctor",git = "https://gitcode.com/cai
 
 [package]
   cjc-version = "1.0.0"
-  compile-option = "-Woff all"
+  compile-option = "--fast-math -O2 -Woff unused"
   description = "nothing here"
   link-option = ""
   name = "metadata_extractor4cj"
