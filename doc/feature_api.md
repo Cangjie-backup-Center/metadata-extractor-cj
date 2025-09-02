@@ -26,8 +26,7 @@ metadata-extractor-cj 用于从媒体文件中读取元数据。它可以处理�
 
 
 约束：
-1. 全部类型不支持xmp元数据
-3. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
+1. PNG类型icc元数据部分已支持（以invalid-iCCP-missing-adler32-checksum.png为例，和Java对标库比较，会多提取Red TRC，Green TRC，Blue TRC三个无效字段）
 
 性能： NA 
   
