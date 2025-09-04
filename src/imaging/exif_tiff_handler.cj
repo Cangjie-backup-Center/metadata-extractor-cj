@@ -144,10 +144,10 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     // AppleRunTimeReader().extract(bytes, _metadata, v)
                     return true
                 }else if (handlePrintIM(v, tagId)) {
-                    // let printIMDirectory = PrintIMDirectory()
-                    // printIMDirectory.setParent(v)
-                    // _metadata.addDirectory(printIMDirectory)
-                    // processPrintIM(printIMDirectory, tagOffset, reader, byteCount)
+                    let printIMDirectory = PrintIMDirectory()
+                    printIMDirectory.setParent(v)
+                    _metadata.addDirectory(printIMDirectory)
+                    processPrintIM(printIMDirectory, tagOffset, reader, byteCount)
                     return true
                 }else{
                     if (v.getClassName() == "OlympusMakernoteDirectory") {
@@ -227,13 +227,13 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                             v.addError("Error reading JpgFromRaw: " + e.message)
                         }
                     }
-                    // if (tagId == SonyType1MakernoteDirectory.TAG_9050B && v.getClassName() == "SonyType1MakernoteDirectory") {
-                    //     let bytes = reader.getBytes(tagOffset, byteCount)
-                    //     let directory = SonyTag9050bDirectory.read(bytes)
-                    //     directory.setParent(v)
-                    //     _metadata.addDirectory(directory)
-                    //     return true
-                    // }
+                    if (tagId == SonyType1MakernoteDirectory.TAG_9050B && v.getClassName() == "SonyType1MakernoteDirectory") {
+                        let bytes = reader.getBytes(tagOffset, byteCount)
+                        let directory = SonyTag9050bDirectory.read(bytes)
+                        directory.setParent(v)
+                        _metadata.addDirectory(directory)
+                        return true
+                    }
                     if (v.getClassName() == "NikonType2MakernoteDirectory") {
                         if (tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL || tagId == NikonType2MakernoteDirectory.TAG_PICTURE_CONTROL_2) {
                             if (byteCount == 58) {
@@ -387,8 +387,8 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 pushDirectory(SonyType6MakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 20, tiffHeaderOffset)
             } else if ("SIGMA\u{0000}\u{0000}\u{0000}" == firstEightChars || "FOVEON\u{0000}\u{0000}" == firstEightChars) {
-                // pushDirectory(SigmaMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 10, tiffHeaderOffset)
+                pushDirectory(SigmaMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 10, tiffHeaderOffset)
             } else if ("KDK" == firstThreeChars) {
                 reader.setMotorolaByteOrder(firstSevenChars == "KDK INFO")
                 var directory:KodakMakernoteDirectory = KodakMakernoteDirectory()
@@ -425,8 +425,8 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
             } else if ("KYOCERA" == firstSevenChars) {
                 // http://www.ozhiker.com/electronics/pjmt/jpeg_info/kyocera_mn.html
-                // pushDirectory(KyoceraMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 22, tiffHeaderOffset)
+                pushDirectory(KyoceraMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 22, tiffHeaderOffset)
             } else if ("LEICA" == firstFiveChars) {
                 reader.setMotorolaByteOrder(false)
 
@@ -442,15 +442,15 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     "LEICA\0\u{0005}\0" == firstEightChars ||
                     "LEICA\0\u{0006}\0" == firstEightChars ||
                     "LEICA\0\u{0007}\0" == firstEightChars){
-                    // pushDirectory(LeicaType5MakernoteDirectory())
-                    // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
+                    pushDirectory(LeicaType5MakernoteDirectory())
+                    TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
                 } else if (let Some(v) <- cameraMake && "Leica Camera AG" == v) {
-                    // pushDirectory(LeicaMakernoteDirectory())
-                    // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
+                    pushDirectory(LeicaMakernoteDirectory())
+                    TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
                 } else if (let Some(v) <- cameraMake && "LEICA" == v) {
                     // Some Leica cameras use Panasonic makernote tags
-                    // pushDirectory(PanasonicMakernoteDirectory())
-                    // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
+                    pushDirectory(PanasonicMakernoteDirectory())
+                    TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
                 } else {
                     return false
                 }
@@ -475,16 +475,16 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 // Observed for:
                 // - PENTAX Optio 330
                 // - PENTAX Optio 430
-                // pushDirectory(PentaxMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, makernoteOffset)
+                pushDirectory(PentaxMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, makernoteOffset)
            } else if ("KC" == firstTwoChars || "MINOL" == firstFiveChars || "MLY" == firstThreeChars || "+M+M+M+M" == firstEightChars) {
                // This Konica data is not understood.  Header identified in accordance with information at this site:
                // http://www.ozhiker.com/electronics/pjmt/jpeg_info/minolta_mn.html
                // TODO add support for minolta/konica cameras
-               //exifDirectory.addError("Unsupported Konica/Minolta data ignored.")
+            //    exifDirectory.addError("Unsupported Konica/Minolta data ignored.")
             } else if ("SANYO\0\\1\0" == firstEightChars) {
-                // pushDirectory(SanyoMakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
+                pushDirectory(SanyoMakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
             } else if (let Some(v) <- cameraMake && v.toAsciiLower().startsWith("ricoh")) {
                 if (firstTwoChars == "Rv" || firstThreeChars == "Rev") {
                     // This is a textual format, where the makernote bytes look like:
@@ -495,9 +495,9 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                     return false
                 } else if (firstFiveChars == "Ricoh") {
                     // Always in Motorola byte order
-                    // reader.setMotorolaByteOrder(true)
-                    // pushDirectory(RicohMakernoteDirectory())
-                    // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
+                    reader.setMotorolaByteOrder(true)
+                    pushDirectory(RicohMakernoteDirectory())
+                    TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
                 }
             } else if (firstTenChars == "Apple iOS\0") {
                 // Always in Motorola byte order
@@ -507,21 +507,21 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 14, makernoteOffset)
                 reader.setMotorolaByteOrder(orderBefore)
             } else if (reader.getUInt16(makernoteOffset) == 0xF101) {
-                // var directory:ReconyxHyperFireMakernoteDirectory = ReconyxHyperFireMakernoteDirectory()
-                // _metadata.addDirectory(directory)
-                // processReconyxHyperFireMakernote(directory, makernoteOffset, reader)
+                var directory:ReconyxHyperFireMakernoteDirectory = ReconyxHyperFireMakernoteDirectory()
+                _metadata.addDirectory(directory)
+                processReconyxHyperFireMakernote(directory, makernoteOffset, reader)
             } else if (firstNineChars == "RECONYXUF") {
-                // var directory:ReconyxUltraFireMakernoteDirectory = ReconyxUltraFireMakernoteDirectory()
-                // _metadata.addDirectory(directory)
-                // processReconyxUltraFireMakernote(directory, makernoteOffset, reader)
+                var directory:ReconyxUltraFireMakernoteDirectory = ReconyxUltraFireMakernoteDirectory()
+                _metadata.addDirectory(directory)
+                processReconyxUltraFireMakernote(directory, makernoteOffset, reader)
             } else if (firstNineChars == "RECONYXH2") {
-                // var directory:ReconyxHyperFire2MakernoteDirectory = ReconyxHyperFire2MakernoteDirectory()
-                // _metadata.addDirectory(directory)
-                // processReconyxHyperFire2Makernote(directory, makernoteOffset, reader)
+                var directory:ReconyxHyperFire2MakernoteDirectory = ReconyxHyperFire2MakernoteDirectory()
+                _metadata.addDirectory(directory)
+                processReconyxHyperFire2Makernote(directory, makernoteOffset, reader)
             } else if (let Some(v) <- cameraMake && "SAMSUNG" == v) {
                 // Only handles Type2 notes correctly. Others aren't implemented, and it's complex to determine which ones to use
-                // pushDirectory(SamsungType2MakernoteDirectory())
-                // TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
+                pushDirectory(SamsungType2MakernoteDirectory())
+                TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, tiffHeaderOffset)
             } else {
                 // The makernote is not comprehended by this library.
                 // If you are reading this and believe a particular camera's image should be processed, get in touch.
@@ -552,44 +552,44 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
         return false
     }
 
-    // private static func processPrintIM(directory: PrintIMDirectory, tagValueOffset: Int32, reader: RandomAccessReader, byteCount: Int32): Unit {
-    //     var resetByteOrder: ?Bool = None
-    //     if (byteCount == 0) {
-    //         directory.addError("Empty PrintIM data")
-    //         return
-    //     }
-    //     if (byteCount <= 15) {
-    //         directory.addError("Bad PrintIM data")
-    //         return
-    //     }
-    //     let header = reader.getString(tagValueOffset, 12, Charsets.UTF8)
-    //     if (!header.startsWith("PrintIM")) {
-    //         directory.addError("Invalid PrintIM header")
-    //         return
-    //     }
-    //     var num = reader.getUInt16(tagValueOffset + 14)
-    //     if (byteCount < 16 + num * 6) {
-    //         resetByteOrder = reader.isMotorolaByteOrder()
-    //         reader.setMotorolaByteOrder(!reader.isMotorolaByteOrder())
-    //         num = reader.getUInt16(tagValueOffset + 14)
-    //         if (byteCount < 16 + num * 6) {
-    //             directory.addError("Bad PrintIM size")
-    //             return
-    //         }
-    //     }
-    //     if (Int64(header.size) >= 12) {
-    //         directory.setObject(PrintIMDirectory.TagPrintImVersion, header[8..12])
-    //     }
-    //     for (n in 0..num) {
-    //         let pos = tagValueOffset + 16 + n * 6
-    //         let tag = reader.getUInt16(pos)
-    //         let val = reader.getUInt32(pos + 2)
-    //         directory.setObject(tag, val)
-    //     }
-    //     if (let Some(v) <- resetByteOrder) {
-    //         reader.setMotorolaByteOrder(v)
-    //     }
-    // }
+    private static func processPrintIM(directory: PrintIMDirectory, tagValueOffset: Int32, reader: RandomAccessReader, byteCount: Int32): Unit {
+        var resetByteOrder: ?Bool = None
+        if (byteCount == 0) {
+            directory.addError("Empty PrintIM data")
+            return
+        }
+        if (byteCount <= 15) {
+            directory.addError("Bad PrintIM data")
+            return
+        }
+        let header = reader.getString(tagValueOffset, 12, Charsets.UTF8)
+        if (!header.startsWith("PrintIM")) {
+            directory.addError("Invalid PrintIM header")
+            return
+        }
+        var num = reader.getUInt16(tagValueOffset + 14)
+        if (byteCount < 16 + num * 6) {
+            resetByteOrder = reader.isMotorolaByteOrder()
+            reader.setMotorolaByteOrder(!reader.isMotorolaByteOrder())
+            num = reader.getUInt16(tagValueOffset + 14)
+            if (byteCount < 16 + num * 6) {
+                directory.addError("Bad PrintIM size")
+                return
+            }
+        }
+        if (Int64(header.size) >= 12) {
+            directory.setObject(PrintIMDirectory.TAG_PRINT_IM_VERSION, header[8..12])
+        }
+        for (n in 0..num) {
+            let pos = tagValueOffset + 16 + n * 6
+            let tag = reader.getUInt16(pos)
+            let val = reader.getUInt32(pos + 2)
+            directory.setObject(tag, val)
+        }
+        if (let Some(v) <- resetByteOrder) {
+            reader.setMotorolaByteOrder(v)
+        }
+    }
 
     private static func processKodakMakernote(directory: KodakMakernoteDirectory, tagValueOffset: Int32, reader: RandomAccessReader): Unit {
         let dataOffset = tagValueOffset + 8
@@ -625,118 +625,118 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
         }
     }
 
-    // private static func processReconyxHyperFireMakernote(directory: ReconyxHyperFireMakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
-    //     directory.setObject(ReconyxHyperFireMakernoteDirectory.TAG_MAKERNOTE_VERSION, reader.getUInt16(makernoteOffset))
-    //     let major :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION)
-    //     let minor :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 2)
-    //     let revision :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 4)
-    //     let buildYear :String = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 6)
-    //     let buildDate :String = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 8)
-    //     let buildYearAndDate: String = (buildYear) + (buildDate)
-    //     var build: ?Int32 = None
-    //     try {
-    //         build = Int32.parse(buildYearAndDate)
-    //     } catch (e: IllegalArgumentException) {
-    //         build = 0
-    //     }
-    //     if (let Some(v) <- build) {
-    //         directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION, "${major}.${minor}.${revision}.${build}")
-    //     } else {
-    //         directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION,"${major}.${minor}.${revision}")
-    //         directory.addError("Error processing Reconyx HyperFire makernote data: build \'" + (buildYearAndDate) + "\' is not in the expected format and will be omitted from Firmware Version.")
-    //     }
-    //     directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_TRIGGER_MODE, "" + Rune(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_TRIGGER_MODE)).toString())
-    //     directory.setIntArray(ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE, [Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE)), Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE + 2))])
-    //     let eventNumberHigh :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER)
-    //     let eventNumberLow :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER + 2)
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER, (eventNumberHigh << 16) + eventNumberLow)
-    //     let seconds :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
-    //     let minutes :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
-    //     let hour :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
-    //     let month :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 6)
-    //     let day :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 8)
-    //     let year :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 10)
-    //     if ((seconds >= 0 && seconds < 60) && (minutes >= 0 && minutes < 60) && (hour >= 0 && hour < 24) && (month >= 1 && month < 13) && (day >= 1 && day < 32) && (year >= 1 && year <= 9999)) {
-    //         directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL,"${year}:${month}:${day} ${hour}:${minutes}:${seconds}")
-    //     } else {
-    //         directory.addError("Error processing Reconyx HyperFire makernote data: Date/Time Original " + year.toString() + "-" + month.toString() + "-" + day.toString() + " " + hour.toString() + ":" + minutes.toString() + ":" + seconds.toString() + " is not a valid date/time.")
-    //     }
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_MOON_PHASE, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_MOON_PHASE))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT, reader.getInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE, reader.getInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE))
-    //     directory.setStringValue(ReconyxHyperFireMakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int64(ReconyxHyperFireMakernoteDirectory.TAG_SERIAL_NUMBER), 28), Charsets.UTF_16LE))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_CONTRAST, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_CONTRAST))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_BRIGHTNESS, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_BRIGHTNESS))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_SHARPNESS, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SHARPNESS))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_SATURATION, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SATURATION))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_INFRARED_ILLUMINATOR, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_INFRARED_ILLUMINATOR))
-    //     directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_MOTION_SENSITIVITY, Int64(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_MOTION_SENSITIVITY)))
-    //     directory.setDouble(ReconyxHyperFireMakernoteDirectory.TAG_BATTERY_VOLTAGE, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_BATTERY_VOLTAGE)) / 1000.0)
-    //     directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, 44, Charsets.UTF_8))
-    // }
+    private static func processReconyxHyperFireMakernote(directory: ReconyxHyperFireMakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
+        directory.setObject(ReconyxHyperFireMakernoteDirectory.TAG_MAKERNOTE_VERSION, reader.getUInt16(makernoteOffset))
+        let major :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION)
+        let minor :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 2)
+        let revision :Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 4)
+        let buildYear :String = "${reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 6)}"
+        let buildDate :String = "${reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 8)}"
+        let buildYearAndDate: String = (buildYear) + (buildDate)
+        var build: ?Int32 = None
+        try {
+            build = Int32.parse(buildYearAndDate)
+        } catch (e: IllegalArgumentException) {
+            build = 0
+        }
+        if (let Some(v) <- build) {
+            directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION, "${major}.${minor}.${revision}.${build}")
+        } else {
+            directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION,"${major}.${minor}.${revision}")
+            directory.addError("Error processing Reconyx HyperFire makernote data: build \'" + (buildYearAndDate) + "\' is not in the expected format and will be omitted from Firmware Version.")
+        }
+        directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_TRIGGER_MODE, "" + Rune(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_TRIGGER_MODE)).toString())
+        directory.setIntArray(ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE, [Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE)), Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SEQUENCE + 2))])
+        let eventNumberHigh :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER)
+        let eventNumberLow :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER + 2)
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_EVENT_NUMBER, (eventNumberHigh << 16) + eventNumberLow)
+        let seconds :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
+        let minutes :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
+        let hour :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
+        let month :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 6)
+        let day :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 8)
+        let year :Int32  = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 10)
+        if ((seconds >= 0 && seconds < 60) && (minutes >= 0 && minutes < 60) && (hour >= 0 && hour < 24) && (month >= 1 && month < 13) && (day >= 1 && day < 32) && (year >= 1 && year <= 9999)) {
+            directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL,"${year}:${month}:${day} ${hour}:${minutes}:${seconds}")
+        } else {
+            directory.addError("Error processing Reconyx HyperFire makernote data: Date/Time Original " + year.toString() + "-" + month.toString() + "-" + day.toString() + " " + hour.toString() + ":" + minutes.toString() + ":" + seconds.toString() + " is not a valid date/time.")
+        }
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_MOON_PHASE, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_MOON_PHASE))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT)))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_AMBIENT_TEMPERATURE)))
+        directory.setStringValue(ReconyxHyperFireMakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int32(ReconyxHyperFireMakernoteDirectory.TAG_SERIAL_NUMBER), 28), Charsets.UTF16LE))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_CONTRAST, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_CONTRAST))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_BRIGHTNESS, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_BRIGHTNESS))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_SHARPNESS, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SHARPNESS))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_SATURATION, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_SATURATION))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_INFRARED_ILLUMINATOR, reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_INFRARED_ILLUMINATOR))
+        directory.setInt(ReconyxHyperFireMakernoteDirectory.TAG_MOTION_SENSITIVITY, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_MOTION_SENSITIVITY)))
+        directory.setDouble(ReconyxHyperFireMakernoteDirectory.TAG_BATTERY_VOLTAGE, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_BATTERY_VOLTAGE)) / 1000.0)
+        directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, 44, Charsets.UTF8))
+    }
 
-    // private static func processReconyxHyperFire2Makernote(directory: ReconyxHyperFire2MakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
-    //     let major:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION)
-    //     let minor:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 2)
-    //     let revision:String = reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 4)
-    //     let buildYear:String = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 6)
-    //     let buildDate:String = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 8)
-    //     let buildYearAndDate: String = (buildYear) + (buildDate)
-    //     var buildOp: ?Int32 = None
-    //     try {
-    //         buildOp = Int32.parse(buildYearAndDate)
-    //     } catch (e: TimeParseException) {
-    //         buildOp = None
-    //     }
-    //     if (let Some(build) <- buildOp) {
-    //         directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION, "${major}.${minor}.${revision}.${build}")
-    //     } else {
-    //         directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION,  "${major}.${minor}.${revision}")
-    //         directory.addError("Error processing Reconyx HyperFire 2 makernote data: build \'" + (buildYearAndDate) + "\' is not in the expected format and will be omitted from Firmware Version.")
-    //     }
-    //     directory.setIntArray(ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE, [Int64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE)), Int64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE + 2))])
-    //     let eventNumberHigh:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER)
-    //     let eventNumberLow:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER + 2)
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER, (shl(eventNumberHigh, 16)) + eventNumberLow)
-    //     let seconds:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
-    //     let minutes:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
-    //     let hour:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
-    //     let month:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 6)
-    //     let day:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 8)
-    //     let year:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 10)
-    //     if ((seconds >= 0 && seconds < 60) && (minutes >= 0 && minutes < 60) && (hour >= 0 && hour < 24) && (month >= 1 && month < 13) && (day >= 1 && day < 32) && (year >= 1 && year <= 9999)) {
-    //         directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL, "${year}/${month}/${day} ${hour}:${minutes}:${seconds}")
-    //     } else {
-    //         directory.addError("Error processing Reconyx HyperFire 2 makernote data: Date/Time Original " + year.toString() + "-" + month.toString() + "-" + day.toString() + " " + hour.toString() + ":" + minutes.toString() + ":" + seconds.toString() + " is not a valid date/time.")
-    //     }
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_MOON_PHASE, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_MOON_PHASE)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_CONTRAST, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_CONTRAST)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_BRIGHTNESS, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BRIGHTNESS)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_SHARPNESS, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SHARPNESS)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_SATURATION, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SATURATION)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_FLASH, Int32(reader.getByte(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FLASH)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_INFRARED, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_INFRARED)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_LIGHT, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_LIGHT)))
-    //     directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_MOTION_SENSITIVITY, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_MOTION_SENSITIVITY)))
-    //     directory.setDouble(ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE)) / 1000.0)
-    //     directory.setDouble(ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE_AVG, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE_AVG)) / 1000.0)
-    //     directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, 44, Charsets.UTF_8))
-    //     directory.setStringValue(ReconyxHyperFire2MakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int64(ReconyxHyperFire2MakernoteDirectory.TAG_SERIAL_NUMBER), 28), Charsets.UTF_16LE))
-    // }
+    private static func processReconyxHyperFire2Makernote(directory: ReconyxHyperFire2MakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
+        let major:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION)
+        let minor:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 2)
+        let revision:String = "${reader.getUInt16(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_FIRMWARE_VERSION + 4)}"
+        let buildYear:String = "${reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 6)}"
+        let buildDate:String = "${reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION + 8)}"
+        let buildYearAndDate: String = (buildYear) + (buildDate)
+        var buildOp: ?Int32 = None
+        try {
+            buildOp = Int32.parse(buildYearAndDate)
+        } catch (e: Exception) {
+            buildOp = None
+        }
+        if (let Some(build) <- buildOp) {
+            directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION, "${major}.${minor}.${revision}.${build}")
+        } else {
+            directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_FIRMWARE_VERSION,  "${major}.${minor}.${revision}")
+            directory.addError("Error processing Reconyx HyperFire 2 makernote data: build \'" + (buildYearAndDate) + "\' is not in the expected format and will be omitted from Firmware Version.")
+        }
+        directory.setIntArray(ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE, [Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE)), Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SEQUENCE + 2))])
+        let eventNumberHigh:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER)
+        let eventNumberLow:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER + 2)
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_EVENT_NUMBER, ((eventNumberHigh << 16)) + eventNumberLow)
+        let seconds:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
+        let minutes:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
+        let hour:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
+        let month:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 6)
+        let day:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 8)
+        let year:Int32 = reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 10)
+        if ((seconds >= 0 && seconds < 60) && (minutes >= 0 && minutes < 60) && (hour >= 0 && hour < 24) && (month >= 1 && month < 13) && (day >= 1 && day < 32) && (year >= 1 && year <= 9999)) {
+            directory.setString(ReconyxHyperFire2MakernoteDirectory.TAG_DATE_TIME_ORIGINAL, "${year}/${month}/${day} ${hour}:${minutes}:${seconds}")
+        } else {
+            directory.addError("Error processing Reconyx HyperFire 2 makernote data: Date/Time Original " + year.toString() + "-" + month.toString() + "-" + day.toString() + " " + hour.toString() + ":" + minutes.toString() + ":" + seconds.toString() + " is not a valid date/time.")
+        }
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_MOON_PHASE, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_MOON_PHASE)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE_FAHRENHEIT)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE, Int32(reader.getInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_TEMPERATURE)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_CONTRAST, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_CONTRAST)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_BRIGHTNESS, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BRIGHTNESS)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_SHARPNESS, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SHARPNESS)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_SATURATION, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_SATURATION)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_FLASH, Int32(reader.getByte(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_FLASH)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_INFRARED, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_INFRARED)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_LIGHT, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_AMBIENT_LIGHT)))
+        directory.setInt(ReconyxHyperFire2MakernoteDirectory.TAG_MOTION_SENSITIVITY, Int32(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_MOTION_SENSITIVITY)))
+        directory.setDouble(ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE)) / 1000.0)
+        directory.setDouble(ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE_AVG, Float64(reader.getUInt16(makernoteOffset + ReconyxHyperFire2MakernoteDirectory.TAG_BATTERY_VOLTAGE_AVG)) / 1000.0)
+        directory.setString(ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxHyperFireMakernoteDirectory.TAG_USER_LABEL, 44, Charsets.UTF8))
+        directory.setStringValue(ReconyxHyperFire2MakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int32(ReconyxHyperFire2MakernoteDirectory.TAG_SERIAL_NUMBER), 28), Charsets.UTF16LE))
+    }
 
-    // private static func processReconyxUltraFireMakernote(directory: ReconyxUltraFireMakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
-    //     directory.setString(ReconyxUltraFireMakernoteDirectory.TAG_LABEL, reader.getString(makernoteOffset, 9, Charsets.UTF_8))
-    //     directory.setInt(ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE, [Int64(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE)), Int64(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE + 1))])
-    //     let seconds = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
-    //     let minutes = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 1)
-    //     let hour = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
-    //     let day = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 3)
-    //     let month = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
-    //     directory.setInt(ReconyxUltraFireMakernoteDirectory.TAG_MOON_PHASE, Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_MOON_PHASE)))
-    //     directory.setInt(ReconyxUltraFireMakernoteDirectory.TAG_FLASH, Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_FLASH)))
-    //     directory.setStringValue(ReconyxUltraFireMakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int64(ReconyxUltraFireMakernoteDirectory.TAG_SERIAL_NUMBER), 14), Charsets.UTF_8))
-    //     directory.setString(ReconyxUltraFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_USER_LABEL, 20, Charsets.UTF_8))
-    // }
+    private static func processReconyxUltraFireMakernote(directory: ReconyxUltraFireMakernoteDirectory, makernoteOffset: Int32, reader: RandomAccessReader): Unit {
+        directory.setString(ReconyxUltraFireMakernoteDirectory.TAG_LABEL, reader.getString(makernoteOffset, 9, Charsets.UTF8))
+        directory.setIntArray(ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE, [Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE)), Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_SEQUENCE + 1))])
+        let seconds = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL)
+        let minutes = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 1)
+        let hour = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 2)
+        let day = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 3)
+        let month = reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_DATE_TIME_ORIGINAL + 4)
+        directory.setInt(ReconyxUltraFireMakernoteDirectory.TAG_MOON_PHASE, Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_MOON_PHASE)))
+        directory.setInt(ReconyxUltraFireMakernoteDirectory.TAG_FLASH, Int32(reader.getByte(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_FLASH)))
+        directory.setStringValue(ReconyxUltraFireMakernoteDirectory.TAG_SERIAL_NUMBER, StringValue(reader.getBytes(makernoteOffset + Int32(ReconyxUltraFireMakernoteDirectory.TAG_SERIAL_NUMBER), 14), Charsets.UTF8))
+        directory.setString(ReconyxUltraFireMakernoteDirectory.TAG_USER_LABEL, reader.getNullTerminatedString(makernoteOffset + ReconyxUltraFireMakernoteDirectory.TAG_USER_LABEL, 20, Charsets.UTF8))
+    }
 }

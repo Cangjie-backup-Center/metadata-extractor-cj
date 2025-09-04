@@ -566,7 +566,7 @@ public class OlympusMakernoteDescriptor <: TagDescriptor<OlympusMakernoteDirecto
 
     public func getSpecialModeDescription(): ?String {
         var obj = _directory.getObject(OlympusMakernoteDirectory.TAG_SPECIAL_MODE)
-        if(!(obj is Unit) && let Some(values) <- (obj  as Array<Int64>)){
+        if(!(obj is Unit) && let Some(values) <- (obj  as Array<Int32>)){
             if (Int64(values.size) < 1) {
                 return ""
             }

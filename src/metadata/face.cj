@@ -89,7 +89,8 @@ public class Face {
         return true
     }
 
-    public func hashCode(): Int32 {
+    @OverflowWrapping
+    public func hashCode(): Int64 {
         var result = _x;
         result = 31 * result + _y;
         result = 31 * result + _width;
@@ -100,7 +101,7 @@ public class Face {
         if(let Some(v) <- _age){
              result = 31 * result +  Int32(v.hashCode())
         }
-        return result;
+        return Int64(result)
     }
 
 

@@ -279,6 +279,10 @@ public abstract class RandomAccessReader {
         return String.fromUtf8(getNullTerminatedBytes(index, maxLengthBytes))
     }
 
+    public func getNullTerminatedString(index: Int32,maxLengthBytes: Int32, charset:Charset): String {
+        return OtherUtil.bytes2StringByChartSet(getNullTerminatedBytes(index, maxLengthBytes), charset)
+    }
+
     public func getNullTerminatedStringValue(index:Int32, maxLengthBytes:Int32, charset:Charset):StringValue{
         let bytes = getNullTerminatedBytes(index,maxLengthBytes)
         return StringValue(bytes, charset)

@@ -27,7 +27,7 @@ public abstract class DirectoryTiffHandler <: TiffHandler {
         }
     }
 
-    protected func pushDirectory(directory: Directory): Unit {
+    public func pushDirectory(directory: Directory): Unit {
         if (let Some(c)  <-  _currentDirectory) {
             _directoryStack.add(c)
             directory.setParent(c)

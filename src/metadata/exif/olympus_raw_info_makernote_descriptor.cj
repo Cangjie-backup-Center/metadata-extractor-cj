@@ -66,7 +66,7 @@ public class OlympusRawInfoMakernoteDescriptor <: TagDescriptor<OlympusRawInfoMa
 
     public func getOlympusLightSourceDescription(): ?String {
         if(let Some(value) <- _directory.getInteger(OlympusRawInfoMakernoteDirectory.TagLightSource)){
-            match (Int16(value)) {
+            match (value) {
                 case 0 => return "Unknown"
                 case 16 => return "Shade"
                 case 17 => return "Cloudy"
