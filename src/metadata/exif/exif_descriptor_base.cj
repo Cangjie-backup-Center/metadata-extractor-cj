@@ -898,7 +898,7 @@ public abstract class ExifDescriptorBase<Directory> <: TagDescriptor<Directory>{
                     case 4 => sb.append("Undefined")
                     case 5 => sb.append("Complex int")
                     case 6 => sb.append("Complex float")
-                    case _ => sb.append("Unknown (${value}")
+                    case _ => sb.append("Unknown (${value})")
                 }
             }
             return sb.toString()

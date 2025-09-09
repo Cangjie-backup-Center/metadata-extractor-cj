@@ -48,7 +48,7 @@ public class ReconyxHyperFireMakernoteDirectory <: Directory {
 
     private static let _tagNameMap = HashMap<Int32, String>()
 
-    static func initialize() {
+    static init() {
         _tagNameMap.add(TAG_MAKERNOTE_VERSION, "Makernote Version")
         _tagNameMap.add(TAG_FIRMWARE_VERSION, "Firmware Version")
         _tagNameMap.add(TAG_TRIGGER_MODE, "Trigger Mode")

@@ -148,8 +148,9 @@ public class Age {
         return true
     }
 
+    @OverflowWrapping
     public func hashCode(): Int64 {
-        var result: Int32 = _years
+        var result  = _years
         result = 31 * result + _months
         result = 31 * result + _days
         result = 31 * result + _hours
