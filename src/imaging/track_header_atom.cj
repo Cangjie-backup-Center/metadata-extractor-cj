@@ -6,10 +6,6 @@ package metadata_extractor4cj.imaging
 
 /**
  * Extracts rotation information only
- *
- * https://developer.apple.com/library/content/documentation/QuickTime/QTFF/QTFFChap2/qtff2.html#//apple_ref/doc/uid/TP40000939-CH204-SW34
- *
- * @author Ferenc Balogh
  */
 public class TrackHeaderAtom <: FullAtom {
     var matrix: Array<Int32> = Array<Int32>(9) { _ => 0 }

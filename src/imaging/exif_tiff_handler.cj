@@ -327,14 +327,12 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
         
         if ("OLYMP\u{0000}" == firstSixChars || "EPSON" ==  firstFiveChars || "AGFA" ==  firstFourChars) {
             // Olympus Makernote
-            // Epson and Agfa use Olympus makernote standard: http://www.ozhiker.com/electronics/pjmt/jpeg_info/
             pushDirectory(OlympusMakernoteDirectory())
             TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
         } else {
             if ("OLYMPUS\u{0000}II" == firstTenChars) {
             // Olympus Makernote (alternate)
             // Note that data is relative to the beginning of the makernote
-            // http://exiv2.org/makernote.html
             pushDirectory(OlympusMakernoteDirectory())
             TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, makernoteOffset)
             } else if (let Some(v) <- cameraMake && v.toAsciiUpper().startsWith("MINOLTA")) {
@@ -424,7 +422,6 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 pushDirectory(FujifilmMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
             } else if ("KYOCERA" == firstSevenChars) {
-                // http://www.ozhiker.com/electronics/pjmt/jpeg_info/kyocera_mn.html
                 pushDirectory(KyoceraMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 22, tiffHeaderOffset)
             } else if ("LEICA" == firstFiveChars) {
@@ -457,7 +454,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
             } else if ("Panasonic\u{0000}\u{0000}\u{0000}" == firstTwelveChars) {
                 // NON-Standard TIFF IFD Data using Panasonic Tags. There is no Next-IFD pointer after the IFD
                 // Offsets are relative to the start of the TIFF header at the beginning of the EXIF segment
-                // more information here: http://www.ozhiker.com/electronics/pjmt/jpeg_info/panasonic_mn.html
+                
                 pushDirectory(PanasonicMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, tiffHeaderOffset)
             } else if ("AOC\u{0000}" == firstFourChars) {
@@ -479,7 +476,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset, makernoteOffset)
            } else if ("KC" == firstTwoChars || "MINOL" == firstFiveChars || "MLY" == firstThreeChars || "+M+M+M+M" == firstEightChars) {
                // This Konica data is not understood.  Header identified in accordance with information at this site:
-               // http://www.ozhiker.com/electronics/pjmt/jpeg_info/minolta_mn.html
+               
                // TODO add support for minolta/konica cameras
             //    exifDirectory.addError("Unsupported Konica/Minolta data ignored.")
             } else if ("SANYO\0\\1\0" == firstEightChars) {

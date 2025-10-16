@@ -83,7 +83,7 @@ public class WavDirectory <: Directory {
         _tagNameMap.add(TAG_COPYRIGHT, "Copyright")
         _tagNameMap.add(TAG_SOFTWARE, "Software")
         _tagNameMap.add(TAG_DURATION, "Duration")
-        // Audio encoding tags from http://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/RIFF.html#AudioEncoding
+
         _audioEncodingMap.add(0x1, "Microsoft PCM");
         _audioEncodingMap.add(0x2, "Microsoft ADPCM");
         _audioEncodingMap.add(0x3, "Microsoft IEEE float");

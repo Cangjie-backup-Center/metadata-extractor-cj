@@ -5,7 +5,7 @@ package metadata_extractor4cj.metadata.quicktime
 
 
 /**
- * @author Payton Garland
+ * 
  */
 public class QuickTimeDataHandler <: QuickTimeMetadataHandler {
     private var currentIndex : Int32 = 0

@@ -5,7 +5,7 @@ package metadata_extractor4cj.imaging
 
 
 /**
- * @author Payton Garland
+ * 
  */
 public class PhotoshopTiffHandler <: ExifTiffHandler {
     private static let TAG_PAGE_MAKER_EXTENSION = 0x014A

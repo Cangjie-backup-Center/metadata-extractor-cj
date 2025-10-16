@@ -4,7 +4,7 @@
 package metadata_extractor4cj.metadata.quicktime
 
 /**
- * @author Payton Garland
+ * 
  */
 public open class QuickTimeDirectory <: Directory {
 

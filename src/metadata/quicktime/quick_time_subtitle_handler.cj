@@ -3,10 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-
-/**
- * @author Payton Garland
- */
 public class QuickTimeSubtitleHandler <: QuickTimeMediaHandler<QuickTimeSubtitleDirectory> {
     
     public override func getClassName(): String { return "QuickTimeSubtitleHandler" }

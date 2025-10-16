@@ -3,12 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-
-/**
- * https://developer.apple.com/library/content/documentation/QuickTime/QTFF/QTFFChap3/qtff3.html#//apple_ref/doc/uid/TP40000939-CH205-BBCBEAGJ
- *
- * @author Payton Garland
- */
 public class TimecodeInformationMediaAtom <: FullAtom {
     var textFont: Int32 = 0
 

@@ -5,7 +5,6 @@ package metadata_extractor4cj.imaging
 
 /**
  *
- * @author PerB
  */
 public class CanonThumbnailAtom <: Atom {
     private var dateTime: ?String = ""

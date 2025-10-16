@@ -2,10 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package metadata_extractor4cj.metadata.quicktime
-/**
- * https://developer.apple.com/library/content/documentation/QuickTime/QTFF/QTFFChap1/qtff1.html#//apple_ref/doc/uid/TP40000939-CH203-38190
- *
- */
+
 public open class Atom {
     public var size: Int64 = 0
 

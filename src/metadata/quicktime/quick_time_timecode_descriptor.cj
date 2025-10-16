@@ -3,9 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-/**
- * @author Payton Garland
- */
 public class QuickTimeTimecodeDescriptor <: QuickTimeDescriptor {
     public init(directory: QuickTimeDirectory) {
         super(directory)

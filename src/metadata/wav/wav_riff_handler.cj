@@ -14,9 +14,6 @@ package metadata_extractor4cj.metadata.wav
  *     <li><code>"data"</code>: duration</li>
  * </ul>
  *
- * Sources: http://www.neurophys.wisc.edu/auditory/riff-format.txt
- *          http://www-mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/WAVE.html
- *          http://wiki.audacityteam.org/wiki/WAV
  *
  */
 public class WavRiffHandler <: RiffHandler {

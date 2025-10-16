@@ -3,12 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-
-/**
- * https://developer.apple.com/library/content/documentation/QuickTime/QTFF/QTFFChap2/qtff2.html#//apple_ref/doc/uid/TP40000939-CH204-BBCGFJII
- *
- * @author Payton Garland
- */
 public class TimeToSampleAtom <: FullAtom {
     private let entries: ArrayList<TimeToSampleAtom_Entry>
 

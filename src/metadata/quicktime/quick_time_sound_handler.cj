@@ -5,7 +5,7 @@ package metadata_extractor4cj.metadata.quicktime
 
 
 /**
- * @author Payton Garland
+ * 
  */
 public class QuickTimeSoundHandler <: QuickTimeMediaHandler<QuickTimeSoundDirectory> {
     

@@ -12,7 +12,7 @@ package metadata_extractor4cj.metadata.photoshop
  *   <li>Unlinked knot</li>
  * </ul>
  *
- * @author Payton Garland
+ * 
  */
 public class Knot {
     private let _points = Array<Float64>(6) { _ => 0.0 }
