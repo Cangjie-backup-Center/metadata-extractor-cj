@@ -4,12 +4,6 @@
 package metadata_extractor4cj.imaging
 /**
  * Reader for JFIF data, found in the APP0 JPEG segment.
- *
- * <ul>
- *   <li>http://en.wikipedia.org/wiki/JPEG_File_Interchange_Format</li>
- *   <li>http://www.w3.org/Graphics/JPEG/jfif3.pdf</li>
- * </ul>
- *
  */
 public class JfifReader <: JpegSegmentMetadataReader & MetadataReader {
 

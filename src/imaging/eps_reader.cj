@@ -17,7 +17,6 @@ package metadata_extractor4cj.imaging
  * EPS comments are retrieved from EPS directory.  Photoshop, ICC Profile, and XMP processing
  * is passed to their respective reader.
  * <p/>
- * EPS Constraints (Source: https://www-cdf.fnal.gov/offline/PostScript/5001.PDF pg.18):
  * <ul>
  *     <li>Max line length is 255 characters</li>
  *     <li>Lines end with a CR(0xD) or LF(0xA) character (or both, in practice)</li>

@@ -239,7 +239,6 @@ public class OlympusMakernoteDirectory <: Directory {
      *
      *
      * Converted from Exiftool version 10.33 created by Phil Harvey
-     * http://www.sno.phy.queensu.ca/~phil/exiftool/
      * lib\Image\ExifTool\Olympus.pm
      */
     static let OlympusCameraTypes = HashMap<String, String>()

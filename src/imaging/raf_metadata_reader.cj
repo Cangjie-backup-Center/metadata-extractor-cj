@@ -7,7 +7,6 @@ package metadata_extractor4cj.imaging
 /**
  * Obtains metadata from RAF (Fujifilm camera raw) image files.
  *
- * @author TSGames https://github.com/TSGames
  */
 public class RafMetadataReader {
     public static func readMetadata(file: File): Metadata {

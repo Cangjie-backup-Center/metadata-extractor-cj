@@ -3,12 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-
-/**
- * https://developer.apple.com/library/content/documentation/QuickTime/QTFF/QTFFChap3/qtff3.html#//apple_ref/doc/uid/TP40000939-CH205-57445
- *
- * @author Payton Garland
- */
 public class MusicSampleDescriptionAtom <: SampleDescriptionAtom<MusicSampleDescriptionAtom_MusicSampleDescription> {
     public init(reader: SequentialReader, atom: Atom) {
         super(reader, atom)

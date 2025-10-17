@@ -3,10 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-
-/**
- * @author Payton Garland
- */
 public class QuickTimeVideoDirectory <: QuickTimeMediaDirectory {
 
     private static let _class_Name = "QuickTimeVideoDirectory"

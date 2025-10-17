@@ -13,8 +13,6 @@ import std.collection.*
 
 /**
  * Decodes IPTC binary data, populating a {@link Metadata} object with tag values in an {@link IptcDirectory}.
- * <p>
- * http://www.iptc.org/std/IIM/4.1/specification/IIMV4.1.pdf
  *
  */
 public class IptcReader <: JpegSegmentMetadataReader {

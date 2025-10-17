@@ -3,9 +3,6 @@
  */
 package metadata_extractor4cj.metadata.quicktime
 
-/**
- * 
- */
 public class QuickTimeVideoDescriptor <: QuickTimeDescriptor {
     public init(directory: QuickTimeVideoDirectory) {
         super(directory)

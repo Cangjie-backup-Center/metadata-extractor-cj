@@ -4,7 +4,7 @@
 package metadata_extractor4cj.imaging
 
 /**
- * @author Payton Garland
+ * 
  */
 public class HeifPictureHandler <: HeifHandler<HeifDirectory> {
     private static let boxesCanProcess: Set<String> = HashSet<String>([
