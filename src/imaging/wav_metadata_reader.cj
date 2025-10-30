@@ -11,14 +11,8 @@ package metadata_extractor4cj.imaging
 public class WavMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let dataArray:Array<Byte> = readToEnd(file)
-        let inputStream:ByteBuffer = ByteBuffer(dataArray)
-        var metadata = Metadata()
-        try {
-            metadata = readMetadata(inputStream)
-        } finally {
-            file.close()
-        }
+        let metadata = Metadata()
+        RiffReader().processRiff(StreamReader(file), WavRiffHandler(metadata))
         FileSystemMetadataReader().read(file, metadata)
         return metadata
     }

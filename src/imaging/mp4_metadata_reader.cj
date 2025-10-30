@@ -6,17 +6,17 @@ package metadata_extractor4cj.imaging
 public class Mp4MetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        var metadata = Metadata()
-        try {
+        try{
+            var metadata : Metadata = Metadata()
             Mp4Reader.extract(file, Mp4BoxHandler(metadata))
-        }finally {
+            FileSystemMetadataReader().read(file, metadata);
+            return metadata
+        }finally{
             file.close()
         }
-        FileSystemMetadataReader().read(file, metadata);
-        return metadata
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         var metadata : Metadata = Metadata()
         Mp4Reader.extract(inputStream, Mp4BoxHandler(metadata))
         return metadata

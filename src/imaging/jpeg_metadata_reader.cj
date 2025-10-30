@@ -36,14 +36,13 @@ public class JpegMetadataReader {
     }
 
     public static func readMetadata(file: File,readers: Array<JpegSegmentMetadataReader>): Metadata {
-        let metadata: Metadata
-        var byteBuffer: ByteBuffer = ByteBuffer(File.readFrom(file.info.path))
+        let metadata = Metadata()
         try {
-            metadata = readMetadata(byteBuffer, readers)
+            process(metadata, file, readers)
+            FileSystemMetadataReader().read(file, metadata)
         } finally {
             file.close()
         }
-        FileSystemMetadataReader().read(file, metadata)
         return metadata
     }
 
@@ -67,6 +66,21 @@ public class JpegMetadataReader {
             }
         }
         let segmentData = JpegSegmentReader.readSegments(StreamReader(byteBuffer), segmentTypes.toArray())
+        processJpegSegmentData(metadata, tempreaders, segmentData)
+    }
+
+    public static func process(metadata: Metadata,file: File,readers: Array<JpegSegmentMetadataReader>): Unit {
+        var tempreaders = readers
+        if (tempreaders.size== 0){
+            tempreaders = ALL_READERS
+        }
+        let segmentTypes: ArrayList<JpegSegmentType> = ArrayList<JpegSegmentType>()
+        for (reader in tempreaders) {
+            for (jpegSegmentType in reader.getSegmentTypes()) {
+                segmentTypes.add(jpegSegmentType)
+            }
+        }
+        let segmentData = JpegSegmentReader.readSegments(StreamReader(file), segmentTypes.toArray())
         processJpegSegmentData(metadata, tempreaders, segmentData)
     }
 

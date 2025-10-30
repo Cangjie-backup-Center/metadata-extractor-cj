@@ -28,18 +28,41 @@ public class ImageMetadataReader {
      * @throws ImageProcessingException for general processing errors.
      */
     public static func readMetadata(file: File): Metadata {
-        let arr = Array<Byte>(file.length, repeat: 0)
-        file.read(arr)
-        let byteBuffer:ByteBuffer = ByteBuffer()
-        byteBuffer.write(arr)
-        let metadata: Metadata
+        let fileType = FileTypeDetector.detectFileType(file)
+        var metadata: Metadata = Metadata()
         try {
-            metadata = readMetadata(byteBuffer,file.length)
-        } finally {
-            file.close()
-        }
+            var fileTypeName = fileType.getName()
+            match (fileTypeName) {
+                case "JPEG" => metadata = JpegMetadataReader.readMetadata(file)
+                case "PNG" => metadata = PngMetadataReader.readMetadata(file)
+                case "MP3" => metadata = Mp3MetadataReader.readMetadata(file)
+                case "BMP" => metadata = BmpMetadataReader.readMetadata(file)
+                case "GIF" => metadata = GifMetadataReader.readMetadata(file)
+                case "MP4" => metadata = Mp4MetadataReader.readMetadata(file)
+                case "AVI" => metadata = AviMetadataReader.readMetadata(file)
+                case "PCX" => metadata = PcxMetadataReader.readMetadata(file)
+                case "WebP" => metadata = WebpMetadataReader.readMetadata(file) 
+                case "ICO" => metadata = IcoMetadataReader.readMetadata(file)
+                case "Psd" => metadata = PsdMetadataReader.readMetadata(file)
+                case "EPS" => metadata = EpsMetadataReader.readMetadata(file)
+                case "MOV" => metadata = QuickTimeMetadataReader.readMetadata(file)
+                case "Raf" => metadata = RafMetadataReader.readMetadata(file)
+                case "HEIF" => metadata = HeifMetadataReader.readMetadata(file)
+                case "Tiff" | "Arw" | "Cr2" | "Nef" | "Orf" | "Rw2"
+                    => metadata =  TiffMetadataReader.readMetadata(RandomAccessStreamReader(file, RandomAccessStreamReader.DEFAULT_CHUNK_LENGTH, -1))
+                case "Wav" => metadata =  WavMetadataReader.readMetadata(file)
+                case "Unknown" => throw ImageProcessingException("File format could not be determined")
+                case _ => return Metadata()
+            }
+	metadata.addDirectory(FileTypeDirectory(fileType))
         FileSystemMetadataReader().read(file, metadata)
         return metadata
+        } finally {
+            if(!file.isClosed()){
+                file.close()
+            }
+        }
+
     }
     /**
      * Reads metadata from an {@link InputStream}.

@@ -10,17 +10,17 @@ package metadata_extractor4cj.imaging
 public class EpsMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let metadata = Metadata()
-        let stream: InputStream =  BufferedInputStream(file,file.length)
-        try {
-            EpsReader().extract(stream, metadata)
-        } finally {
+        try{
+            let metadata = Metadata()
+            EpsReader().extract(file, metadata)
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }finally{
+            file.close()
         }
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         EpsReader().extract(inputStream, metadata)
         return metadata

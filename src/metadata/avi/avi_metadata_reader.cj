@@ -6,13 +6,17 @@ package metadata_extractor4cj.metadata.avi
 public class AviMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let input: InputStream = file
-        var metadata = readMetadata(input)
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
+        try{
+            let metadata = Metadata()
+            RiffReader().processRiff(StreamReader(file), AviRiffHandler(metadata))
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }finally{
+            file.close()
+        }
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         RiffReader().processRiff(StreamReader(inputStream), AviRiffHandler(metadata))
         return metadata

@@ -10,17 +10,17 @@ package metadata_extractor4cj.imaging
 public class PsdMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let inputStream: InputStream =  BufferedInputStream(file,file.length)
-        try {
-            let metadata = readMetadata(inputStream)
+        try{
+            let metadata = Metadata()
+            PsdReader().extract(StreamReader(file), metadata)
             FileSystemMetadataReader().read(file,metadata)
             return metadata
-        } finally {
+        }finally{
             file.close()
         }
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         PsdReader().extract(StreamReader(inputStream), metadata)
         return metadata

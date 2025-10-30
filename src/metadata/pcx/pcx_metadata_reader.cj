@@ -6,13 +6,17 @@ package metadata_extractor4cj.metadata.pcx
 public class PcxMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let input: InputStream = file
-        var metadata = readMetadata(input)
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
+        try{
+            let metadata = Metadata()
+            PcxReader().extract(StreamReader(file), metadata)
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }finally{
+            file.close()
+        }
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         PcxReader().extract(StreamReader(inputStream), metadata)
         return metadata

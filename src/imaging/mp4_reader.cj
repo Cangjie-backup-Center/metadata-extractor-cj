@@ -7,8 +7,15 @@ package metadata_extractor4cj.imaging
  */
 public class Mp4Reader {
 
-    public static func extract(inputStream: InputStream, handler: IMp4Handler): Unit {
+    public static func extract(inputStream: ByteBuffer, handler: IMp4Handler): Unit {
         let reader = StreamReader(inputStream)
+        reader.setMotorolaByteOrder(true)
+        let context = Mp4Context()
+        processBoxes(reader, -1, handler, context)
+    }
+
+    public static func extract(file: File, handler: IMp4Handler): Unit {
+        let reader = StreamReader(file)
         reader.setMotorolaByteOrder(true)
         let context = Mp4Context()
         processBoxes(reader, -1, handler, context)
