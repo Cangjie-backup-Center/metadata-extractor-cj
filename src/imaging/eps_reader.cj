@@ -39,9 +39,8 @@ public class EpsReader {
      * @param metadata Metadata to add directory to and extracted data
      */
      @OverflowWrapping
-    public func extract(inputStream: InputStream, metadata: Metadata): Unit {
-        let bufferedInputStream = BufferedInputStream(inputStream)
-        let reader = RandomAccessStreamReader(bufferedInputStream)
+    public func extract(inputStream: ByteBuffer, metadata: Metadata): Unit {
+        let reader = RandomAccessStreamReader(inputStream)
         let directory = EpsDirectory()
         metadata.addDirectory(directory)
         match (reader.getInt32(0)) {
@@ -70,8 +69,45 @@ public class EpsReader {
                 }
                 extract(directory, metadata, SequentialByteArrayReader(reader.getBytes(postScriptOffset, postScriptLength)))
             case 622940243 => 
-                bufferedInputStream.reset(inputStream)
-                extract(directory, metadata, StreamReader(bufferedInputStream))
+                inputStream.seek(SeekPosition.Begin(0))
+                extract(directory, metadata, StreamReader(inputStream))
+            case _ => directory.addError("File type not supported.")
+        }
+    }
+
+    @OverflowWrapping
+    public func extract(file: File, metadata: Metadata): Unit {
+        let reader = RandomAccessStreamReader(file)
+        let directory = EpsDirectory()
+        metadata.addDirectory(directory)
+        match (reader.getInt32(0)) {
+            case -976170042 =>
+                reader.setMotorolaByteOrder(false)
+                let postScriptOffset = reader.getInt32(4)
+                let postScriptLength = reader.getInt32(8)
+                let wmfOffset = reader.getInt32(12)
+                let wmfSize = reader.getInt32(16)
+                let tifOffset = reader.getInt32(20)
+                let tifSize = reader.getInt32(24)
+                if (tifSize != 0) {
+                    directory.setInt(EpsDirectory.TAG_TIFF_PREVIEW_SIZE, tifSize)
+                    directory.setInt(EpsDirectory.TAG_TIFF_PREVIEW_OFFSET, tifOffset)
+                    try {
+                        let byteArrayReader = ByteArrayReader(reader.getBytes(tifOffset, tifSize))
+                        TiffReader().processTiff(byteArrayReader, PhotoshopTiffHandler(metadata, None), 0)
+                    } catch (ex: TiffProcessingException) {
+                        directory.addError("Unable to process TIFF data: " + ex.message)
+                    }
+                } else {
+                    if (wmfSize != 0) {
+                        directory.setInt(EpsDirectory.TAG_WMF_PREVIEW_SIZE, wmfSize)
+                        directory.setInt(EpsDirectory.TAG_WMF_PREVIEW_OFFSET, wmfOffset)
+                    }
+                }
+                extract(directory, metadata, SequentialByteArrayReader(reader.getBytes(postScriptOffset, postScriptLength)))
+            case 622940243 => 
+                file.seek(SeekPosition.Begin(0))
+                extract(directory, metadata, StreamReader(file))
             case _ => directory.addError("File type not supported.")
         }
     }

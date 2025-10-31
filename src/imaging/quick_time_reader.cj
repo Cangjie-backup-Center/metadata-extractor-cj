@@ -6,7 +6,14 @@ package metadata_extractor4cj.imaging
 
 public class QuickTimeReader {
 
-    public static func extract(inputStream: InputStream, handler: IQuickTimeHandler): Unit {
+    public static func extract(file: File, handler: IQuickTimeHandler): Unit {
+        let reader = StreamReader(file)
+        reader.setMotorolaByteOrder(true)
+        let context = QuickTimeContext()
+        processAtoms(reader, -1, handler, context)
+    }
+
+    public static func extract(inputStream: ByteBuffer, handler: IQuickTimeHandler): Unit {
         let reader = StreamReader(inputStream)
         reader.setMotorolaByteOrder(true)
         let context = QuickTimeContext()

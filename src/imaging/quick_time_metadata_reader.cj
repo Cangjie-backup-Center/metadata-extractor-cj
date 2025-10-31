@@ -7,17 +7,16 @@ package metadata_extractor4cj.imaging
 public class QuickTimeMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-       let dataArray:Array<Byte> = readToEnd(file)
-       let inputStream:ByteBuffer = ByteBuffer(dataArray)
-        try {
-            let metadata = readMetadata(inputStream)
+        try{
+            let metadata = Metadata()
+            QuickTimeReader.extract(file, QuickTimeAtomHandler(metadata))
             return metadata
-        } finally {
-            
+        }finally{
+            file.close()
         }
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         QuickTimeReader.extract(inputStream, QuickTimeAtomHandler(metadata))
         return metadata

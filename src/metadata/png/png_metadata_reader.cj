@@ -40,16 +40,21 @@ public class PngMetadataReader {
     ])
 
     public static func readMetadata(file: File): Metadata {
-        let dataArray:Array<Byte> = readToEnd(file)
-        let inputStream:ByteBuffer = ByteBuffer(dataArray)
-        var metadata = Metadata()
-        try {
-            metadata = readMetadata(inputStream)
-        } finally {
+        try{
+            var chunks = PngChunkReader().extract(StreamReader(file), _desiredChunkTypes)
+            var metadata = Metadata()
+            for (chunk in chunks) {
+                try {
+                    processChunk(metadata, chunk)
+                } catch (e: Exception) {
+                    metadata.addDirectory(ErrorDirectory("Exception reading PNG chunk: " + e.message))
+                }
+            }
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }finally{
             file.close()
         }
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
     }
 
     public static func readMetadata(inputStream: ByteBuffer): Metadata {

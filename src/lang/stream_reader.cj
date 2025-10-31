@@ -8,8 +8,7 @@ import std.convert.*
 
 
 /**
- *
- * 
+ * 自定义流，skip仅适用Bytebuffer和File，其他类型不支持，具备磁盘随机读和内存零拷贝优点
  */
 public class StreamReader <: SequentialReader {
     public let _stream: InputStream
@@ -104,25 +103,32 @@ public class StreamReader <: SequentialReader {
         return skippedTotal
     }
 
-    func skip(input: InputStream, numToSkip: Int64): Int64 {
-        let skipArr = Array<UInt8>(8192, repeat: 0)
-        var readed = 0
-        if (numToSkip > 8192) {
-            for (_ in 0..numToSkip/8192) {
-                let read = input.read(skipArr)
-                if (read < 8192) {
-                    return read + readed
-                }
-                readed += read
-            }
-            let size = numToSkip - 8192 * (numToSkip/8192)
-            if (size == 0) {
-                return readed
-            }
-            return readed + input.read(skipArr[0..size])
-        } else if (numToSkip <= 0) {
-            return numToSkip
+    func skip(inputOri: InputStream, numToSkip: Int64): Int64 {
+        if (numToSkip <= 0) {
+            return 0
         }
-        return input.read(skipArr[0..numToSkip])
+        match (inputOri) {
+            case input: ByteBuffer => 
+                let remainingData = input.bytes().size
+                if (remainingData <= 0) {
+                    return 0
+                }
+                let actualSkip = min(numToSkip, remainingData)
+                input.seek(SeekPosition.Current(actualSkip))
+                return actualSkip
+            
+            case input: File => 
+                let remainingData = input.length - input.position
+                if (remainingData <= 0) {
+                    return 0
+                }
+                let actualSkip = min(numToSkip, remainingData)
+                input.seek(SeekPosition.Current(actualSkip))
+                return actualSkip
+            
+            case _ => 
+                return 0
+        
+        }
     }
 }

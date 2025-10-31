@@ -85,4 +85,31 @@ public class FileTypeDetector {
         }
         return FileType.Unknown
     }
+
+    public static func detectFileType(byteBuffer: File): FileType {
+        let bytes = Array<UInt8>(_bytesNeeded, repeat: 0)
+        var offset = 0
+        var count = _bytesNeeded
+        while (count != 0) {
+            let bytesRead = byteBuffer.read(bytes)
+            if (bytesRead == 0) {
+                break
+            }
+            count -= bytesRead
+            offset += bytesRead
+        }
+        byteBuffer.seek(SeekPosition.Begin(0))
+        var fileType = _root.find(bytes, 0, offset)
+        if(!refEq(fileType, FileType.Unknown)){
+            return fileType
+        }
+
+        for(checker in _fixedCheckers){
+            fileType = checker.checkType(bytes)
+            if(!refEq(fileType, FileType.Unknown)){
+                return fileType
+            }
+        }
+        return FileType.Unknown
+    }
 }

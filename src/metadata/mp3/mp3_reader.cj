@@ -7,14 +7,24 @@ import metadata_extractor4cj.lang.*
 
 public class Mp3Reader {
 
-    public func extract(inputStream: InputStream, metadata: Metadata): Unit {
-
+    public func extract(inputStream: ByteBuffer, metadata: Metadata): Unit{
         var directory: Mp3Directory = Mp3Directory()
         metadata.addDirectory(directory)
+        var reader = StreamReader(inputStream)
+        process(reader,metadata)
+    }
 
+    public func extract(file: File, metadata: Metadata): Unit{
+        var directory: Mp3Directory = Mp3Directory()
+        metadata.addDirectory(directory)
+        var reader = StreamReader(file)
+        process(reader,metadata)
+    }
+    
+    public func process(reader: StreamReader, metadata: Metadata): Unit {
+        var directory: Mp3Directory = Mp3Directory()
+        metadata.addDirectory(directory)
         try {
-            var reader = StreamReader(inputStream)
-
             var header: Int32 = reader.getInt32()
             // ID: MPEG-2.5, MPEG-2, or MPEG-1
             var id: Int32 = 0

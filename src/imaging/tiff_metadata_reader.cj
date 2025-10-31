@@ -15,10 +15,10 @@ public class TiffMetadataReader {
         var metadata:Metadata
         try {
             metadata = readMetadata(RandomAccessFileReader(file))
+            FileSystemMetadataReader().read(file, metadata);
         } finally {
             file.close()
         }
-        FileSystemMetadataReader().read(file, metadata);
         return metadata
     }
 

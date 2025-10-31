@@ -7,13 +7,17 @@ package metadata_extractor4cj.metadata.bmp
 public class BmpMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let input: InputStream = file
-        var metadata = readMetadata(input)
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
+        try{
+            let metadata = Metadata()
+            BmpReader().extract(StreamReader(file), metadata)
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }finally{
+            file.close()
+        }
     }
 
-    public static func readMetadata(inputStream: InputStream): Metadata {
+    public static func readMetadata(inputStream: ByteBuffer): Metadata {
         let metadata = Metadata()
         BmpReader().extract(StreamReader(inputStream), metadata)
         return metadata
