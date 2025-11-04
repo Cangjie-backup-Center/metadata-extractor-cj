@@ -8,15 +8,11 @@ import metadata_extractor4cj.lang.*
 public class Mp3Reader {
 
     public func extract(inputStream: ByteBuffer, metadata: Metadata): Unit{
-        var directory: Mp3Directory = Mp3Directory()
-        metadata.addDirectory(directory)
         var reader = StreamReader(inputStream)
         process(reader,metadata)
     }
 
     public func extract(file: File, metadata: Metadata): Unit{
-        var directory: Mp3Directory = Mp3Directory()
-        metadata.addDirectory(directory)
         var reader = StreamReader(file)
         process(reader,metadata)
     }

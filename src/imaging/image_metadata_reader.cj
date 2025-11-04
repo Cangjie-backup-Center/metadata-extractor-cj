@@ -54,8 +54,7 @@ public class ImageMetadataReader {
                 case "Unknown" => throw ImageProcessingException("File format could not be determined")
                 case _ => return Metadata()
             }
-	metadata.addDirectory(FileTypeDirectory(fileType))
-        FileSystemMetadataReader().read(file, metadata)
+        metadata.addDirectory(FileTypeDirectory(fileType))
         return metadata
         } finally {
             if(!file.isClosed()){

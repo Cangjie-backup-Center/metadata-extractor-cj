@@ -127,7 +127,7 @@ public class PngMetadataReader {
             if (compressionMethod == 0) {
                 var bytesLeft = bytes.size - (profileNameBytes.size + 1 + 1)
                 var compressedProfile = reader.getBytes(Int32(bytesLeft))
-                let result: ArrayList<UInt8> = Zlib.uncompress(compressedProfile, wrap: ZLIB)
+                let result: ArrayList<UInt8> = ArrayList.of(Zlib.uncompress(compressedProfile, wrap:ZlibType.ZLIB))
                 let byteBuffer = ByteBuffer()
                 byteBuffer.write(result.toArray())
                 var inflateStream = BufferedInputStream(byteBuffer)
