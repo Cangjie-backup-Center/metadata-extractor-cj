@@ -1,6 +1,6 @@
 version = 0
 
 [requires]
-  metadata_extractor4cj = {git = "https://gitcode.com/Cangjie-TPC/metadata-extractor-cj.git", commitId = "6b908b6ca62036d25550584c9536aa9d7469a563", branch = "develop_UI"}
+  metadata_extractor4cj = {git = "https://gitcode.com/Cangjie-TPC/metadata-extractor-cj.git", commitId = "5bc5b1ed87609ce49476211798f66acdcb3165f9", branch = "develop"}
   charset4cj = {git = "https://gitcode.com/Cangjie-TPC/charset4cj.git", commitId = "172bf8c85ceeafeabc98b08b16c03b98a7d014c1", branch = "v1.0.0"}
   zlib4cj = {git = "https://gitcode.com/caizhao/zlib4cj.git", commitId = "93d19ea6f0f5aec781e61bd60d556eccb5b47d62", branch = "develop_formetadataextrctor"}
