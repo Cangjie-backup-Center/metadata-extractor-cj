@@ -1,6 +1,6 @@
 [dependencies]
 charset4cj = {branch = "v1.0.0", git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"}
-zlib4cj = {branch = "develop_formetadataextrctor",git = "https://gitcode.com/caizhao/zlib4cj.git"}
+zlib4cj = {branch = "v1.2.0",git = "https://gitcode.com/Cangjie-TPC/zlib4cj.git"}
 
 [package]
   cjc-version = "1.0.0"
