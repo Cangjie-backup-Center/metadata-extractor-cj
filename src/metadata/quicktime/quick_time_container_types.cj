@@ -6,31 +6,31 @@ package metadata_extractor4cj.metadata.quicktime
 
 public class QuickTimeContainerTypes {
 
-    public static let ATOM_MOVIE = "moov"
+    public static let ATOM_MOVIE:String = "moov"
 
-    public static let ATOM_USER_DATA = "udta"
+    public static let ATOM_USER_DATA:String = "udta"
 
-    public static let ATOM_TRACK = "trak"
+    public static let ATOM_TRACK:String = "trak"
 
-    public static let ATOM_MEDIA = "mdia"
+    public static let ATOM_MEDIA:String = "mdia"
 
-    public static let ATOM_MEDIA_INFORMATION = "minf"
+    public static let ATOM_MEDIA_INFORMATION:String = "minf"
 
-    public static let ATOM_SAMPLE_TABLE = "stbl"
+    public static let ATOM_SAMPLE_TABLE:String = "stbl"
 
-    public static let ATOM_METADATA_LIST = "ilst"
+    public static let ATOM_METADATA_LIST:String = "ilst"
 
-    public static let ATOM_METADATA = "meta"
+    public static let ATOM_METADATA:String = "meta"
 
-    public static let ATOM_COMPRESSED_MOVIE = "cmov"
+    public static let ATOM_COMPRESSED_MOVIE:String = "cmov"
 
-    public static let ATOM_MEDIA_TEXT = "text"
+    public static let ATOM_MEDIA_TEXT:String = "text"
 
-    public static let ATOM_MEDIA_SUBTITLE = "sbtl"
+    public static let ATOM_MEDIA_SUBTITLE:String = "sbtl"
 
-    public static let ATOM_MEDIA_BASE = "gmhd"
+    public static let ATOM_MEDIA_BASE:String = "gmhd"
 
-    private static let _containerList = ArrayList<String>()
+    private static let _containerList:ArrayList<String> = ArrayList<String>()
 
     static init(){
         _containerList.add(ATOM_MOVIE)

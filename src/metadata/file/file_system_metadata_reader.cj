@@ -12,13 +12,13 @@ public class FileSystemMetadataReader {
     public func read(file: File, metadata: Metadata): Unit {
 
         if (!file.info.isRegular()) {
-            throw IOException("File object must reference a file")
+            throw MetadataException("File object must reference a file")
         }
         if (!exists(file.info.path)) {
-            throw IOException("File does not exist")
+            throw MetadataException("File does not exist")
         }
         if (!file.info.canRead()) {
-            throw IOException("File is not readable")
+            throw MetadataException("File is not readable")
         }
         var directory = metadata.getFirstDirectoryOfType("FileSystemDirectory")
         if (directory.isNone()) {

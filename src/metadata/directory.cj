@@ -103,7 +103,7 @@ public abstract class Directory{
         setObjectArray(tagType, doubles);
     }
 
-    public open func setStringValue(tagType:Int32, value:StringValue){
+    public open func setStringValue(tagType:Int32, value:StringValue): Unit {
          setObject(tagType, value);
     }
 

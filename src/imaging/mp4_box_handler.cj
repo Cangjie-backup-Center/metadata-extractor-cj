@@ -245,7 +245,7 @@ public class Mp4BoxHandler <: Mp4Handler<Mp4Directory> {
             let x = matrix[1] + matrix[4]
             let y = matrix[0] + matrix[3]
             let theta = atan(Float64(y) / Float64(x))
-            var degree = theta * 180.0 / Float64.GetPI()
+            var degree = theta * 180.0 / Float64.getPI()
             degree -= 45.0
             directory.setDouble(Mp4Directory.TAG_ROTATION, degree)
         }

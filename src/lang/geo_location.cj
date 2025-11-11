@@ -49,7 +49,7 @@ public class GeoLocation <: Equatable<GeoLocation> & ToString{
         return decimal
     }
 
-    public func getClassName(){
+    public func getClassName():String{
         return "GeoLocation"
     }
 

@@ -49,7 +49,7 @@ public class Face {
         return _age
     }
 
-    public func getClassTypeName(){
+    public func getClassTypeName():String{
         return "Face"
     }
 

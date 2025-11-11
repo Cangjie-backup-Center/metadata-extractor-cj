@@ -5,7 +5,7 @@ package metadata_extractor4cj.imaging
 
 public class ExifReader <: JpegSegmentMetadataReader {
 
-    public static let JPEG_SEGMENT_PREAMBLE = "Exif\0\0"
+    public static let JPEG_SEGMENT_PREAMBLE:String = "Exif\0\0"
 
     public func getSegmentTypes(): Iterable<JpegSegmentType> {
         return [JpegSegmentType.APP1]

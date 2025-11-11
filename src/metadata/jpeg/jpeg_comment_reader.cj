@@ -20,6 +20,9 @@ public class JpegCommentReader <: JpegSegmentMetadataReader{
     }
 
     public override func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.COM.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        }        
         for (segmentBytes in segments) {
             let directory = JpegCommentDirectory()
             metadata.addDirectory(directory)

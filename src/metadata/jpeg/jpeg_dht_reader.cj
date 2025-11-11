@@ -13,6 +13,9 @@ public class JpegDhtReader <: JpegSegmentMetadataReader {
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.DHT.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         for (segmentBytes in segments) {
             extract(SequentialByteArrayReader(segmentBytes,0), metadata)
         }

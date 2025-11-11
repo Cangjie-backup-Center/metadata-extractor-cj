@@ -18,6 +18,9 @@ public class JpegDnlReader <: JpegSegmentMetadataReader {
     }
 
     public func extract(segmentBytes: Array<UInt8>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.DNL.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         let dir = metadata.getFirstDirectoryOfType("JpegDirectory")
         if(dir.isNone()){
             let errorDirectory = ErrorDirectory()

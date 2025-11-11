@@ -35,5 +35,9 @@ public class QuickTimeTimecodeHandler <: QuickTimeMediaHandler<QuickTimeTimecode
         timecodeInformationMediaAtom.addMetadata(directory)
     }
 
-    protected override func processTimeToSample(reader: SequentialReader, atom: Atom, context: ?QuickTimeContext): Unit { }
+    protected override func processTimeToSample(reader: SequentialReader, atom: Atom, context: ?QuickTimeContext): Unit { 
+        _ = reader
+        _ = atom
+        _ = context
+    }
 }

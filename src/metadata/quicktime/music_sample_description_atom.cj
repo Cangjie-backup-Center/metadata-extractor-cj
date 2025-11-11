@@ -13,7 +13,7 @@ public class MusicSampleDescriptionAtom <: SampleDescriptionAtom<MusicSampleDesc
         return MusicSampleDescriptionAtom_MusicSampleDescription(reader)
     }
 
-    public func addMetadata(directory: QuickTimeMusicDirectory): Unit { }
+    public func addMetadata(directory: QuickTimeMusicDirectory): Unit { _ = directory }
 }
 
 

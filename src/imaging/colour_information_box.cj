@@ -34,5 +34,5 @@ public class ColourInformationBox <: CustomizeBox {
             IccReader().extract(ByteArrayReader(buffer), metadata)
         }
     }
-    public func addMetadata(directory: HeifDirectory): Unit { }
+    public func addMetadata(directory: HeifDirectory): Unit { _ = directory }
 }

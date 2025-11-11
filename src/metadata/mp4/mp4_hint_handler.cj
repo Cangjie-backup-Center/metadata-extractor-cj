@@ -20,7 +20,7 @@ public class Mp4HintHandler <: Mp4MediaHandler<Mp4HintDirectory> {
         return Mp4BoxTypes.BOX_HINT_MEDIA_INFO
     }
 
-    protected override func processSampleDescription(reader: SequentialReader): Unit { }
+    protected override func processSampleDescription(reader: SequentialReader): Unit { _ = reader}
 
     protected override func processMediaInformation(reader: SequentialReader): Unit {
         reader.skip(4)
@@ -34,5 +34,8 @@ public class Mp4HintHandler <: Mp4MediaHandler<Mp4HintDirectory> {
         directory.setLong(Mp4HintDirectory.TAG_AVERAGE_BITRATE, avgBitrate)
     }
 
-    protected override func processTimeToSample(reader: SequentialReader, context: Mp4Context): Unit { }
+    protected override func processTimeToSample(reader: SequentialReader, context: Mp4Context): Unit { 
+        _ = reader 
+        _ = context
+    }
 }

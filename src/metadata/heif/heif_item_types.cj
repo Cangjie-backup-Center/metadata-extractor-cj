@@ -6,5 +6,5 @@ package metadata_extractor4cj.metadata.heif
 
 public class HeifItemTypes {
 
-    public static let ITEM_EXIF = "Exif"
+    public static let ITEM_EXIF:String = "Exif"
 }

@@ -89,7 +89,7 @@ public open class Mp4Directory <: Directory {
     public init() {
     }
 
-    public func setDescriptor(){
+    public func setDescriptor():Unit{
         this.setDescriptor(Mp4Descriptor(this))
     }
 

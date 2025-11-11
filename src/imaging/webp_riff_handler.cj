@@ -19,6 +19,7 @@ public class WebpRiffHandler <: RiffHandler {
     }
 
     public override func shouldAcceptList(fourCC: String): Bool {
+        _ = fourCC
         return false
     }
 

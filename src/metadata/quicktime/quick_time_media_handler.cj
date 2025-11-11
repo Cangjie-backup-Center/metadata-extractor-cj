@@ -10,6 +10,7 @@ public abstract class QuickTimeMediaHandler<T> <: QuickTimeHandler<T> where T <:
     
     public init(metadata: Metadata, context: QuickTimeContext) {
         super(metadata)
+        _ = context
     }
 
     public override func shouldAcceptAtom(atom: Atom): Bool {

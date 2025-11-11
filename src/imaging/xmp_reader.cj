@@ -9,11 +9,7 @@ package metadata_extractor4cj.imaging
  */
 public class XmpReader <: JpegSegmentMetadataReader {
 
-    private static let XMP_JPEG_PREAMBLE = "http://ns.adobe.com/xap/1.0/"
-
-    private static let XMP_EXTENSION_JPEG_PREAMBLE = "http://ns.adobe.com/xmp/extension/"
-
-    private static let SCHEMA_XMP_NOTES = "http://ns.adobe.com/xmp/note/"
+    private static let XMP_JPEG_PREAMBLE = "http://ns.adobe.com/xap/1.0/" // cjlint-ignore !G.OTH.03 description
 
     private static let ATTRIBUTE_EXTENDED_XMP = "xmpNote:HasExtendedXMP"
 
@@ -26,8 +22,11 @@ public class XmpReader <: JpegSegmentMetadataReader {
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APP1.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         let preambleLength = XMP_JPEG_PREAMBLE.size
-        let extensionPreambleLength = XMP_EXTENSION_JPEG_PREAMBLE.size
+        let extensionPreambleLength = 34
         var extendedXMPGUID: String
         var extendedXMPBuffer: Array<UInt8>
         for (segmentBytes in segments) {
@@ -91,7 +90,7 @@ public class XmpReader <: JpegSegmentMetadataReader {
      * <p>
      * The extraction is done with Adobe's XMPCore library.
      */
-    public func extract(xmpString:String, metadata:Metadata){
+    public func extract(xmpString:String, metadata:Metadata): Unit {
         extract(xmpString.toArray(), metadata, None);
     }
 
@@ -101,7 +100,7 @@ public class XmpReader <: JpegSegmentMetadataReader {
      * <p>
      * The extraction is done with Adobe's XMPCore library.
      */
-    public func extract(xmpString:StringValue, metadata:Metadata){
+    public func extract(xmpString:StringValue, metadata:Metadata):Unit{
         extract(xmpString.getBytes(), metadata, None);
     }
 
@@ -110,7 +109,7 @@ public class XmpReader <: JpegSegmentMetadataReader {
      * <p>
      * The extraction is done with Adobe's XMPCore library.
      */
-    public func extract(xmpString:String, metadata:Metadata, parentDirectory:?Directory){
+    public func extract(xmpString:String, metadata:Metadata, parentDirectory:?Directory):Unit{
         var directory:XmpDirectory = XmpDirectory();
 
         if (let Some(w) <- parentDirectory){

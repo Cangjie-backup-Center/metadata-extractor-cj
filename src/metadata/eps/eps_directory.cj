@@ -84,9 +84,9 @@ public class EpsDirectory <: Directory {
 
     public static let TAG_CONTINUE_LINE : Int32 = 36
 
-    public static let _tagNameMap = HashMap<Int32, String>()
+    public static let _tagNameMap:HashMap<Int32, String> = HashMap<Int32, String>()
 
-    public static let _tagIntegerMap = HashMap<String, Int32>()
+    public static let _tagIntegerMap:HashMap<String, Int32> = HashMap<String, Int32>()
 
     static init(){
         _tagIntegerMap.add("%!PS-Adobe-", TAG_DSC_VERSION)

@@ -134,6 +134,7 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getFormattedString(tagType: Int32, format: String): ?String {
+        _ = format
         if(let Some(value) <- _directory.getString(tagType)){
             return "${value} degrees"
         }

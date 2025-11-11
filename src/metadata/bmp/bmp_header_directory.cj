@@ -143,17 +143,17 @@ public class BmpHeaderDirectory <: Directory {
 
 public class BitmapType {
 
-    public static let BITMAP = BitmapType(0x4D42)
+    public static let BITMAP:BitmapType = BitmapType(0x4D42)
 
-    public static let OS2_BITMAP_ARRAY = BitmapType(0x4142)
+    public static let OS2_BITMAP_ARRAY:BitmapType = BitmapType(0x4142)
 
-    public static let OS2_ICON = BitmapType(0x4349)
+    public static let OS2_ICON:BitmapType = BitmapType(0x4349)
 
-    public static let OS2_COLOR_ICON = BitmapType(0x4943)
+    public static let OS2_COLOR_ICON:BitmapType = BitmapType(0x4943)
 
-    public static let OS2_COLOR_POINTER = BitmapType(0x5043)
+    public static let OS2_COLOR_POINTER:BitmapType = BitmapType(0x5043)
 
-    public static let OS2_POINTER = BitmapType(0x5450)
+    public static let OS2_POINTER:BitmapType = BitmapType(0x5450)
 
     public var value: Int32
 
@@ -192,29 +192,29 @@ public class BitmapType {
 }
 
 public class Compression {
-    public static let BI_RGB = Compression(0)
+    public static let BI_RGB:Compression = Compression(0)
 
-    public static let BI_RLE8 = Compression(1)
+    public static let BI_RLE8:Compression = Compression(1)
 
-    public static let BI_RLE4 = Compression(2)
+    public static let BI_RLE4:Compression = Compression(2)
 
-    public static let BI_BITFIELDS = Compression(3)
+    public static let BI_BITFIELDS:Compression = Compression(3)
 
-    public static let BI_HUFFMAN_1D = Compression(3)
+    public static let BI_HUFFMAN_1D:Compression = Compression(3)
 
-    public static let BI_JPEG = Compression(4)
+    public static let BI_JPEG:Compression = Compression(4)
 
-    public static let BI_RLE24 = Compression(4)
+    public static let BI_RLE24:Compression = Compression(4)
 
-    public static let BI_PNG = Compression(5)
+    public static let BI_PNG:Compression = Compression(5)
 
-    public static let BI_ALPHABITFIELDS = Compression(6)
+    public static let BI_ALPHABITFIELDS:Compression = Compression(6)
 
-    public static let BI_CMYK = Compression(11)
+    public static let BI_CMYK:Compression = Compression(11)
 
-    public static let BI_CMYKRLE8 = Compression(12)
+    public static let BI_CMYKRLE8:Compression = Compression(12)
 
-    public static let BI_CMYKRLE4 = Compression(13)
+    public static let BI_CMYKRLE4:Compression = Compression(13)
 
     private var value: Int32
 
@@ -285,13 +285,13 @@ public class Compression {
 }
 
 public class RenderingHalftoningAlgorithm {
-    public static let NONE = RenderingHalftoningAlgorithm(0)
+    public static let NONE:RenderingHalftoningAlgorithm = RenderingHalftoningAlgorithm(0)
 
-    public static let ERROR_DIFFUSION = RenderingHalftoningAlgorithm(1)
+    public static let ERROR_DIFFUSION:RenderingHalftoningAlgorithm = RenderingHalftoningAlgorithm(1)
 
-    public static let PANDA = RenderingHalftoningAlgorithm(2)
+    public static let PANDA:RenderingHalftoningAlgorithm = RenderingHalftoningAlgorithm(2)
 
-    public static let SUPER_CIRCLE = RenderingHalftoningAlgorithm(3)
+    public static let SUPER_CIRCLE:RenderingHalftoningAlgorithm = RenderingHalftoningAlgorithm(3)
 
     public var value: Int32
 
@@ -325,7 +325,7 @@ public class RenderingHalftoningAlgorithm {
 }
 
 public class ColorEncoding {
-    public static let RGB = ColorEncoding(0)
+    public static let RGB:ColorEncoding = ColorEncoding(0)
 
     private var value: Int32
 
@@ -351,15 +351,15 @@ public class ColorEncoding {
 }
 
 public class ColorSpaceType{
-    public static let LCS_CALIBRATED_RGB = ColorSpaceType(0)
+    public static let LCS_CALIBRATED_RGB:ColorSpaceType = ColorSpaceType(0)
 
-    public static let LCS_sRGB = ColorSpaceType(0x73524742)
+    public static let LCS_sRGB:ColorSpaceType = ColorSpaceType(0x73524742)
 
-    public static let LCS_WINDOWS_COLOR_SPACE = ColorSpaceType(0x57696E20)
+    public static let LCS_WINDOWS_COLOR_SPACE:ColorSpaceType = ColorSpaceType(0x57696E20)
 
-    public static let PROFILE_LINKED = ColorSpaceType(0x4C494E4B)
+    public static let PROFILE_LINKED:ColorSpaceType = ColorSpaceType(0x4C494E4B)
 
-    public static let PROFILE_EMBEDDED = ColorSpaceType(0x4D424544)
+    public static let PROFILE_EMBEDDED:ColorSpaceType = ColorSpaceType(0x4D424544)
 
     private var value: Int64
 
@@ -400,13 +400,13 @@ public class ColorSpaceType{
 }
 
 public class RenderingIntent {
-    public static let LCS_GM_BUSINESS = RenderingIntent(1)
+    public static let LCS_GM_BUSINESS:RenderingIntent = RenderingIntent(1)
 
-    public static let LCS_GM_GRAPHICS = RenderingIntent(2)
+    public static let LCS_GM_GRAPHICS:RenderingIntent = RenderingIntent(2)
 
-    public static let LCS_GM_IMAGES = RenderingIntent(4)
+    public static let LCS_GM_IMAGES:RenderingIntent = RenderingIntent(4)
 
-    public static let LCS_GM_ABS_COLORIMETRIC = RenderingIntent(8)
+    public static let LCS_GM_ABS_COLORIMETRIC:RenderingIntent = RenderingIntent(8)
 
     private var value: Int32
 

@@ -108,7 +108,7 @@ public class PhotoshopDirectory <: Directory {
 
    
 
-    public static let _tagNameMap = HashMap<Int32, String>()
+    public static let _tagNameMap:HashMap<Int32, String> = HashMap<Int32, String>()
 
     static init(){
         _tagNameMap.add(TAG_CHANNELS_ROWS_COLUMNS_DEPTH_MODE, "Channels, Rows, Columns, Depth, Mode")

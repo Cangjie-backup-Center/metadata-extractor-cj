@@ -266,7 +266,7 @@ public class OtherUtil{
         _filters.add(41, "Partial Color III")
     }
 
-    public static func arrayLengthGT16(length : Int64){
+    public static func arrayLengthGT16(length : Int64):Bool{
         return length > 16
     }
 
@@ -499,17 +499,17 @@ public class OtherUtil{
 }
 public class DisposalMethod {
 
-    public static let NOT_SPECIFIED = DisposalMethod("NOT_SPECIFIED", 0)
+    public static let NOT_SPECIFIED:DisposalMethod = DisposalMethod("NOT_SPECIFIED", 0)
 
-    public static let DO_NOT_DISPOSE = DisposalMethod("DO_NOT_DISPOSE", 1)
+    public static let DO_NOT_DISPOSE:DisposalMethod = DisposalMethod("DO_NOT_DISPOSE", 1)
 
-    public static let RESTORE_TO_BACKGROUND_COLOR = DisposalMethod("RESTORE_TO_BACKGROUND_COLOR", 2)
+    public static let RESTORE_TO_BACKGROUND_COLOR:DisposalMethod = DisposalMethod("RESTORE_TO_BACKGROUND_COLOR", 2)
 
-    public static let RESTORE_TO_PREVIOUS = DisposalMethod("RESTORE_TO_PREVIOUS", 3)
+    public static let RESTORE_TO_PREVIOUS:DisposalMethod = DisposalMethod("RESTORE_TO_PREVIOUS", 3)
 
-    public static let TO_BE_DEFINED = DisposalMethod("TO_BE_DEFINED", 4)
+    public static let TO_BE_DEFINED:DisposalMethod = DisposalMethod("TO_BE_DEFINED", 4)
 
-    public static let INVALID = DisposalMethod("INVALID", 5)
+    public static let INVALID:DisposalMethod = DisposalMethod("INVALID", 5)
 
     private var _enum_name: String
 

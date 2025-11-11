@@ -6,5 +6,5 @@ package metadata_extractor4cj.metadata
 public interface TypeChecker {
     func getByteCount(): Int64
 
-    func checkType(bytes: Array<UInt8>): FileType
+    func checkType(bytes: Array<UInt8>): FileType // cjlint-ignore !G.SEC.01 description
 }

@@ -15,7 +15,7 @@ public class RafMetadataReader {
             let data = Array<UInt8>(512) { _ => 0 }
             let bytesRead = file.read(data)
             if (bytesRead == -1) {
-                throw IOException("Stream is empty")
+                throw MetadataException("Stream is empty")
             }
             file.seek(SeekPosition.Begin(0))
             for (i in 0..bytesRead - 2) {
@@ -25,7 +25,7 @@ public class RafMetadataReader {
                     data[i + 2] == 0xff) {
                     let bytesSkipped = file.seek(SeekPosition.Current(i))
                     if (bytesSkipped != i) {
-                        throw IOException("Skipping stream bytes failed")
+                        throw MetadataException("Skipping stream bytes failed")
                     }
                     break
                 }
@@ -43,7 +43,7 @@ public class RafMetadataReader {
         let data = Array<UInt8>(512) { _ => 0 }
         let bytesRead = inputStream.read(data)
         if (bytesRead == -1) {
-            throw IOException("Stream is empty")
+            throw MetadataException("Stream is empty")
         }
         inputStream.seek(SeekPosition.Begin(0))
         for (i in 0..bytesRead - 2) {
@@ -53,7 +53,7 @@ public class RafMetadataReader {
                 data[i + 2] == 0xff) {
                 let bytesSkipped = inputStream.seek(SeekPosition.Current(i))
                 if (bytesSkipped != i) {
-                    throw IOException("Skipping stream bytes failed")
+                    throw MetadataException("Skipping stream bytes failed")
                 }
                 break
             }

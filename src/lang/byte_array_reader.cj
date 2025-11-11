@@ -49,7 +49,8 @@ public class ByteArrayReader <: RandomAccessReader {
     }
 
     protected override func isValidIndex(index: Int32, bytesRequested: Int32): Bool {
-        return bytesRequested >= 0 && index >= 0 && Int64(index) + Int64(bytesRequested) - 1 < getLength()
+        let totalLength = getLength()
+        return bytesRequested >= 0 && index >= 0 && Int64(index) + Int64(bytesRequested) - 1 < totalLength
     }
 
     public override func getBytes(index: Int32,count: Int32): Array<UInt8> {

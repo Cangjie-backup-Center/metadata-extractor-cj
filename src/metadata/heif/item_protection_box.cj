@@ -25,6 +25,7 @@ public class ItemProtectionBox <: FullBox {
 class ProtectionSchemeInfoBox <: CustomizeBox {
     init(reader: SequentialReader, box: CustomizeBox) {
         super(box)
+        _ = reader
     }
 }
 
@@ -35,5 +36,6 @@ class OriginalFormatBox <: CustomizeBox {
     public init(reader: SequentialReader, box: CustomizeBox) {
         super(reader)
         dataFormat = reader.getString(4)
+        _ = box
     }
 }
