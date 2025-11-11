@@ -12,13 +12,16 @@ import charset4cj.charset.encoding.*
 
 public class IccReader <: JpegSegmentMetadataReader & MetadataReader {
 
-    public static let JPEG_SEGMENT_PREAMBLE = "ICC_PROFILE"
+    public static let JPEG_SEGMENT_PREAMBLE:String = "ICC_PROFILE"
 
     public func getSegmentTypes(): Iterable<JpegSegmentType> {
         return [JpegSegmentType.APP2]
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APP2.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        }
         let preambleLength = Int64(JPEG_SEGMENT_PREAMBLE.size)
         var buffer: Array<UInt8> = Array<UInt8>()
         for (segmentBytes in segments) {

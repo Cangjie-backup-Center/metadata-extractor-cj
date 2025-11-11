@@ -30,6 +30,7 @@ public abstract class Mp4MediaHandler<T> <: Mp4Handler<T> where T <: Mp4MediaDir
     }
 
     public override func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler {
+        _ = boxSize
         if (let Some(v) <- payload && let Some(w) <- context) {
             let reader: SequentialReader = SequentialByteArrayReader(v)
             if (typeId == getMediaInformation()) {

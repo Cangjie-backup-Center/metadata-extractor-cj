@@ -10,7 +10,7 @@ public class JpegProcessingException <: Exception {
         super(message)
     }
 
-    public func toString(){
+    public func toString():String{
         return "JpegProcessingException: " + message
     }
 }

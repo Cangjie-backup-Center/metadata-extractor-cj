@@ -6,7 +6,7 @@ package metadata_extractor4cj.metadata.adobe
 
 public class AdobeJpegReader <: JpegSegmentMetadataReader {
 
-    public static let PREAMBLE = "Adobe"
+    public static let PREAMBLE:String = "Adobe"
 
     public func getSegmentTypes(): Iterable<JpegSegmentType> {
         let src: Array<JpegSegmentType> = [JpegSegmentType.APPE]
@@ -14,6 +14,9 @@ public class AdobeJpegReader <: JpegSegmentMetadataReader {
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APPE.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        }
         for (bytes in segments) {
             if (bytes.size == 12 && PREAMBLE.equalsIgnoreAsciiCase(String.fromUtf8(bytes[0..PREAMBLE.size]))) {
                 extract(SequentialByteArrayReader(bytes), metadata)

@@ -4,7 +4,7 @@
 package metadata_extractor4cj.metadata.exif
 
 public class PhotographicConversions {
-    public static let ROOT_TWO = sqrt(2.0)
+    public static let ROOT_TWO:Float64 = sqrt(2.0)
 
     public init() {
         throw Exception("Not intended for instantiation.")

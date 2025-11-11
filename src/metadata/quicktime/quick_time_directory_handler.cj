@@ -41,6 +41,7 @@ public class QuickTimeDirectoryHandler <: QuickTimeMetadataHandler {
     }
 
     public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, context: ?QuickTimeContext): IQuickTimeHandler {
+        _ = context
         if (let Some(payload) <- payloadIn) {
             let reader = SequentialByteArrayReader(payload)
             if (atom.Type == QuickTimeAtomTypes.ATOM_DATA && currentData.isSome()) {
@@ -66,5 +67,5 @@ public class QuickTimeDirectoryHandler <: QuickTimeMetadataHandler {
         }
     }
 
-    protected override func processKeys(reader: SequentialByteArrayReader): Unit { }
+    protected override func processKeys(reader: SequentialByteArrayReader): Unit { _ = reader}
 }

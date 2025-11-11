@@ -96,6 +96,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     public func tryCustomProcessFormat(tagId: Int32, formatCode: Int32, componentCount: Int64): ?Int64 {
+        _ = tagId
         if (formatCode == 13) {
             return componentCount * 4
         }

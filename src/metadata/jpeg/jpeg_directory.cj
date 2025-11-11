@@ -27,7 +27,7 @@ public class JpegDirectory <: Directory {
 
     public static let TAG_COMPONENT_DATA_4:Int32 = 9
 
-    public static let _tagNameMap = HashMap<Int32, String>()
+    public static let _tagNameMap:HashMap<Int32, String> = HashMap<Int32, String>()
 
     static init(){
         _tagNameMap.add(TAG_COMPRESSION_TYPE, "Compression Type")

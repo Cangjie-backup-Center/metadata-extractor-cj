@@ -10,7 +10,7 @@ import std.convert.*
 
 public class JpegSegmentData {
 
-    public let _segmentDataMap = HashMap<UInt8, ArrayList<Array<UInt8>>>(10)
+    public let _segmentDataMap:HashMap<UInt8, ArrayList<Array<UInt8>>> = HashMap<UInt8, ArrayList<Array<UInt8>>>(10)
 
     public func addSegment(segmentType: UInt8, segmentInt8s: Array<UInt8>): Unit {
         if(let Some(segmentList) <- getOrCreateSegmentList(segmentType)){

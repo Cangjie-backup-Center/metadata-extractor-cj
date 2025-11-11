@@ -32,6 +32,7 @@ public class QuickTimeDataHandler <: QuickTimeMetadataHandler {
     }
 
     public override func processAtom(atom: Atom, payloadIn: ?Array<UInt8>, contextIn: ?QuickTimeContext): IQuickTimeHandler {
+        _ = contextIn
         if (let Some(payload) <- payloadIn) {
             let reader = SequentialByteArrayReader(payload)
             if (atom.Type == QuickTimeAtomTypes.ATOM_KEYS) {

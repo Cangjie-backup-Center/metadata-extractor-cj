@@ -30,7 +30,14 @@ public class QuickTimeSubtitleHandler <: QuickTimeMediaHandler<QuickTimeSubtitle
         subtitleSampleDescriptionAtom.addMetadata(directory)
     }
 
-    protected override func processMediaInformation(reader: SequentialReader, atom: Atom): Unit { }
+    protected override func processMediaInformation(reader: SequentialReader, atom: Atom): Unit {
+        _ = reader
+        _ = atom
+     }
 
-    protected override func processTimeToSample(reader: SequentialReader, atom: Atom, context: ?QuickTimeContext): Unit { }
+    protected override func processTimeToSample(reader: SequentialReader, atom: Atom, context: ?QuickTimeContext): Unit {
+        _ = reader
+        _ = atom
+        _ = context
+     }
 }

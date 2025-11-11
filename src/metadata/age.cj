@@ -114,7 +114,7 @@ public class Age {
         }
     }
 
-    public func getClassTypeName(){
+    public func getClassTypeName():String{
         return "Age"
     }
 

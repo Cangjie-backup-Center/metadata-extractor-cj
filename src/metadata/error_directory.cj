@@ -27,14 +27,18 @@ public class ErrorDirectory <: Directory {
     }
 
     public override func getTagName(tagType: Int32): String {
+        _ = tagType
         return ""
     }
 
     public override func hasTagName(tagType: Int32): Bool {
+        _ = tagType
         return false
     }
 
     public override func setObject(tagType: Int32, value: Any): Unit {
+        _ = tagType
+        _ = value
         throw UnsupportedException("Cannot add value to ErrorDirectory.")
     }
 

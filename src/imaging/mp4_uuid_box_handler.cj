@@ -32,10 +32,14 @@ public class Mp4UuidBoxHandler <: Mp4Handler<Mp4UuidBoxDirectory> {
     }
 
     public override func shouldAcceptContainer(typeId: String): Bool {
+        _ = typeId
         return false
     }
 
     public override func processBox(typeId: String, payload: ?Array<UInt8>, boxSize: Int64, context: ?Mp4Context): IMp4Handler {
+        _ = typeId
+        _ = boxSize
+        _ = context
         if (let Some(v) <- payload && v.size >= 16) {
             let uuidType = _uuidLookup.find(v)
             match (uuidType) {

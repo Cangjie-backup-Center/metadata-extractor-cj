@@ -24,6 +24,9 @@ public class IptcReader <: JpegSegmentMetadataReader {
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APPD.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         for (segmentBytes in segments) {
             if (Int64(segmentBytes.size) != 0 && segmentBytes[0].compare(UInt8(IptcMarkerByte)) == Ordering.EQ) {
                 extract(SequentialByteArrayReader(segmentBytes), metadata, Int64(segmentBytes.size))

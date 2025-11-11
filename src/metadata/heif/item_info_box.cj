@@ -29,7 +29,7 @@ public class ItemInfoBox <: FullBox {
     public func getEntry(id: Int64): ?ItemInfoEntry {
         return entries.get(id)
     }
-    public func addMetadata(directory:HeifDirectory): Unit {}
+    public func addMetadata(directory:HeifDirectory): Unit { _ = directory}
 }
 
 

@@ -159,7 +159,11 @@ public class Rational <: Equatable<Rational> & Comparable<Rational> & Serializab
      * @param other The rational value to compare with
      */
     public func equalsExact(other: Rational): Bool {
-        return getDenominator() == other.getDenominator() && getNumerator() == other.getNumerator()
+        let thisNum = getNumerator();
+        let thisDen = getDenominator();
+        let otherNum = other.getNumerator();
+        let otherDen = other.getDenominator();
+        return thisDen == otherDen && thisNum == otherNum;
     }
 
     public operator func == (that: Rational): Bool {

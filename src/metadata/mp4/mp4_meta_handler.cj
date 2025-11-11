@@ -20,9 +20,12 @@ public class Mp4MetaHandler <: Mp4MediaHandler<Mp4MetaDirectory> {
         return Mp4ContainerTypes.BOX_MEDIA_NULL
     }
 
-    protected override func processSampleDescription(reader: SequentialReader): Unit { }
+    protected override func processSampleDescription(reader: SequentialReader): Unit { _ = reader }
 
-    protected override func processMediaInformation(reader: SequentialReader): Unit { }
+    protected override func processMediaInformation(reader: SequentialReader): Unit { _ = reader }
 
-    protected override func processTimeToSample(reader: SequentialReader, context: Mp4Context): Unit { }
+    protected override func processTimeToSample(reader: SequentialReader, context: Mp4Context): Unit { 
+        _ = reader
+        _ = context
+     }
 }

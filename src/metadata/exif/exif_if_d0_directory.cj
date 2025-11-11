@@ -27,7 +27,7 @@ public class ExifIFD0Directory <: ExifDirectoryBase{
         addExifTagNames(_tagNameMap);
     }
 
-    public override func getName(){
+    public override func getName():String{
         return "Exif IFD0"
     }
 

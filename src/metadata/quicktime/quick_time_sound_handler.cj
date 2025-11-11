@@ -40,6 +40,8 @@ public class QuickTimeSoundHandler <: QuickTimeMediaHandler<QuickTimeSoundDirect
     }
 
     protected override func processTimeToSample(reader: SequentialReader, atom: Atom,contextIn : ?QuickTimeContext): Unit {
+        _ = reader
+        _ = atom
         if (let Some(context) <- contextIn && let Some(w) <- context.timeScale) {
             directory.setDouble(QuickTimeSoundDirectory.TAG_AUDIO_SAMPLE_RATE, Float64(w))
         }

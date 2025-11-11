@@ -156,7 +156,7 @@ public class IccDirectory <: Directory {
 
     public static let TAG_APPLE_MULTI_LANGUAGE_PROFILE_NAME : Int32 = 0x6473636d
 
-    private static let _tagNameMap = HashMap<Int32, String>()
+    private static let _tagNameMap:HashMap<Int32, String> = HashMap<Int32, String>()
 
     static init(){
         _tagNameMap.add(TAG_PROFILE_BYTE_COUNT, "Profile Size")

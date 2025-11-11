@@ -7,13 +7,16 @@ package metadata_extractor4cj.imaging
  */
 public class JfxxReader <: JpegSegmentMetadataReader & MetadataReader {
 
-    public static let PREAMBLE = "JFXX"
+    public static let PREAMBLE:String = "JFXX"
 
     public func getSegmentTypes(): Iterable<JpegSegmentType> {
         return [JpegSegmentType.APP0]
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APP0.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         for (segmentBytes in segments) {
             if (segmentBytes.size >= PREAMBLE.size && PREAMBLE == String.fromUtf8(segmentBytes[0..PREAMBLE.size])) {
                 extract(ByteArrayReader(segmentBytes), metadata)

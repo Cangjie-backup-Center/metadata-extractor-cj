@@ -13,6 +13,9 @@ public class DuckyReader <: JpegSegmentMetadataReader {
     }
 
     public func readJpegSegments(segments: Iterable<Array<UInt8>>, metadata: Metadata, segmentType: JpegSegmentType): Unit {
+        if (segmentType.toString() != JpegSegmentType.APPC.toString()) {
+            return; // 非目标类型，直接返回，不处理
+        } 
         let preambleLength = JPEG_SEGMENT_PREAMBLE.size
         for (segmentBytes in segments) {
             if (segmentBytes.size < preambleLength || JPEG_SEGMENT_PREAMBLE != String.fromUtf8(segmentBytes[0..preambleLength])) {
