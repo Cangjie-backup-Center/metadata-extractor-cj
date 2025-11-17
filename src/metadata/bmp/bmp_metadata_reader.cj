@@ -12,6 +12,8 @@ public class BmpMetadataReader {
             BmpReader().extract(StreamReader(file), metadata)
             FileSystemMetadataReader().read(file, metadata)
             return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         }finally{
             file.close()
         }

@@ -16,6 +16,8 @@ public class TiffMetadataReader {
         try {
             metadata = readMetadata(RandomAccessFileReader(file))
             FileSystemMetadataReader().read(file, metadata);
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         } finally {
             file.close()
         }

@@ -56,12 +56,13 @@ public class ImageMetadataReader {
             }
         metadata.addDirectory(FileTypeDirectory(fileType))
         return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         } finally {
             if(!file.isClosed()){
                 file.close()
             }
         }
-
     }
     /**
      * Reads metadata from an {@link InputStream}.

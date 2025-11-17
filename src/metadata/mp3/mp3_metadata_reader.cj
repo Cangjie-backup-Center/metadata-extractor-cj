@@ -11,6 +11,8 @@ public class Mp3MetadataReader {
             Mp3Reader().extract(file, metadata)
             FileSystemMetadataReader().read(file, metadata)
             return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         }finally{
             file.close()
         }

@@ -40,6 +40,8 @@ public class JpegMetadataReader {
         try {
             process(metadata, file, readers)
             FileSystemMetadataReader().read(file, metadata)
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         } finally {
             file.close()
         }
