@@ -3,7 +3,7 @@ charset4cj = {branch = "v1.0.0", git = "https://gitcode.com/Cangjie-TPC/charset4
 zlib4cj = {branch = "v1.2.0",git = "https://gitcode.com/Cangjie-TPC/zlib4cj.git"}
 
 [package]
-  cjc-version = "1.0.0"
+  cjc-version = "1.0.3"
   compile-option = "--fast-math -O2 -Woff unused"
   description = "nothing here"
   link-option = ""

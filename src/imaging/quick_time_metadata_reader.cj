@@ -11,6 +11,8 @@ public class QuickTimeMetadataReader {
             let metadata = Metadata()
             QuickTimeReader.extract(file, QuickTimeAtomHandler(metadata))
             return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         }finally{
             file.close()
         }

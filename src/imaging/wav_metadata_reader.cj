@@ -11,10 +11,16 @@ package metadata_extractor4cj.imaging
 public class WavMetadataReader {
 
     public static func readMetadata(file: File): Metadata {
-        let metadata = Metadata()
-        RiffReader().processRiff(StreamReader(file), WavRiffHandler(metadata))
-        FileSystemMetadataReader().read(file, metadata)
-        return metadata
+        try{
+            let metadata = Metadata()
+            RiffReader().processRiff(StreamReader(file), WavRiffHandler(metadata))
+            FileSystemMetadataReader().read(file, metadata)
+            return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
+        } finally {
+            file.close()
+        }
     }
 
     public static func readMetadata(inputStream: ByteBuffer): Metadata {

@@ -11,6 +11,8 @@ public class Mp4MetadataReader {
             Mp4Reader.extract(file, Mp4BoxHandler(metadata))
             FileSystemMetadataReader().read(file, metadata);
             return metadata
+        }catch(e:Exception){
+            throw MetadataException("metadata processing failed")
         }finally{
             file.close()
         }
