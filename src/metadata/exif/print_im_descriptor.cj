@@ -18,7 +18,7 @@ public class PrintIMDescriptor <: TagDescriptor<PrintIMDirectory> {
             case 0x0000 => return super.getDescription(tagType)
             case _ => 
                 if(let Some(value) <- _directory.getInteger(tagType)){
-                    return "${value}"
+                    return "${OtherUtil.hexadecimalFormat(value,8)}"
                 }
                 return None
         }

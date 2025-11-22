@@ -204,6 +204,7 @@ public class NikonType2MakernoteDirectory <: Directory {
         _tagNameMap.add(TAG_ISO_REQUESTED, "ISO")
         _tagNameMap.add(TAG_ISO_MODE, "ISO Mode")
         _tagNameMap.add(TAG_DATA_DUMP, "Data Dump")
+
         _tagNameMap.add(TAG_PROGRAM_SHIFT, "Program Shift")
         _tagNameMap.add(TAG_EXPOSURE_DIFFERENCE, "Exposure Difference")
         _tagNameMap.add(TAG_PREVIEW_IFD, "Preview IFD")
@@ -213,7 +214,23 @@ public class NikonType2MakernoteDirectory <: Directory {
         _tagNameMap.add(TAG_SHOOTING_MODE, "Shooting Mode")
         _tagNameMap.add(TAG_LENS_STOPS, "Lens Stops")
         _tagNameMap.add(TAG_CONTRAST_CURVE, "Contrast Curve")
-        _tagNameMap.add(TAG_CAMERA_COLOR_MODE, "Camera Color Mode")
+        _tagNameMap.add(TAG_LIGHT_SOURCE, "Light source")
+        _tagNameMap.add(TAG_SHOT_INFO, "Shot Info")
+        _tagNameMap.add(TAG_COLOR_BALANCE, "Color Balance")
+        _tagNameMap.add(TAG_LENS_DATA, "Lens Data")
+        _tagNameMap.add(TAG_NEF_THUMBNAIL_SIZE, "NEF Thumbnail Size")
+        _tagNameMap.add(TAG_SENSOR_PIXEL_SIZE, "Sensor Pixel Size")
+        _tagNameMap.add(TAG_UNKNOWN_10, "Unknown 10")
+        _tagNameMap.add(TAG_SCENE_ASSIST, "Scene Assist")
+        _tagNameMap.add(TAG_DATE_STAMP_MODE, "Date Stamp Mode")
+        _tagNameMap.add(TAG_RETOUCH_HISTORY, "Retouch History")
+        _tagNameMap.add(TAG_UNKNOWN_12, "Unknown 12")
+        _tagNameMap.add(TAG_FLASH_SYNC_MODE, "Flash Sync Mode")
+        _tagNameMap.add(TAG_AUTO_FLASH_MODE, "Auto Flash Mode")
+        _tagNameMap.add(TAG_AUTO_FLASH_COMPENSATION, "Auto Flash Compensation")
+        _tagNameMap.add(TAG_EXPOSURE_SEQUENCE_NUMBER, "Exposure Sequence Number")
+        _tagNameMap.add(TAG_COLOR_MODE, "Color Mode")
+
         _tagNameMap.add(TAG_UNKNOWN_20, "Unknown 20")
         _tagNameMap.add(TAG_IMAGE_BOUNDARY, "Image Boundary")
         _tagNameMap.add(TAG_FLASH_EXPOSURE_COMPENSATION, "Flash Exposure Compensation")
@@ -245,6 +262,7 @@ public class NikonType2MakernoteDirectory <: Directory {
         _tagNameMap.add(TAG_UNKNOWN_46, "Unknown 46")
         _tagNameMap.add(TAG_UNKNOWN_47, "Unknown 47")
         _tagNameMap.add(TAG_SCENE_MODE, "Scene Mode")
+
         _tagNameMap.add(TAG_CAMERA_SERIAL_NUMBER_2, "Camera Serial Number")
         _tagNameMap.add(TAG_IMAGE_DATA_SIZE, "Image Data Size")
         _tagNameMap.add(TAG_UNKNOWN_27, "Unknown 27")
@@ -269,13 +287,14 @@ public class NikonType2MakernoteDirectory <: Directory {
         _tagNameMap.add(TAG_AF_TUNE, "AF Tune")
         _tagNameMap.add(TAG_FLASH_INFO, "Flash Info")
         _tagNameMap.add(TAG_IMAGE_OPTIMISATION, "Image Optimisation")
+
         _tagNameMap.add(TAG_IMAGE_ADJUSTMENT, "Image Adjustment")
         _tagNameMap.add(TAG_CAMERA_TONE_COMPENSATION, "Tone Compensation")
         _tagNameMap.add(TAG_ADAPTER, "Adapter")
         _tagNameMap.add(TAG_LENS, "Lens")
         _tagNameMap.add(TAG_MANUAL_FOCUS_DISTANCE, "Manual Focus Distance")
         _tagNameMap.add(TAG_DIGITAL_ZOOM, "Digital Zoom")
-        _tagNameMap.add(TAG_CAMERA_COLOR_MODE, "Camera Color Mode")
+        _tagNameMap.add(TAG_CAMERA_COLOR_MODE, "Colour Mode")
         _tagNameMap.add(TAG_CAMERA_HUE_ADJUSTMENT, "Camera Hue Adjustment")
         _tagNameMap.add(TAG_NEF_COMPRESSION, "NEF Compression")
         _tagNameMap.add(TAG_SATURATION, "Saturation")
@@ -298,6 +317,7 @@ public class NikonType2MakernoteDirectory <: Directory {
 
     public init() {
         super()
+        this.setDescriptor(NikonType2MakernoteDescriptor(this))
     }
 
     public override func getName(): String {

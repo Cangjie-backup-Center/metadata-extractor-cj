@@ -479,7 +479,7 @@ public class OlympusMakernoteDescriptor <: TagDescriptor<OlympusMakernoteDirecto
 
     public func getFocalPlaneDiagonalDescription(): ?String {
         if(let Some(value) <- _directory.getRational(OlympusMakernoteDirectory.TAG_FOCAL_PLANE_DIAGONAL)){
-            return OtherUtil.decimalFormat(value.doubleValue(), "0.##") + " mm"
+            return OtherUtil.decimalFormat(value.doubleValue(), "0.###") + " mm"
         }
         return None
     }
@@ -598,6 +598,7 @@ public class OlympusMakernoteDescriptor <: TagDescriptor<OlympusMakernoteDirecto
                     case _ => ()
                 }
             }
+            println(desc.toString())
             return desc.toString()
         }
         return None

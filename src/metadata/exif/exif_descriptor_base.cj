@@ -483,7 +483,7 @@ public abstract class ExifDescriptorBase<Directory> <: TagDescriptor<Directory>{
             if (value.getNumerator() == -1) {
                 return "Unknown"
             }
-            return OtherUtil.decimalFormat(value.doubleValue(), "0.##")
+            return OtherUtil.decimalFormatMath(value.doubleValue(), "0.##")
         }
         return None
     }

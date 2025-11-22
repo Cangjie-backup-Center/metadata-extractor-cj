@@ -26,11 +26,7 @@ public class JpegSegmentReader {
     private static let MARKER_EOI:UInt8 = UInt8(0xD9)
 
     public static func readSegments(file: File, segmentTypes: Iterable<JpegSegmentType>): JpegSegmentData {
-        try {
-            return readSegments(StreamReader(file), segmentTypes)
-        } finally {
-            file.close()
-        }
+        return readSegments(StreamReader(file), segmentTypes)
     }
 
     public static func readSegments(reader: SequentialReader, segmentTypesOption: ?Iterable<JpegSegmentType>): JpegSegmentData {

@@ -14,7 +14,7 @@ public class RafMetadataReader {
             var metadata = Metadata()
             let data = Array<UInt8>(512) { _ => 0 }
             let bytesRead = file.read(data)
-            if (bytesRead == -1) {
+            if (bytesRead == 0) {
                 throw MetadataException("Stream is empty")
             }
             file.seek(SeekPosition.Begin(0))
@@ -44,7 +44,7 @@ public class RafMetadataReader {
         
         let data = Array<UInt8>(512) { _ => 0 }
         let bytesRead = inputStream.read(data)
-        if (bytesRead == -1) {
+        if (bytesRead == 0) {
             throw MetadataException("Stream is empty")
         }
         inputStream.seek(SeekPosition.Begin(0))

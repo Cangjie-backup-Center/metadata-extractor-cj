@@ -38,7 +38,7 @@ public class QuickTimeReader {
                 if (handler.shouldAcceptContainer(atom)) {
                     processAtoms(reader, atom.size + reader.getPosition() - 8, handler.processContainer(atom, context), context)
                 } else if (handler.shouldAcceptAtom(atom)) {
-                    handler = handler.processAtom(atom, reader.getBytes(Int32(atom.size - 8)), context)
+                    handler = handler.processAtom(atom, reader.getBytes(Int32(atom.size) - 8), context)
                 } else if (atom.size > 8) {
                     reader.skip(atom.size - 8)
                 } else if (atom.size == -1){

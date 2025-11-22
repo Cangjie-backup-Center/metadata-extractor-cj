@@ -723,46 +723,41 @@ public class OlympusCameraSettingsMakernoteDescriptor <: TagDescriptor<OlympusCa
                     }else{
                         sb.append("[unknown]; ")
                     }
-                } else {
-                    if (i == 3) {
-                        sb.append("Partial Color ")
-                        sb.append(values[i].toString())
-                        sb.append("; ")
-                    } else {
-                        if (i == 4) {
-                            match (values[i]) {
-                                case 0x8010 => sb.append("Star Light")
-                                case 0x8020 => sb.append("Pin Hole")
-                                case 0x8030 => sb.append("Frame")
-                                case 0x8040 => sb.append("Soft Focus")
-                                case 0x8050 => sb.append("White Edge")
-                                case 0x8060 => sb.append("B&W")
-                                case _ =>
-                                    sb.append("Unknown (")
-                                    sb.append(values[i].toString())
-                                    sb.append(")")
-                            }
-                            sb.append("; ")
-                        } else {
-                            if (i == 6) {
-                                match (values[i]) {
-                                    case 0 => sb.append("No Color Filter")
-                                    case 1 => sb.append("Yellow Color Filter")
-                                    case 2 => sb.append("Orange Color Filter")
-                                    case 3 => sb.append("Red Color Filter")
-                                    case 4 => sb.append("Green Color Filter")
-                                    case _ =>
-                                        sb.append("Unknown (")
-                                        sb.append(values[i].toString())
-                                        sb.append(")")
-                                }
-                                sb.append("; ")
-                            } else {
-                                sb.append(values[i].toString())
-                                sb.append("; ")
-                            }
-                        }
+                } else if (i == 3) {
+                    sb.append("Partial Color ")
+                    sb.append(values[i].toString())
+                    sb.append("; ")
+                } else if (i == 4) {
+                    match (values[i]) {
+                        case 0x0000 => sb.append("No Effect")
+                        case 0x8010 => sb.append("Star Light")
+                        case 0x8020 => sb.append("Pin Hole")
+                        case 0x8030 => sb.append("Frame")
+                        case 0x8040 => sb.append("Soft Focus")
+                        case 0x8050 => sb.append("White Edge")
+                        case 0x8060 => sb.append("B&W")
+                        case _ =>
+                            sb.append("Unknown (")
+                            sb.append(values[i].toString())
+                            sb.append(")")
                     }
+                    sb.append("; ")
+                } else  if (i == 6) {
+                    match (values[i]) {
+                        case 0 => sb.append("No Color Filter")
+                        case 1 => sb.append("Yellow Color Filter")
+                        case 2 => sb.append("Orange Color Filter")
+                        case 3 => sb.append("Red Color Filter")
+                        case 4 => sb.append("Green Color Filter")
+                        case _ =>
+                            sb.append("Unknown (")
+                            sb.append(values[i].toString())
+                            sb.append(")")
+                    }
+                    sb.append("; ")
+                } else {
+                    sb.append(values[i].toString())
+                    sb.append("; ")
                 }
             }
             return String.fromUtf8(sb.toString().toArray()[..sb.size - 2])

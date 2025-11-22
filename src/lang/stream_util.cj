@@ -12,7 +12,7 @@ public class StreamUtil {
         let buffer = Array<UInt8>(1024) { _ => 0 }
         while (true) {
             let bytesRead = stream.read(buffer)
-            if (bytesRead == -1) {
+            if (bytesRead == 0) {
                 break
             }
             outputStream.write(buffer.slice(0, bytesRead))

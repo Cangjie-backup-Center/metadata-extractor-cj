@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-package metadata_extractor4cj.metadata.png
+package metadata_extractor4cj.imaging
 
 import charset4cj.charset.*
 
@@ -227,6 +227,7 @@ public class PngMetadataReader {
 
             if (textBytes.size > 0) {
                 if (keyword == "XML:com.adobe.xmp") {
+                    XmpReader().extract(textBytes, metadata)
                 } else {
                     var textPairs = ArrayList<KeyValuePair>()
                     textPairs.add(KeyValuePair(keyword, StringValue(textBytes, _utf8Encoding)))
