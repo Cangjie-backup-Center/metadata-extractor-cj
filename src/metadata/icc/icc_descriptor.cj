@@ -128,11 +128,11 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
                         let str = IccReader.getStringFromInt32(reader.getInt32(Int32(16 + i * 12)))
                         let len = reader.getInt32(Int32(16 + i * 12 + 4))
                         let ofs = reader.getInt32(Int32(16 + i * 12 + 8))
-                        var name: ?String = None
+                        var name: String = ""
                         try {
-                            name = OtherUtil.bytes2StringByChartSet(bytes[Int64(ofs)..Int64(ofs+len-1)],Charsets.forName("UTF-16BE").getOrThrow())
+                            name = OtherUtil.bytes2StringByChartSet(bytes[Int64(ofs)..Int64(ofs+len)],Charsets.forName("UTF-16BE").getOrThrow())
                         } catch (ex: UnsupportedEncodingException) {
-                            name = OtherUtil.bytes2StringByChartSet(bytes[Int64(ofs)..Int64(ofs+len-1)],Charsets.forName("UTF-8").getOrThrow())
+                            name = OtherUtil.bytes2StringByChartSet(bytes[Int64(ofs)..Int64(ofs+len)],Charsets.forName("UTF-8").getOrThrow())
                         }
                         res.append(" ")
                         res.append(str)

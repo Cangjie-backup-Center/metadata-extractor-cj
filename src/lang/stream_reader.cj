@@ -28,12 +28,11 @@ public class StreamReader <: SequentialReader {
     public override func getByte(): UInt8 {
         let bytes = Array<UInt8>(1) { _ => 0 }
         let value = _stream.read(bytes)
-        if (value == -1) {
+        if (value == 0) {
             throw EOFException("End of data reached.")
-        }else{
-            this._pos++
-            return bytes[0]
         }
+        this._pos++
+        return bytes[0]
     }
 
     public override func getBytes(count: Int32): Array<UInt8> {
@@ -41,7 +40,7 @@ public class StreamReader <: SequentialReader {
             let bytes = Array<UInt8>(Int64(count)) { _ => 0 }
             getBytes(bytes, 0, count)
             return bytes
-        } catch (e: OutOfMemoryError) {
+        } catch (e: Exception) {
             throw EOFException("End of data reached.")
         }
     }

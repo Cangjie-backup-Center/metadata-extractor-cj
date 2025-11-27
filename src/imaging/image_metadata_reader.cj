@@ -49,7 +49,7 @@ public class ImageMetadataReader {
                 case "Raf" => metadata = RafMetadataReader.readMetadata(file)
                 case "HEIF" => metadata = HeifMetadataReader.readMetadata(file)
                 case "Tiff" | "Arw" | "Cr2" | "Nef" | "Orf" | "Rw2"
-                    => metadata =  TiffMetadataReader.readMetadata(RandomAccessStreamReader(file, RandomAccessStreamReader.DEFAULT_CHUNK_LENGTH, -1))
+                    => metadata =  TiffMetadataReader.readMetadata(RandomAccessStreamReader(file, RandomAccessStreamReader.DEFAULT_CHUNK_LENGTH, file.length))
                 case "Wav" => metadata =  WavMetadataReader.readMetadata(file)
                 case "Unknown" => throw ImageProcessingException("File format could not be determined")
                 case _ => return Metadata()

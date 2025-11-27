@@ -9,3 +9,4 @@ internal import metadata_extractor4cj.tools.*
 internal import std.collection.*
 internal import std.math.*
 internal import std.io.*
+internal import std.regex.*

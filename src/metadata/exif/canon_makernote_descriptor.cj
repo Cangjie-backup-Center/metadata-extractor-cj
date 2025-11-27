@@ -102,7 +102,8 @@ public class CanonMakernoteDescriptor <: TagDescriptor<CanonMakernoteDirectory> 
             return None
         }
         let value = values.getOrThrow()
-        return "${OtherUtil.hexadecimalFormat((value >> 8) & 0xFF,4)}${OtherUtil.decimalFormatInt32(value & 0xFF,5)}"
+        let ori = "${OtherUtil.hexadecimalFormat((value >> 8) & 0xFF,4)}${OtherUtil.decimalFormatInt32(value & 0xFF,5)}"
+        return ori.replace("0X", "")
     }
 
     public func getFlashBiasDescription(): ?String {

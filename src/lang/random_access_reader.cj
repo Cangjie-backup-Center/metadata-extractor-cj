@@ -146,9 +146,13 @@ public abstract class RandomAccessReader {
     public func getInt24(index: Int32): Int32 {
         validateIndex(index, 3)
         if (_isMotorolaByteOrder) {
-            return (Int32(getByte(index)) << 16 & 0xFF0000) | (Int32(getByte(index + 1)) << 8 & 0xFF00) | (Int32(getByte(index + 2)) & 0xFF)
+            return (Int32(getByte(index)) << 16 & 0xFF0000) |  // 第1字节 → 24~17位
+               (Int32(getByte(index + 1)) << 8 & 0xFF00) |   // 第2字节 → 16~9位
+               (Int32(getByte(index + 2)) & 0xFF)            // 第3字节 → 8~0位
         } else {
-            return (Int32(getByte(index + 2)) << 16 & 0xFF0000) | (Int32(getByte(index + 1)) << 8 & 0xFF00) | (Int32(getByte(index + 2)) & 0xFF)
+            return (Int32(getByte(index + 2)) << 16 & 0xFF0000) |  // 第3字节 → 24~17位
+               (Int32(getByte(index + 1)) << 8 & 0xFF00) |   // 第2字节 → 16~9位
+               (Int32(getByte(index)) & 0xFF)                // 第1字节 → 8~0位（修正：将 index+2 改为 index）
         }
     }
 

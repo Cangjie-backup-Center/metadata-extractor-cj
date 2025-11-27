@@ -262,7 +262,9 @@ public open class TagDescriptor<T> <: ITagDescriptor {
                 let fApexPower = Float32(apexPower10) / 10.0
                 return OtherUtil.decimalFormat(Float64(fApexPower),"0.##") + " sec"
             } else {
-                let apexPower = Int64(exp(apexValue * Float32(log(2.0))))
+                // 关键修改：对齐计算逻辑（Float64高精度计算，最后强转Int32）
+                let log2 = log(2.0)
+                let apexPower = Int32(exp(Float64(apexValue) * log2))
                 return "1/" + apexPower.toString() + " sec"
             }
         }

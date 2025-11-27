@@ -163,7 +163,7 @@ public class GpsDescriptor <: TagDescriptor<GpsDirectory> {
         } else {
             unit.getOrThrow().toAsciiLower()
         }
-        return OtherUtil.decimalFormatMath(value.doubleValue(),"0.#") + " " + units
+        return OtherUtil.decimalFormatMath(value.doubleValue(),"0.##") + " " + units
     }
 
     public func getGpsMeasureModeDescription(): ?String {

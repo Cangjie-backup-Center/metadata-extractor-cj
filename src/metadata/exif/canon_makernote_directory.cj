@@ -579,6 +579,8 @@ public class CanonMakernoteDirectory <: Directory {
         return _tagNameMap
     }
 
+    
+    @OverflowWrapping
     public override func setObjectArray<T>(tagType:Int32, array:Array<T>): Unit {
         if (!(array is Array<Int32>)) {
             super.setObjectArray(tagType, array)
@@ -617,7 +619,7 @@ public class CanonMakernoteDirectory <: Directory {
                         if (values.size - 1 >= (i + Int64(numafpoints))) {
                             var areaPositions = Array<Int32>(Int64(numafpoints),repeat: 0)
                             for (j in 0..areaPositions.size){
-                                areaPositions[j] = values[i + j]
+                                areaPositions[j] = Int32(Int16(values[i + j]))
                             }
                             super.setIntArray(AFInfo.OFFSET + tagnumber, areaPositions)
                         }
