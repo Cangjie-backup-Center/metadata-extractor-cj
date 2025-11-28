@@ -56,7 +56,7 @@ public class ImageMetadataReader {
     /**
      * 从InputStream读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 byteBuffer - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
     public static func readMetadata(in: ByteBuffer): Metadata    
@@ -129,9 +129,9 @@ public class Tag {
     /**
      * 获取TagType对应的解析出数据
      *
-     * 返回值 String
+     * 返回值 ?String
      */
-    public func getDescription(): String
+    public func getDescription(): ?String
     /**
      * 判断Directory是否有Tag名字。
      * 
@@ -173,8 +173,8 @@ public class FileSystemDescriptor <: TagDescriptor<FileSystemDirectory> {
     /**
      * 获取FileSystemDescriptor文件描述
      * 
-     * 参数 tagType - tagType类型
-     * 返回值 String 
+     * 参数 tagType - Int32类型
+     * 返回值 ?String 
      */
     public func getDescription(tagType: Int32): ?String
 }
@@ -241,7 +241,7 @@ public class FileTypeDirectory <: Directory {
 }
 /*
  * 类名 - IccDescriptor
- * 功能 - 用于描述 ‌ICC 配置文件‌的元数据
+ * 功能 - 用于描述 ICC 配置文件‌的元数据
  */
 public class IccDescriptor <: TagDescriptor<IccDirectory> {
 
@@ -254,8 +254,8 @@ public class IccDescriptor <: TagDescriptor<IccDirectory> {
     /**
      * 获取IccDescriptor文件描述
      * 
-     * 参数 tagType - tagType类型
-     * 返回值 String 
+     * 参数 tagType - Int32类型
+     * 返回值 ?String 
      */
     public override func getDescription(tagType: Int32): ?String
 
@@ -484,7 +484,7 @@ public class ExifThumbnailDirectory <: ExifDirectoryBase{
      * 返回值 Int32
      */
     public func getExifStartOffset(): Int32
-    public override func getName():String
+    
     /**
      * 功能：获取最外层数据流中缩略图数据的偏移量
      * 返回值 Int32
@@ -5100,12 +5100,12 @@ public class PngMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从png格式文件输入流读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata  
+    public static func readMetadata(inputStream: ByteBuffer): Metadata  
 }
 /*
  * 类名 - PngChromaticitiesDirectory
@@ -5148,7 +5148,7 @@ public class PngDescriptor<: TagDescriptor<PngDirectory> {
     /**
      * 获取TagType对应的Descriptor对象
      * 参数 tagType - Int32类型
-     * 返回值 String - 获取TagType对应的Descriptor对象 
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 
@@ -5441,11 +5441,11 @@ public class Mp4MetadataReader {
      */
     public static func readMetadata(file: File): Metadata
     /**
-     * 从Mp4输入流元数据读取
-     * 参数 mp4输入流
+     * 从Mp4文件输入流元数据读取
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 Metadata
      */
-    public static func readMetadata(inputStream: InputStream): Metadata 
+    public static func readMetadata(inputStream: ByteBuffer): Metadata 
 }
 /*
  * 类名 - Mp4Descriptor
@@ -5462,10 +5462,11 @@ public class Mp4Descriptor{
      * 返回值 字符串格式的ClassName
      */
     public override func getClassName():String
-      /**
-     * 获取对应tag的元数据内容
-     * 参数 tagType
-     * 返回值 String
+
+    /**
+     * 获取TagType对应的Descriptor对象
+     * 参数 tagType - Int32类型
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 }
@@ -5997,12 +5998,12 @@ public class BmpMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从Bmp的文件输入流中读取元数据
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - BmpHeaderDescriptor
@@ -6019,7 +6020,7 @@ public class BmpHeaderDescriptor <: TagDescriptor<BmpHeaderDirectory> {
     /**
      * 获取TagType对应的Descriptor对象
      * 参数 tagType - Int32类型
-     * 返回值 String - 获取TagType对应的Descriptor对象 
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 
@@ -6360,12 +6361,12 @@ public class AviMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从Avi的文件输入流中读取元数据
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - AviDirectory
@@ -6407,7 +6408,7 @@ public class AviDescriptor <: TagDescriptor<AviDirectory> {
     /**
      * 获取TagType对应的Descriptor对象
      * 参数 tagType - Int32类型
-     * 返回值 String - 获取TagType对应的Descriptor对象 
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 
@@ -6479,12 +6480,12 @@ public class Mp3MetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从MP3的文件输入流中读取元数据
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - Mp3Directory
@@ -6526,7 +6527,7 @@ public class Mp3Descriptor <: TagDescriptor<Mp3Directory> {
     /**
      * 获取TagType对应的Descriptor对象
      * 参数 tagType - Int32类型
-     * 返回值 String - 获取TagType对应的Descriptor对象 
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 }
@@ -6592,12 +6593,12 @@ public class GifMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从Gif的文件输入流中读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: InputStream): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - GifAnimationDirectory
@@ -6639,7 +6640,7 @@ public class GifAnimationDescriptor <: TagDescriptor<GifAnimationDirectory> {
     /**
      * 获取TagType对应的Descriptor对象
      * 参数 tagType - Int32类型
-     * 返回值 String - 获取TagType对应的Descriptor对象 
+     * 返回值 ?String - 获取TagType对应的Descriptor对象 
      */
     public override func getDescription(tagType: Int32): ?String
 }
@@ -6906,12 +6907,12 @@ public class IcoMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从ico的文件输入流中读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in: ByteBuffer): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - IcoDescriptor
@@ -7135,12 +7136,12 @@ public class WebpMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从webp的文件输入流读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in:ByteBuffer): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - WebpDescriptor
@@ -7301,12 +7302,12 @@ public class PcxMetadataReader {
     public static func readMetadata(file: File): Metadata
 
     /**
-     * 从InputStream读取元数据。
+     * 从pcx的文件输入流读取元数据。
      *
-     * 参数 in - 可以从中读取文件数据的流。流必须位于文件数据的开头。
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 metadata - 填充的元数据对象，包含具有值的标记的目录.
      */
-    public static func readMetadata(in:ByteBuffer): Metadata    
+    public static func readMetadata(inputStream: ByteBuffer): Metadata    
 }
 /*
  * 类名 - PcxDescriptor
@@ -7449,11 +7450,11 @@ public class PsdMetadataReader {
      */
     public static func readMetadata(file: File): Metadata
     /**
-     * 从PSD输入流元数据读取
-     * 参数 mp4输入流
+     * 从PSD文件输入流元数据读取
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 Metadata
      */
-    public static func readMetadata(inputStream: InputStream): Metadata 
+    public static func readMetadata(inputStream: ByteBuffer): Metadata 
 }
 /*
  * 类名 - PhotoshopDescriptor 
@@ -7857,8 +7858,8 @@ public class QuickTimeMetadataReader {
      */
     public static func readMetadata(file: File): Metadata
     /**
-     * 从MOV输入流元数据读取
-     * 参数 MOV输入流
+     * 从MOV文件输入流元数据读取
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 Metadata
      */
     public static func readMetadata(inputStream: ByteBuffer): Metadata
@@ -8862,9 +8863,17 @@ main () {
  * 功能 - HEIF元数据读取入口
  */
 public class HeifMetadataReader {
+
     /**
-    * 功能：从HEIF码流获取元数据
-    * 参数：HEIF码流
+     * 从HEIF文件读取元数据
+     * 参数 HEIF文件对象
+     * 返回值 Metadata
+     */
+    public static func readMetadata(file: File): Metadata
+    
+    /**
+    * 功能：从HEIF码输入流获取元数据
+    * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
     * 返回值：Metadata
     */
     public static func readMetadata(inputStream: ByteBuffer): Metadata
@@ -9309,8 +9318,8 @@ public class WavMetadataReader {
      */
     public static func readMetadata(file: File): Metadata
     /**
-     * 从MOV输入流元数据读取
-     * 参数 MOV输入流
+     * 从MOV文件输入流元数据读取
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 Metadata
      */
     public static func readMetadata(inputStream: ByteBuffer): Metadata
@@ -9448,8 +9457,8 @@ public class TiffMetadataReader {
      */
     public static func readMetadata(file: File): Metadata
     /**
-     * 从MOV输入流元数据读取
-     * 参数 MOV输入流
+     * 从TIFF文件输入流元数据读取
+     * 参数 inputStream - 可以从中读取文件数据的流。流必须位于文件数据的开头。
      * 返回值 Metadata
      */
     public static func readMetadata(inputStream: ByteBuffer): Metadata
