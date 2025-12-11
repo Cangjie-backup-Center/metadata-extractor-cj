@@ -723,7 +723,7 @@ public abstract class Directory{
                 string.append(obj[i].toString())
             }
         }else {
-            //println("Unexpected array component type: ")
+            
         }
 
         if(let Some(obj) <- (o as Float64)){

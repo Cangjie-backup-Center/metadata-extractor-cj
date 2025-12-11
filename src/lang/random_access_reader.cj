@@ -182,14 +182,14 @@ public abstract class RandomAccessReader {
     public func getInt32(index: Int32): Int32 {
         validateIndex(index, 4)
         if (_isMotorolaByteOrder) {
-            // Motorola - MSB first (big endian)
+            
             var b0 = Int32(getByte(index    ))
             var b1 = Int32(getByte(index + 1))
             var b2 = Int32(getByte(index + 2))
             var b3 = Int32(getByte(index + 3))
             return (b0 << 24) | ((b1 & 0xFF) << 16) | ((b2 & 0xFF) << 8) | (b3 & 0xFF)
         } else {
-            // Intel ordering - LSB first (little endian)
+           
             var b0 = Int32(getByte(index    ))
             var b1 = Int32(getByte(index + 1))
             var b2 = Int32(getByte(index + 2))
@@ -210,7 +210,7 @@ public abstract class RandomAccessReader {
                 validateIndex(index, 8);
 
         if (_isMotorolaByteOrder) {
-            // Motorola - MSB first
+            
             return  
                     getUnsignedByte(index) << 56 |
                     getUnsignedByte(index+1) << 48 |
@@ -221,7 +221,7 @@ public abstract class RandomAccessReader {
                     getUnsignedByte(index+6) << 8 |
                     getUnsignedByte(index+7)  
         } else {
-            // Intel ordering - LSB first
+            
             return 
                     getUnsignedByte(index+7) << 56 |
                     getUnsignedByte(index+6) << 48 |
