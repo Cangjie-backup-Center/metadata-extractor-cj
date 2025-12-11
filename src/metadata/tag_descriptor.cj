@@ -77,8 +77,6 @@ public open class TagDescriptor<T> <: ITagDescriptor {
     }
 
     protected func getIndexedDescription(tagType: Int32, baseIndex: Int32, descriptions: Array<String>): ?String {
-        // println("tagType: ${tagType},baseIndex: ${baseIndex}, descriptions: ${descriptions}")
-        // println("_directory.getLongObject(tagType) = ${_directory.getString(tagType)}")
         let value = _directory.getString(tagType)
         if(value.isNone()) {
             return None

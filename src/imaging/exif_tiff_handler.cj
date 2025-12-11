@@ -107,12 +107,12 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     public open func customProcessTag(tagOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader, tagId: Int32, byteCount: Int32): ?Bool {
-        // println("customProcessTag: ${tagId}")
+
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")
         }
         if(let Some(v) <- _currentDirectory){
-            // println("customProcessTag: ${v.getClassName()}")
+
             if (tagId == 0) {
                 if (v.containsTag(tagId)) {
                     return false
@@ -142,7 +142,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
             if (tagId != ExifSubIFDDirectory.TAG_APPLICATION_NOTES || (v.getClassName() != "ExifIFD0Directory" && v.getClassName() != "ExifSubIFDDirectory")) {
                 if (tagId == AppleMakernoteDirectory.TAG_RUN_TIME && v.getClassName() == "AppleMakernoteDirectory") {
                     let bytes = reader.getBytes(tagOffset, byteCount)
-                    // AppleRunTimeReader().extract(bytes, _metadata, v)
+
                     return true
                 }else if (handlePrintIM(v, tagId)) {
                     let printIMDirectory = PrintIMDirectory()
@@ -303,17 +303,17 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
     }
 
     private func processMakernote(makernoteOffset: Int32, processedIfdOffsets: Set<Int32>, tiffHeaderOffset: Int32, reader: RandomAccessReader): ?Bool {
-        // println("processMakernote in")
+
         if (_currentDirectory.isNone()) {
             throw Exception("No current directory")
         }
         let ifd0Directory = this._metadata.getFirstDirectoryOfType("ExifIFD0Directory")
         var cameraMake: ?String = None
-        // println("before cameraMake : ${cameraMake}")
+
         if (let Some(v) <- ifd0Directory ) {   
             cameraMake =  v.getString(ExifIFD0Directory.TAG_MAKE)
         }
-        // println("after cameraMake : ${cameraMake}")
+
         let firstTwoChars = getReaderString(reader, makernoteOffset, 2)
         let firstThreeChars = getReaderString(reader, makernoteOffset, 3)
         let firstFourChars = getReaderString(reader, makernoteOffset, 4)
@@ -332,7 +332,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
             TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, tiffHeaderOffset)
         } else {
             if ("OLYMPUS\u{0000}II" == firstTenChars) {
-            // Olympus Makernote (alternate)
+
             // Note that data is relative to the beginning of the makernote
             pushDirectory(OlympusMakernoteDirectory())
             TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 12, makernoteOffset)
@@ -409,7 +409,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 reader.setMotorolaByteOrder(false)
                 // the 4 bytes after "FUJIFILM" in the makernote point to the start of the makernote
                 // IFD, though the offset is relative to the start of the makernote, not the TIFF
-                // header (like everywhere else)
+                
                 var ifdStart:Int32 = makernoteOffset + reader.getInt32(makernoteOffset + 8)
                 pushDirectory(FujifilmMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
@@ -418,7 +418,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                 reader.setMotorolaByteOrder(false)
                 // the 4 bytes after "FUJIFILM" in the makernote point to the start of the makernote
                 // IFD, though the offset is relative to the start of the makernote, not the TIFF
-                // header (like everywhere else)
+                
                 var ifdStart:Int32 = makernoteOffset + reader.getInt32(makernoteOffset + 8)
                 pushDirectory(FujifilmMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, ifdStart, makernoteOffset)
@@ -478,7 +478,7 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
            } else if ("KC" == firstTwoChars || "MINOL" == firstFiveChars || "MLY" == firstThreeChars || "+M+M+M+M" == firstEightChars) {
                // This Konica data is not understood.  Header identified in accordance with information at this site:
                
-               // TODO add support for minolta/konica cameras
+            
             //    exifDirectory.addError("Unsupported Konica/Minolta data ignored.")
             } else if ("SANYO\0\\1\0" == firstEightChars) {
                 pushDirectory(SanyoMakernoteDirectory())
