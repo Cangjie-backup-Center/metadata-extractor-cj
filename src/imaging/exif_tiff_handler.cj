@@ -479,7 +479,6 @@ public open class ExifTiffHandler <: DirectoryTiffHandler {
                // This Konica data is not understood.  Header identified in accordance with information at this site:
                
             
-            //    exifDirectory.addError("Unsupported Konica/Minolta data ignored.")
             } else if ("SANYO\0\\1\0" == firstEightChars) {
                 pushDirectory(SanyoMakernoteDirectory())
                 TiffReader.processIfd(this, reader, processedIfdOffsets, makernoteOffset + 8, makernoteOffset)
